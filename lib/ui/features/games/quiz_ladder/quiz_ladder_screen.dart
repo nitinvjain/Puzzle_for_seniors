@@ -315,9 +315,10 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
     if (!mounted) return;
     final s = SeniorStrings.of(context);
     final q = _question;
+    final shown = q.optionsIn(s.hindi);
     final spoken = s.spokenQuestion(
-      q.question,
-      [for (final i in _optionOrder) q.options[i]],
+      q.questionIn(s.hindi),
+      [for (final i in _optionOrder) shown[i]],
     );
     // No language named: the voice is chosen from the question's own script.
     // The interface is Hindi, the bank is still mostly English, and those
@@ -593,7 +594,7 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      q.options[index],
+                      q.optionsIn(SeniorStrings.of(context).hindi)[index],
                       style: TextStyle(
                         fontSize: DesignSystem.fontSizeMD,
                         fontWeight: FontWeight.w700,
@@ -794,7 +795,7 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
               ),
               const SizedBox(height: DesignSystem.spaceSM),
               Text(
-                q.question,
+                q.questionIn(s.hindi),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: DesignSystem.fontSizeLG,

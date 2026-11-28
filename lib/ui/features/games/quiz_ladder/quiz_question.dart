@@ -29,6 +29,23 @@ class QuizQuestion {
   /// figures and go on compiling untouched.
   final String? figure;
 
+  /// The same question in Hindi, where it has been translated.
+  ///
+  /// One question carrying two scripts rather than two banks, for one
+  /// reason above the rest: [answer] is an index into [options], so a
+  /// separate Hindi bank would mean two lists that have to stay in the same
+  /// order for ever, and the day they drifted the game would mark a right
+  /// answer wrong without anything looking broken. Here the index cannot
+  /// drift, because there is only one of it.
+  ///
+  /// [optionsHi], when given, is in the SAME ORDER as [options]. Null means
+  /// this question has not been translated yet and is shown in English
+  /// whatever the app's language -- which is most of the bank, and is
+  /// honest: an English question is better than a bad Hindi one.
+  final String? questionHi;
+
+  final List<String>? optionsHi;
+
   const QuizQuestion({
     required this.question,
     required this.options,
@@ -36,5 +53,24 @@ class QuizQuestion {
     required this.difficulty,
     required this.topic,
     this.figure,
+    this.questionHi,
+    this.optionsHi,
   });
+
+  /// The wording to show, given whether the app is running in Hindi.
+  ///
+  /// Falls back to English whenever a translation is missing, so a
+  /// half-translated bank reads as a mix rather than as blanks.
+  String questionIn(bool hindi) =>
+      hindi && questionHi != null ? questionHi! : question;
+
+  /// The options to show, in the order [answer] indexes.
+  ///
+  /// The length is checked rather than trusted: a translation with the
+  /// wrong number of options would otherwise throw on a range error, or
+  /// worse, quietly point [answer] at the wrong one.
+  List<String> optionsIn(bool hindi) =>
+      hindi && optionsHi != null && optionsHi!.length == options.length
+          ? optionsHi!
+          : options;
 }
