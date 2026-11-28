@@ -6,6 +6,7 @@ import '../ui/features/games/quiz_ladder/quiz_ladder_metadata.dart';
 import '../ui/features/games/simple_choice/song_title_metadata.dart';
 import '../ui/features/games/simple_choice/kahavat_metadata.dart';
 import '../ui/features/games/simple_choice/dohe_metadata.dart';
+import '../ui/features/games/simple_choice/singer_metadata.dart';
 import '../ui/features/games/simple_choice/formula_metadata.dart';
 import '../ui/features/games/simple_choice/galti_metadata.dart';
 import '../ui/features/games/simple_choice/naap_tol_metadata.dart';
@@ -369,6 +370,7 @@ List<GameMetadata> _buildGameList() {
     songTitleMetadata,
     kahavatMetadata,
     doheMetadata,
+    singerMetadata,
     formulaMetadata,
     galtiMetadata,
     naapTolMetadata,

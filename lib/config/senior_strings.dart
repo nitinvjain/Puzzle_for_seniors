@@ -264,6 +264,13 @@ class SeniorStrings {
         'कबीर, रहीम और तुलसीदास — अंतिम शब्द छूट गया है',
       );
 
+  String get singerTitle => pick('WHO SANG IT?', 'किसने गाया?');
+
+  String get singerSubtitle => pick(
+        'An old film song — whose voice is it?',
+        'पुराना फ़िल्मी गीत — यह किसकी आवाज़ है?',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(
