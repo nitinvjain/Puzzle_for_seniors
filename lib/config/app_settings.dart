@@ -43,6 +43,7 @@ class AppSettings {
   static const String keyVibration = 'vibration';
   static const String keyShowPoints = 'show_points';
   static const String keyTextScale = 'text_scale';
+  static const String keySpeech = 'speech';
 
   /// The three type sizes offered. The ceiling in [SeniorMode] is 1.6, so
   /// none of these can be set past what the layouts were checked against.
@@ -54,6 +55,14 @@ class AppSettings {
       _read(keySound, SeniorMode.enabled ? SeniorMode.soundFeedback : true);
 
   static bool get vibration => _read(keyVibration, true);
+
+  /// Whether questions are read aloud.
+  ///
+  /// On by default in a senior build. If the tablet has no Hindi voice
+  /// installed the native side simply says nothing, so leaving this on
+  /// costs nothing on a device that cannot honour it.
+  static bool get speech =>
+      _read(keySpeech, SeniorMode.enabled ? SeniorMode.speakAloud : false);
 
   static bool get showPoints => _read(keyShowPoints, true);
 

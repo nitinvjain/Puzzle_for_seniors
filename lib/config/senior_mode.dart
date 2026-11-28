@@ -151,6 +151,19 @@ class SeniorMode {
   /// Set to false to go back to a silent game.
   static const bool soundFeedback = true;
 
+  /// Read the question aloud, in the app's own language.
+  ///
+  /// Reading is slower than listening for him, and getting slower. A
+  /// question he can hear is a question he can answer, and on a day when
+  /// the screen is hard work the voice carries the whole game.
+  ///
+  /// Android's own text-to-speech, through a method channel, so no package
+  /// is added to the build. It needs a Hindi voice installed on the tablet;
+  /// without one the app stays silent rather than reading Hindi words in an
+  /// English voice, which is worse than nothing. The settings screen says
+  /// which of those is the case.
+  static const bool speakAloud = true;
+
   /// A gear on the home screen opening the settings page: sound, vibration,
   /// text size, the player's name, and the sound test that used to be its own
   /// speaker button.

@@ -9,6 +9,7 @@ import '../../../../providers/user_providers.dart';
 import '../../../../config/rewards.dart';
 import '../../../../utils/design_system.dart';
 import '../../../../utils/haptic_feedback.dart';
+import '../../../../utils/speech.dart';
 import '../../../../widgets/game_completion_dialog.dart';
 import '../../../../widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
@@ -222,6 +223,14 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
     _startGame();
   }
 
+  @override
+  void dispose() {
+    // Otherwise the question keeps being read to an empty room after he has
+    // left the game.
+    SpeechUtil.stop();
+    super.dispose();
+  }
+
   void _startGame() {
     // Five easy, then five medium, then five hard: the ladder gets harder as
     // the prize money climbs, the way the television show does it.
@@ -236,6 +245,7 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
       ));
     }
     _ensureHomeQuestion(round);
+    SpeechUtil.stop();
     setState(() {
       _round = round;
       _rung = 0;
@@ -292,6 +302,26 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
   /// shorter instead of running off the end of the list.
   int get _rungs => min(_round.length, _prizes.length);
 
+  /// Reads the question and its four options aloud.
+  ///
+  /// Called when a question appears rather than only on request. He will not
+  /// reliably remember that a speaker button exists -- remembering a new
+  /// control is exactly the kind of new learning that has gone -- so the
+  /// voice has to offer itself. The button is there to hear it again.
+  ///
+  /// The options are read in the order they are shown, with their letters,
+  /// so what he hears and what he sees agree.
+  void _speakQuestion() {
+    if (!mounted) return;
+    final s = SeniorStrings.of(context);
+    final q = _question;
+    final spoken = s.spokenQuestion(
+      q.question,
+      [for (final i in _optionOrder) q.options[i]],
+    );
+    SpeechUtil.say(spoken, s.hindi ? 'hi' : 'en');
+  }
+
   void _prepareQuestion() {
     _chosen = null;
     _revealed = false;
@@ -299,6 +329,17 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
     _hidden = {};
     _poll = null;
     _optionOrder = [0, 1, 2, 3]..shuffle(_random);
+
+    // Deferred to after the frame, for two reasons. Localizations are read
+    // to decide which language to speak, and they are not reliably in place
+    // while the first frame is still being built; and the generation guard
+    // means a question abandoned by Start again never speaks over the one
+    // that replaced it.
+    final generation = _generation;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || generation != _generation) return;
+      _speakQuestion();
+    });
   }
 
   QuizQuestion get _question => _round[_rung];
@@ -678,6 +719,14 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
       title: s.quizTitle,
       subtitle: s.quizSubtitle,
       actions: [
+        // Hearing it again, rather than hearing it at all: the question
+        // speaks itself when it appears. This is for the second time of
+        // asking, which for him is the common case.
+        IconButton(
+          icon: const Icon(Icons.volume_up_rounded),
+          tooltip: s.sayItAgain,
+          onPressed: _speakQuestion,
+        ),
         IconButton(
           icon: const Icon(Icons.refresh_rounded),
           tooltip: s.startAgain,

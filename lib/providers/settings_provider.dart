@@ -10,12 +10,14 @@ import '../config/app_settings.dart';
 /// main.dart, and the points line on the home screen.
 class SettingsState {
   final bool sound;
+  final bool speech;
   final bool vibration;
   final bool showPoints;
   final double textScale;
 
   const SettingsState({
     required this.sound,
+    required this.speech,
     required this.vibration,
     required this.showPoints,
     required this.textScale,
@@ -24,6 +26,7 @@ class SettingsState {
   /// Read straight out of the store, which main.dart has already opened.
   factory SettingsState.current() => SettingsState(
         sound: AppSettings.sound,
+        speech: AppSettings.speech,
         vibration: AppSettings.vibration,
         showPoints: AppSettings.showPoints,
         textScale: AppSettings.textScale,
@@ -45,6 +48,11 @@ class SettingsNotifier extends Notifier<SettingsState> {
   /// the store quietly keeps the old value.
   Future<void> setSound(bool value) async {
     await AppSettings.setBool(AppSettings.keySound, value);
+    state = SettingsState.current();
+  }
+
+  Future<void> setSpeech(bool value) async {
+    await AppSettings.setBool(AppSettings.keySpeech, value);
     state = SettingsState.current();
   }
 
