@@ -139,6 +139,28 @@ class _QuestionPool {
     return drawn;
   }
 
+  /// Takes one question of [difficulty] whose topic is in [topics], removing
+  /// it from the queue so it is not dealt twice.
+  ///
+  /// Returns null when the queue holds none left this pass. That is the
+  /// right answer rather than a failure: forcing one would mean repeating a
+  /// question the player has already had, and the queue refills on its own.
+  static QuizQuestion? takeTopic(int difficulty, Set<String> topics) {
+    final queue =
+        _queues.putIfAbsent(difficulty, () => _shuffledPool(difficulty));
+    final at = queue.indexWhere((q) => topics.contains(q.topic));
+    return at == -1 ? null : queue.removeAt(at);
+  }
+
+  /// Puts a question back, so a swap costs nothing.
+  ///
+  /// It goes to the end rather than where it came from: the queue's promise
+  /// is that every question is asked once before any is asked twice, and
+  /// the end is the one place that keeps that true.
+  static void giveBack(QuizQuestion question) {
+    _queues[question.difficulty]?.add(question);
+  }
+
   /// Reorders a block so that neighbours are of different topics where it can
   /// manage it, given what came immediately before.
   ///
@@ -206,6 +228,7 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
         round.isEmpty ? null : round.last.topic,
       ));
     }
+    _ensureHomeQuestion(round);
     setState(() {
       _round = round;
       _rung = 0;
@@ -215,6 +238,43 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
       _generation++;
       _prepareQuestion();
     });
+  }
+
+  /// The three topics written for him: his faith, his trade, his village.
+  static const Set<String> homeTopics = {'Jain Dharma', 'Teaching', 'Baraut'};
+
+  /// Makes sure at least one question in the round is about his own ground.
+  ///
+  /// Those hundred questions are the ones most worth his meeting, and left
+  /// to chance they are not met: against a bank of 3,722 they come up about
+  /// once every other game. The arithmetic is unkind -- 58 of them sit at
+  /// the first level among 888 questions, which is one in fifteen, so a
+  /// block of five easy questions carries one about a third of the time.
+  ///
+  /// So if a round has drawn none, one is swapped in. It takes the place of
+  /// a question at its own difficulty, which keeps the ladder climbing as it
+  /// should, and the displaced question goes back to the queue rather than
+  /// being thrown away.
+  ///
+  /// Nothing is forced. If the queue has no such question left this pass,
+  /// the round stands as dealt: a repeat he recognises would cost more than
+  /// a round without Baoli in it.
+  void _ensureHomeQuestion(List<QuizQuestion> round) {
+    if (round.any((q) => homeTopics.contains(q.topic))) return;
+    for (final level in [1, 2, 3]) {
+      final fresh = _QuestionPool.takeTopic(level, homeTopics);
+      if (fresh == null) continue;
+      final first = (level - 1) * 5;
+      if (first >= round.length) {
+        _QuestionPool.giveBack(fresh);
+        continue;
+      }
+      final span = min(5, round.length - first);
+      final at = first + _random.nextInt(span);
+      _QuestionPool.giveBack(round[at]);
+      round[at] = fresh;
+      return;
+    }
   }
 
   /// How many rungs this game has.
