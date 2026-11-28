@@ -89,6 +89,22 @@ class _QuestionPool {
   /// [avoidShapes] is shared across the three blocks of a round so a family
   /// of near-identical questions cannot slip in once either side of the seam
   /// between difficulties. Shapes drawn are added to it.
+  /// Deliberately does NOT prefer questions that have been translated.
+  ///
+  /// I built that preference and then simulated four hundred rounds against
+  /// it, and it has to be recorded here so nobody adds it again. It raised
+  /// the Hindi share of a round from 2.75 of 15 to 3.49, which is small,
+  /// and it bought that at a price: taking the translated questions first
+  /// drains them out of the queue, and the queue's promise is that every
+  /// question is asked once before any is asked twice. So the Hindi ones
+  /// bunch into early rounds and then run out -- 33 rounds in 400 came up
+  /// with no Hindi at all, against 11 without the preference. Long English
+  /// droughts after a Hindi start are worse than an even scattering.
+  ///
+  /// The real ceiling is the cap below, not the selection: maths is held to
+  /// two per block of five, so maths alone can never fill more than six of
+  /// fifteen however much of it is translated. The way to a Hindi quiz is to
+  /// translate the other topics, not to bias the draw.
   static List<QuizQuestion> take(
     int difficulty,
     int count, {

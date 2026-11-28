@@ -4,6 +4,8 @@
 /// each file reviewable and makes it obvious where to add more.
 library;
 
+import 'quiz_maths_hindi.dart';
+
 class QuizQuestion {
   final String question;
 
@@ -61,8 +63,20 @@ class QuizQuestion {
   ///
   /// Falls back to English whenever a translation is missing, so a
   /// half-translated bank reads as a mix rather than as blanks.
-  String questionIn(bool hindi) =>
-      hindi && questionHi != null ? questionHi! : question;
+  ///
+  /// Two sources, checked in this order: [questionHi] written on the
+  /// question itself, then the Maths table in quiz_maths_hindi.dart. The
+  /// table exists so that 578 questions could be translated without editing
+  /// a single line of the five bank files -- the banks hold three and a half
+  /// thousand questions he is already playing, and a bulk rewrite of them to
+  /// add one field each is a large risk for no gain. A field on the question
+  /// still wins where both exist, so a hand translation always beats the
+  /// table.
+  String questionIn(bool hindi) {
+    if (!hindi) return question;
+    if (questionHi != null) return questionHi!;
+    return quizMathsHindi[question] ?? question;
+  }
 
   /// The options to show, in the order [answer] indexes.
   ///
