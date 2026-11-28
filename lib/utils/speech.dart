@@ -15,6 +15,23 @@ import '../config/app_settings.dart';
 class SpeechUtil {
   const SpeechUtil._();
 
+  /// Any character in the Devanagari block.
+  static final RegExp _devanagari = RegExp(r'[\u0900-\u097F]');
+
+  /// Which voice a given piece of text wants.
+  ///
+  /// Read off the script rather than off the app's language, which was my
+  /// mistake the first time: the interface is in Hindi but the three
+  /// thousand questions are still in English, so asking for a Hindi voice to
+  /// read English words meant either nothing was said at all, on a tablet
+  /// with no Hindi voice, or it was said by the wrong mouth.
+  ///
+  /// Reading the script keeps itself honest as the bank is translated. A
+  /// question in Devanagari gets the Hindi voice the day it is written; one
+  /// still in English gets the English voice until it is not.
+  static String languageOf(String text) =>
+      _devanagari.hasMatch(text) ? 'hi' : 'en';
+
   static const MethodChannel _channel =
       MethodChannel('puzzle_for_seniors/speech');
 
@@ -25,10 +42,11 @@ class SpeechUtil {
   /// Nothing happens when the setting is off, the text is empty, or the
   /// platform has no voice for that language -- the native side decides the
   /// last of those, because only it knows what is installed.
-  static Future<void> say(String text, String language) async {
+  static Future<void> say(String text, [String? language]) async {
     if (!_on) return;
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
+    language ??= languageOf(trimmed);
     try {
       await _channel.invokeMethod<bool>(
         'speak',
@@ -41,7 +59,8 @@ class SpeechUtil {
 
   /// Same, but ignores the setting -- for the test button in settings, where
   /// the whole point is to hear whether it works.
-  static Future<void> sayTest(String text, String language) async {
+  static Future<void> sayTest(String text, [String? language]) async {
+    language ??= languageOf(text);
     try {
       await _channel.invokeMethod<bool>(
         'speak',

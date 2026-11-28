@@ -319,7 +319,10 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
       q.question,
       [for (final i in _optionOrder) q.options[i]],
     );
-    SpeechUtil.say(spoken, s.hindi ? 'hi' : 'en');
+    // No language named: the voice is chosen from the question's own script.
+    // The interface is Hindi, the bank is still mostly English, and those
+    // are two different questions.
+    SpeechUtil.say(spoken);
   }
 
   void _prepareQuestion() {

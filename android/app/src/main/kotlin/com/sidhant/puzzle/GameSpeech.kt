@@ -53,6 +53,18 @@ class GameSpeech(context: Context) {
     @Volatile
     private var lastError: String? = null
 
+    /**
+     * What was asked for before the engine was ready.
+     *
+     * TextToSpeech takes a few hundred milliseconds to start, and the first
+     * question is spoken as soon as the first frame is drawn -- which is
+     * sooner than that. Without this the opening question of a session was
+     * silently dropped, every time, which looked exactly like speech being
+     * broken altogether.
+     */
+    @Volatile
+    private var pending: Pair<String, String>? = null
+
     private var engine: TextToSpeech? = null
 
     init {
@@ -61,6 +73,10 @@ class GameSpeech(context: Context) {
                 if (status == TextToSpeech.SUCCESS) {
                     ready = true
                     hindiOk = probe(HINDI)
+                    pending?.let { (text, language) ->
+                        pending = null
+                        speak(text, language)
+                    }
                 } else {
                     lastError = "the speech engine did not start (status $status)"
                 }
@@ -105,7 +121,13 @@ class GameSpeech(context: Context) {
      */
     fun speak(text: String, language: String): Boolean {
         val tts = engine ?: return false
-        if (!ready || text.isBlank()) return false
+        if (text.isBlank()) return false
+        if (!ready) {
+            // Hold it until onInit fires; only the most recent is worth
+            // keeping, since a newer question has replaced any older one.
+            pending = text to language
+            return false
+        }
         val wanted = if (language == "hi") HINDI else Locale.ENGLISH
         if (language == "hi" && !hindiOk) return false
         return try {
@@ -121,6 +143,7 @@ class GameSpeech(context: Context) {
     }
 
     fun stop() {
+        pending = null
         try {
             engine?.stop()
         } catch (_: Throwable) {
@@ -130,7 +153,7 @@ class GameSpeech(context: Context) {
     /** One line for the settings screen, in plain words. */
     fun describe(): String {
         val parts = ArrayList<String>(3)
-        parts.add(if (ready) "engine ready" else "engine not ready")
+        parts.add(if (ready) "engine ready" else "engine still starting")
         parts.add(if (hindiOk) "Hindi voice installed" else "no Hindi voice")
         lastError?.let { parts.add("last problem: $it") }
         return parts.joinToString(", ")
@@ -145,5 +168,6 @@ class GameSpeech(context: Context) {
         engine = null
         ready = false
         hindiOk = false
+        pending = null
     }
 }

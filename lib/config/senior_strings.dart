@@ -210,6 +210,8 @@ class SeniorStrings {
 
   String get sayItAgain => pick('Say it again', 'फिर से सुनाइए');
 
+  String get testTheVoice => pick('Test the voice', 'पढ़ने की आवाज़ जाँचिए');
+
   String speechTest(String report) =>
       pick('Speech: $report', 'आवाज़ पढ़ने की जाँच: $report');
 

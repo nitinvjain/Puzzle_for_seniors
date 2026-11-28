@@ -106,10 +106,14 @@ class SeniorSettingsScreen extends ConsumerWidget {
               label: s.readAloud,
               hint: s.readAloudHint,
               value: settings.speech,
-              onChanged: (v) async {
-                await notifier.setSpeech(v);
-                if (v && context.mounted) _testSpeech(context);
-              },
+              onChanged: notifier.setSpeech,
+            ),
+            _row(
+              scheme: scheme,
+              label: s.testTheVoice,
+              trailing: Icon(Icons.record_voice_over_rounded,
+                  size: 30, color: scheme.onSurface),
+              onTap: () => _testSpeech(context),
             ),
             _row(
               scheme: scheme,
@@ -385,10 +389,10 @@ class SeniorSettingsScreen extends ConsumerWidget {
   /// English voice. Without this line NJ would have no way to tell which.
   Future<void> _testSpeech(BuildContext context) async {
     final s = SeniorStrings.of(context);
-    final language = s.hindi ? 'hi' : 'en';
+    // Spoken in the interface's own language here, because this test is for
+    // NJ and the thing he needs to know is whether the Hindi voice works.
     await SpeechUtil.sayTest(
       s.pick('The sound is working.', 'आवाज़ ठीक काम कर रही है।'),
-      language,
     );
     final report = await SpeechUtil.describe();
     if (!context.mounted) return;
