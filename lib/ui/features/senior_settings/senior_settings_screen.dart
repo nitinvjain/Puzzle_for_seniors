@@ -9,7 +9,6 @@ import '../../../providers/settings_provider.dart';
 import '../../../utils/design_system.dart';
 import '../../../utils/haptic_feedback.dart';
 import '../../../utils/sound_feedback.dart';
-import '../../../utils/speech.dart';
 import '../../../widgets/tangible.dart';
 import '../../core/juice/game_scaffold.dart';
 
@@ -100,20 +99,6 @@ class SeniorSettingsScreen extends ConsumerWidget {
                 await notifier.setVibration(v);
                 if (v) HapticFeedbackUtil.lightImpact();
               },
-            ),
-            _switchRow(
-              scheme: scheme,
-              label: s.readAloud,
-              hint: s.readAloudHint,
-              value: settings.speech,
-              onChanged: notifier.setSpeech,
-            ),
-            _row(
-              scheme: scheme,
-              label: s.testTheVoice,
-              trailing: Icon(Icons.record_voice_over_rounded,
-                  size: 30, color: scheme.onSurface),
-              onTap: () => _testSpeech(context),
             ),
             _row(
               scheme: scheme,
@@ -382,31 +367,6 @@ class SeniorSettingsScreen extends ConsumerWidget {
 
   /// Say something and report what the engine made of it.
   ///
-  /// The same idea as the sound test and for the same reason: two failures
-  /// look identical from across a room. The engine may not have started, or
-  /// it may have started with no Hindi voice installed -- and in the second
-  /// case the app stays deliberately silent rather than reading Hindi in an
-  /// English voice. Without this line NJ would have no way to tell which.
-  Future<void> _testSpeech(BuildContext context) async {
-    final s = SeniorStrings.of(context);
-    // Spoken in the interface's own language here, because this test is for
-    // NJ and the thing he needs to know is whether the Hindi voice works.
-    await SpeechUtil.sayTest(
-      s.pick('The sound is working.', 'आवाज़ ठीक काम कर रही है।'),
-    );
-    final report = await SpeechUtil.describe();
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        duration: const Duration(seconds: 10),
-        content: Text(
-          s.speechTest(report),
-          style: const TextStyle(fontSize: 15, height: 1.3),
-        ),
-      ),
-    );
-  }
-
   Future<void> _editName(
       BuildContext context, WidgetRef ref, String? current) async {
     final controller = TextEditingController(text: current ?? '');

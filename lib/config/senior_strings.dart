@@ -201,17 +201,6 @@ class SeniorStrings {
 
   String get testTheSound => pick('Test the sound', 'आवाज़ जाँचिए');
 
-  String get readAloud => pick('Read aloud', 'पढ़कर सुनाएँ');
-
-  String get readAloudHint => pick(
-        'The question is spoken when it appears',
-        'सवाल आते ही पढ़कर सुनाया जाएगा',
-      );
-
-  String get sayItAgain => pick('Say it again', 'फिर से सुनाइए');
-
-  String get testTheVoice => pick('Test the voice', 'पढ़ने की आवाज़ जाँचिए');
-
   // --- marking the copy -----------------------------------------------------
 
   String get checkWorkTitle => pick('CHECK THE COPY', 'कॉपी जाँचिए');
@@ -230,20 +219,6 @@ class SeniorStrings {
 
   String copiesMarked(int n) =>
       pick('Copies marked: $n', 'जाँची गई कॉपियाँ: $n');
-
-  String speechTest(String report) =>
-      pick('Speech: $report', 'आवाज़ पढ़ने की जाँच: $report');
-
-  /// What the voice is given for a question: the question, then the four
-  /// options read out in the order they appear, each with its letter.
-  String spokenQuestion(String question, List<String> options) {
-    final buffer = StringBuffer(question);
-    const letters = ['A', 'B', 'C', 'D'];
-    for (var i = 0; i < options.length && i < letters.length; i++) {
-      buffer.write('. ${letters[i]}. ${options[i]}');
-    }
-    return buffer.toString();
-  }
 
   String soundTest(String report) =>
       pick('Sound test: $report', 'आवाज़ की जाँच: $report');
