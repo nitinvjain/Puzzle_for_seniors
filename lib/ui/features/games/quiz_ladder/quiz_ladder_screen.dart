@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../config/senior_mode.dart';
 import '../../../../config/senior_strings.dart';
 import '../../../../providers/user_providers.dart';
 import '../../../../config/rewards.dart';
@@ -196,6 +197,12 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
   int _rung = 0;
   int? _chosen;
   bool _revealed = false;
+
+  /// Options already tried and found wrong on the question in hand.
+  ///
+  /// Only used when [SeniorMode.disableFailStates] is set, which is what
+  /// turns a wrong answer from the end of the game into a wrong answer.
+  final Set<int> _retired = {};
   bool _usedFiftyFifty = false;
   bool _usedPoll = false;
   bool _usedSwap = false;
@@ -288,6 +295,7 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
   void _prepareQuestion() {
     _chosen = null;
     _revealed = false;
+    _retired.clear();
     _hidden = {};
     _poll = null;
     _optionOrder = [0, 1, 2, 3]..shuffle(_random);
@@ -392,7 +400,7 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
   }
 
   void _answer(int index) {
-    if (_revealed) return;
+    if (_revealed || _retired.contains(index)) return;
     setState(() {
       _chosen = index;
       _revealed = true;
@@ -416,6 +424,25 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
             _prepareQuestion();
           });
         }
+      });
+    } else if (SeniorMode.disableFailStates) {
+      // The standing brief says a wrong answer should simply not advance.
+      // This game was the one place that did not honour it: a single wrong
+      // tap at rung six ended the round, and with it any chance of reaching
+      // the questions about his own village further up the ladder.
+      //
+      // So the tap now costs the option rather than the game. It turns red,
+      // goes out of play, and the question stays. He can try again until he
+      // has it, which is errorless learning rather than examination -- and
+      // the worst case, four taps, still ends with him right.
+      HapticFeedbackUtil.error();
+      Future.delayed(const Duration(milliseconds: 900), () {
+        if (!mounted || generation != _generation) return;
+        setState(() {
+          _retired.add(index);
+          _chosen = null;
+          _revealed = false;
+        });
       });
     } else {
       HapticFeedbackUtil.error();
@@ -456,6 +483,15 @@ class _QuizLadderScreenState extends ConsumerState<QuizLadderScreen> {
   // --- rendering -----------------------------------------------------------
 
   Color _optionColor(int index, ColorScheme scheme) {
+    // A retired option keeps a wash of its red so he can see at a glance
+    // which ones he has already been through, without it shouting as loudly
+    // as the answer he has just this moment got wrong.
+    if (_retired.contains(index) && !_revealed) {
+      return Color.alphaBlend(
+        DesignSystem.error.withValues(alpha: 0.22),
+        scheme.surface,
+      );
+    }
     if (!_revealed) return scheme.surface;
     if (index == _question.answer) return DesignSystem.success;
     if (index == _chosen) return DesignSystem.error;
