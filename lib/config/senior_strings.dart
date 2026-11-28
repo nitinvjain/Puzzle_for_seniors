@@ -248,6 +248,22 @@ class SeniorStrings {
   String soundTest(String report) =>
       pick('Sound test: $report', 'आवाज़ की जाँच: $report');
 
+  // --- the four-answer games ------------------------------------------------
+
+  /// Shared by the five games behind ChoiceGameScreen, which were all written
+  /// in English before this table existed.
+  String rightSoFar(int n) => pick('Right so far: $n', 'अब तक सही: $n');
+
+  String gotRight(int n, int of) =>
+      pick('You got $n of $of right', '$of में से $n सही');
+
+  String get doheTitle => pick('FINISH THE DOHA', 'दोहा पूरा कीजिए');
+
+  String get doheSubtitle => pick(
+        'Kabir, Rahim and Tulsidas — the last word is missing',
+        'कबीर, रहीम और तुलसीदास — अंतिम शब्द छूट गया है',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(

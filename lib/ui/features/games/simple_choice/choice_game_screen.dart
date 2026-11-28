@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/config/senior_mode.dart';
+import 'package:puzzle/config/senior_strings.dart';
 
 import '../../../../providers/user_providers.dart';
 import '../../../../config/rewards.dart';
@@ -34,6 +35,18 @@ class ChoiceGameScreen extends ConsumerStatefulWidget {
   /// generated rather than written down. Takes precedence over [pool].
   final List<ChoiceQuestion> Function(Random random, int count)? generate;
 
+  /// Sets the prompt a size smaller, for a game whose prompts are long lines
+  /// of Devanagari rather than a short phrase or a sum.
+  ///
+  /// Measured rather than guessed: at the largest text setting, which puts
+  /// the scale at its 1.6 ceiling, every line of every doha fits the card on
+  /// one line at [DesignSystem.fontSizeMD] and a third of them do not at
+  /// fontSizeXL. A doha that wraps mid-line loses the metre, which is the
+  /// thing he actually remembers it by, so this is legibility rather than
+  /// tidiness. Opt-in, so the games whose prompts are short sums keep the
+  /// larger type.
+  final bool compactPrompt;
+
   const ChoiceGameScreen({
     super.key,
     required this.gameId,
@@ -41,6 +54,7 @@ class ChoiceGameScreen extends ConsumerStatefulWidget {
     required this.subtitle,
     this.pool = const [],
     this.generate,
+    this.compactPrompt = false,
   });
 
   @override
@@ -130,12 +144,13 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
   void _finish() {
     HapticFeedbackUtil.victory();
     ref.read(gameStreakNotifierProvider.notifier).completeGame(widget.gameId);
+    final s = SeniorStrings.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (_) => GameCompletionDialog(
         title: widget.title.toUpperCase(),
-        message: 'You got $_right of ${_round.length} right',
+        message: s.gotRight(_right, _round.length),
         onHome: () {
           Navigator.of(context).pop();
           Navigator.of(context).pop();
@@ -159,6 +174,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final q = _question;
+    final s = SeniorStrings.of(context);
 
     return GameScaffold(
       title: widget.title.toUpperCase(),
@@ -166,7 +182,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
       actions: [
         IconButton(
           icon: const Icon(Icons.refresh_rounded),
-          tooltip: 'Start again',
+          tooltip: s.startAgain,
           onPressed: _startRound,
         ),
       ],
@@ -177,7 +193,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Question ${_index + 1} of ${_round.length}',
+                s.questionCount(_index + 1, _round.length),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: DesignSystem.fontSizeSM,
@@ -197,9 +213,11 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
                       q.prompt,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: DesignSystem.fontSizeXL,
+                        fontSize: widget.compactPrompt
+                            ? DesignSystem.fontSizeMD
+                            : DesignSystem.fontSizeXL,
                         fontWeight: FontWeight.w800,
-                        height: 1.4,
+                        height: 1.5,
                         color: scheme.onSurface,
                       ),
                     ),
@@ -226,7 +244,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
               if (!SeniorMode.disableScoring) ...[
                 const SizedBox(height: DesignSystem.spaceMD),
                 Text(
-                  'Right so far: $_right',
+                  s.rightSoFar(_right),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: DesignSystem.fontSizeSM,
