@@ -164,6 +164,7 @@ import '../ui/features/games/rhythm_master/rhythm_master_metadata.dart';
 import '../ui/features/games/trace_path/trace_path_metadata.dart';
 import '../ui/features/games/target_number/target_number_metadata.dart';
 import '../ui/features/games/arithmetic_chain/arithmetic_chain_metadata.dart';
+import '../ui/features/games/check_the_work/check_the_work_metadata.dart';
 import '../ui/features/games/magic_squares/magic_squares_metadata.dart';
 import '../ui/features/games/kenken/kenken_metadata.dart';
 import '../ui/features/games/typing_speed/typing_speed_metadata.dart';
@@ -495,6 +496,7 @@ List<GameMetadata> _buildGameList() {
     tracePathMetadata,
     targetNumberMetadata,
     arithmeticChainMetadata,
+    checkTheWorkMetadata,
     magicSquaresMetadata,
     kenkenMetadata,
     typingSpeedMetadata,

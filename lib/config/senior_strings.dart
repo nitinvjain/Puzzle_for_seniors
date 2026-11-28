@@ -212,6 +212,25 @@ class SeniorStrings {
 
   String get testTheVoice => pick('Test the voice', 'पढ़ने की आवाज़ जाँचिए');
 
+  // --- marking the copy -----------------------------------------------------
+
+  String get checkWorkTitle => pick('CHECK THE COPY', 'कॉपी जाँचिए');
+
+  String get checkWorkSubtitle => pick(
+        'One line of the working is wrong',
+        'हल की एक पंक्ति ग़लत है',
+      );
+
+  String get findTheWrongLine => pick(
+        'Which line did the pupil get wrong?',
+        'छात्र ने किस पंक्ति में ग़लती की है?',
+      );
+
+  String get nextCopy => pick('Next copy', 'अगली कॉपी');
+
+  String copiesMarked(int n) =>
+      pick('Copies marked: $n', 'जाँची गई कॉपियाँ: $n');
+
   String speechTest(String report) =>
       pick('Speech: $report', 'आवाज़ पढ़ने की जाँच: $report');
 
