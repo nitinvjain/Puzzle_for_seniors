@@ -246,6 +246,13 @@ class SeniorStrings {
         'पुराना फ़िल्मी गीत — यह किसकी आवाज़ है?',
       );
 
+  String get hisabTitle => pick('ANNAS AND RUPEES', 'पुराना हिसाब');
+
+  String get hisabSubtitle => pick(
+        'Sixteen annas to the rupee',
+        'सोलह आने का एक रुपया',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(
