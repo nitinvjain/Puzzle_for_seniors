@@ -267,6 +267,13 @@ class SeniorStrings {
         'तस्वीर में क्या है?',
       );
 
+  String get galtiTitle => pick('FIND THE MISTAKE', 'ग़लती खोजिए');
+
+  String get galtiSubtitle => pick(
+        'One line of the sum may be wrong',
+        'हिसाब की कोई एक पंक्ति ग़लत हो सकती है',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(
