@@ -395,6 +395,24 @@ const Map<String, _QuizFigureDraw> _figures = <String, _QuizFigureDraw>{
   'hm_pankha': _f_hm_pankha,
   'hm_kursi': _f_hm_kursi,
   'hm_sandook': _f_hm_sandook,
+  'fs_rakhi': _f_fs_rakhi,
+  'fs_pichkari': _f_fs_pichkari,
+  'fs_toran': _f_fs_toran,
+  'fs_kalash': _f_fs_kalash,
+  'fs_pataka': _f_fs_pataka,
+  'an_kauwa': _f_an_kauwa,
+  'an_khargosh': _f_an_khargosh,
+  'an_billi': _f_an_billi,
+  'an_titli': _f_an_titli,
+  'mn_gullak': _f_mn_gullak,
+  'mn_note': _f_mn_note,
+  'fl_gulab': _f_fl_gulab,
+  'fl_genda': _f_fl_genda,
+  'fl_kamal': _f_fl_kamal,
+  'fl_surajmukhi': _f_fl_surajmukhi,
+  'tr_nariyal': _f_tr_nariyal,
+  'tr_bargad': _f_tr_bargad,
+  'tr_tulsi': _f_tr_tulsi,
 };
 
 void _f_ang_right(_Pen p) {
@@ -3864,4 +3882,405 @@ void _f_hm_sandook(_Pen p) {
   p.e(20,62,4,6,_ink,1.8,_shade2);
   p.e(80,62,4,6,_ink,1.8,_shade2);
   p.l(12,80,88,80,_ink,2.4);
+}
+
+
+// --- the festivals, the garden, and what the money went into -----------------
+//
+// Twenty-one drawn, three thrown away. The buffalo was a grey blob whose
+// horns read as a loop floating above it, and it was too near the cow this
+// file already has -- गाय and भैंस offered against the same drawing is a
+// question with two defensible answers. The goat kept its horns detached
+// from its head however they were drawn. The purse came out as a box, which
+// is what the tin trunk in this file already is.
+//
+// Four more were rebuilt: the rakhi's two curved threads closed into what
+// looked like an eye, and the coconut palm's trunk read as a brick tower
+// with green wires above it.
+
+void _f_fs_rakhi(_Pen p) {
+  p.g(const [4,44,36,48,36,56,4,52],_ink,2,_accent2,true);
+  p.g(const [96,44,64,48,64,56,96,52],_ink,2,_accent2,true);
+  p.l(10,46,10,54,_shade2,1.2);
+  p.l(16,46,16,54,_shade2,1.2);
+  p.l(22,46,22,54,_shade2,1.2);
+  p.l(28,46,28,54,_shade2,1.2);
+  p.l(68,46,68,54,_shade2,1.2);
+  p.l(74,46,74,54,_shade2,1.2);
+  p.l(80,46,80,54,_shade2,1.2);
+  p.l(86,46,86,54,_shade2,1.2);
+  p.e(61,48,6,6,_ink,1.6,_shade2);
+  p.e(58.9,54.47,6,6,_ink,1.6,_shade2);
+  p.e(53.4,58.46,6,6,_ink,1.6,_shade2);
+  p.e(46.6,58.46,6,6,_ink,1.6,_shade2);
+  p.e(41.1,54.47,6,6,_ink,1.6,_shade2);
+  p.e(39,48,6,6,_ink,1.6,_shade2);
+  p.e(41.1,41.53,6,6,_ink,1.6,_shade2);
+  p.e(46.6,37.54,6,6,_ink,1.6,_shade2);
+  p.e(53.4,37.54,6,6,_ink,1.6,_shade2);
+  p.e(58.9,41.53,6,6,_ink,1.6,_shade2);
+  p.e(50,48,12,12,_ink,2.2,_accent2);
+  p.e(50,48,5,5,_ink,1.8,_shade2);
+  p.l(5,54,2,74,_accent2,1.8);
+  p.l(8,54,8,74,_accent2,1.8);
+  p.l(11,54,14,74,_accent2,1.8);
+  p.e(8,76,5,4,_ink,1.6,_shade2);
+  p.l(89,54,86,74,_accent2,1.8);
+  p.l(92,54,92,74,_accent2,1.8);
+  p.l(95,54,98,74,_accent2,1.8);
+  p.e(92,76,5,4,_ink,1.6,_shade2);
+}
+
+void _f_fs_pichkari(_Pen p) {
+  p.g(const [18,44,66,44,66,62,18,62],_ink,2.6,_shade3,true);
+  p.e(18,53,5,9,_ink,2.2,_shade3);
+  p.g(const [66,48,80,50,80,56,66,58],_ink,2.4,_shade2,true);
+  p.l(12,53,2,53,_ink,3);
+  p.g(const [2,46,10,46,10,60,2,60],_ink,2.2,_accent2,true);
+  p.a(80,53,10,6,320,80,_accent2,2,null,false);
+  p.a(80,53,17,11,320,80,_shade2,2,null,false);
+  p.a(80,53,24,16,320,80,_green,2,null,false);
+  p.a(80,53,31,21,320,80,_accent,2,null,false);
+}
+
+void _f_fs_toran(_Pen p) {
+  p.l(6,22,94,22,_accent2,3);
+  p.g(const [14,24,19,40,14,52,9,40],_ink,1.8,_green,true);
+  p.l(14,24,14,52,_ink,0.8);
+  p.g(const [26,24,31,40,26,52,21,40],_ink,1.8,_green,true);
+  p.l(26,24,26,52,_ink,0.8);
+  p.g(const [38,24,43,40,38,52,33,40],_ink,1.8,_green,true);
+  p.l(38,24,38,52,_ink,0.8);
+  p.g(const [50,24,55,40,50,52,45,40],_ink,1.8,_green,true);
+  p.l(50,24,50,52,_ink,0.8);
+  p.g(const [62,24,67,40,62,52,57,40],_ink,1.8,_green,true);
+  p.l(62,24,62,52,_ink,0.8);
+  p.g(const [74,24,79,40,74,52,69,40],_ink,1.8,_green,true);
+  p.l(74,24,74,52,_ink,0.8);
+  p.g(const [86,24,91,40,86,52,81,40],_ink,1.8,_green,true);
+  p.l(86,24,86,52,_ink,0.8);
+  p.e(20,30,5,5,_ink,1.6,_shade2);
+  p.e(32,30,5,5,_ink,1.6,_shade2);
+  p.e(44,30,5,5,_ink,1.6,_shade2);
+  p.e(56,30,5,5,_ink,1.6,_shade2);
+  p.e(68,30,5,5,_ink,1.6,_shade2);
+  p.e(80,30,5,5,_ink,1.6,_shade2);
+  p.g(const [4,16,14,16,14,26,4,26],_ink,2,_accent2,true);
+  p.g(const [86,16,96,16,96,26,86,26],_ink,2,_accent2,true);
+}
+
+void _f_fs_kalash(_Pen p) {
+  p.e(50,66,22,20,_ink,2.6,_shade2);
+  p.g(const [40,48,60,48,57,42,43,42],_ink,2.4,_shade2,true);
+  p.e(50,41,12,4,_ink,2.2,_shade3);
+  p.g(const [49,40,34.96,26.58,29.33,17.21,53,38],_ink,1.6,_green,true);
+  p.g(const [50,40,44.53,20.6,42.48,8.84,54,38],_ink,1.6,_green,true);
+  p.g(const [50,40,55.47,20.6,57.52,8.84,54,38],_ink,1.6,_green,true);
+  p.g(const [51,40,65.04,26.58,70.67,17.21,55,38],_ink,1.6,_green,true);
+  p.e(50,20,10,9,_ink,2.4,_accent2);
+  p.g(const [46,12,54,12,50,6],_ink,1.8,_accent2,true);
+  p.a(50,66,15,13,200,100,_accent2,1.2,null,false);
+}
+
+void _f_fs_pataka(_Pen p) {
+  p.g(const [36,46,64,46,64,88,36,88],_ink,2.6,_accent2,true);
+  p.g(const [36,54,64,54,64,60,36,60],_ink,0,_shade2,true);
+  p.g(const [36,72,64,72,64,78,36,78],_ink,0,_shade2,true);
+  p.a(50,46,10,12,200,80,_ink,2,null,false);
+  p.l(69,28,76,28,_shade2,2);
+  p.l(66.36,34.36,71.31,39.31,_shade2,2);
+  p.l(60,37,60,44,_shade2,2);
+  p.l(53.64,34.36,48.69,39.31,_shade2,2);
+  p.l(51,28,44,28,_shade2,2);
+  p.l(53.64,21.64,48.69,16.69,_shade2,2);
+  p.l(60,19,60,12,_shade2,2);
+  p.l(66.36,21.64,71.31,16.69,_shade2,2);
+  p.e(60,28,6,6,_ink,1.6,_accent2);
+}
+
+void _f_an_kauwa(_Pen p) {
+  p.e(46,56,24,17,_ink,2.4,_ink);
+  p.e(70,42,12,11,_ink,2.4,_ink);
+  p.g(const [80,42,92,45,80,48],_ink,2,_shade3,true);
+  p.e(73,39,2,2,_ink,1.2,_white);
+  p.a(44,52,16,11,190,140,_ink,1.6,_shade3,false);
+  p.g(const [22,56,6,50,10,64],_ink,2.2,_ink,true);
+  p.l(44,72,42,84,_ink,1.8);
+  p.l(52,72,54,84,_ink,1.8);
+  p.l(10,86,90,86,_ink,2);
+}
+
+void _f_an_khargosh(_Pen p) {
+  p.e(46,64,24,17,_ink,2.4,_white);
+  p.e(68,52,14,13,_ink,2.4,_white);
+  p.e(64,30,5,16,_ink,2.4,_white);
+  p.e(75,31,5,16,_ink,2.4,_white);
+  p.e(64,31,2.4,11,_ink,0,_shade2);
+  p.e(75,32,2.4,11,_ink,0,_shade2);
+  p.e(73,50,2,2,_ink,0,_ink);
+  p.e(80,56,3,2.4,_ink,1.6,_shade2);
+  p.l(80,56,92,52,_ink,0.9);
+  p.l(80,57,92,60,_ink,0.9);
+  p.e(24,62,8,8,_ink,2.2,_white);
+  p.a(40,80,10,6,0,180,_ink,2,_white,false);
+  p.a(62,80,10,6,0,180,_ink,2,_white,false);
+}
+
+void _f_an_billi(_Pen p) {
+  p.e(44,62,24,17,_ink,2.4,_shade2);
+  p.e(70,48,14,13,_ink,2.4,_shade2);
+  p.g(const [60,38,64,24,70,38],_ink,2.2,_shade2,true);
+  p.g(const [78,38,74,24,68,38],_ink,2.2,_shade2,true);
+  p.e(66,46,2,2.4,_ink,0,_ink);
+  p.e(76,46,2,2.4,_ink,0,_ink);
+  p.g(const [69,53,75,53,72,57],_ink,1.6,_accent2,true);
+  p.l(72,57,72,60,_ink,1);
+  p.l(62,54,50,50,_ink,0.9);
+  p.l(62,56,50,58,_ink,0.9);
+  p.l(82,54,94,50,_ink,0.9);
+  p.l(82,56,94,58,_ink,0.9);
+  p.a(26,56,16,18,100,160,_ink,2.4,null,false);
+  p.l(38,78,38,86,_ink,2);
+  p.l(56,78,56,86,_ink,2);
+  p.l(34,56,46,56,_accent2,1.2);
+  p.l(34,62,46,62,_accent2,1.2);
+  p.l(34,68,46,68,_accent2,1.2);
+}
+
+void _f_an_titli(_Pen p) {
+  p.e(50,52,4,22,_ink,2.2,_ink);
+  p.e(50,30,4,5,_ink,2,_ink);
+  p.a(44,26,8,10,200,80,_ink,1.6,null,false);
+  p.a(56,26,8,10,260,80,_ink,1.6,null,false);
+  p.e(28,40,20,16,_ink,2.4,_accent2);
+  p.e(72,40,20,16,_ink,2.4,_accent2);
+  p.e(32,66,15,13,_ink,2.4,_shade2);
+  p.e(68,66,15,13,_ink,2.4,_shade2);
+  p.e(28,40,6,4.8,_ink,1.4,_white);
+  p.e(72,40,6,4.8,_ink,1.4,_white);
+  p.e(32,66,4.5,3.6,_ink,1.4,_white);
+  p.e(68,66,4.5,3.6,_ink,1.4,_white);
+}
+
+void _f_mn_gullak(_Pen p) {
+  p.e(50,62,28,24,_ink,2.6,_accent2);
+  p.g(const [40,40,60,40,57,34,43,34],_ink,2.4,_accent2,true);
+  p.e(50,33,10,4,_ink,2.2,_accent2);
+  p.g(const [42,52,58,52,58,56,42,56],_ink,2.4,_ink,true);
+  p.a(50,62,20,17,200,100,_shade2,1.4,null,false);
+  p.e(50,88,16,4,_ink,1.4,_shade3);
+  p.e(78,34,7,7,_ink,2,_shade2);
+  p.l(75,34,81,34,_ink,1);
+}
+
+void _f_mn_note(_Pen p) {
+  p.g(const [8,32,92,32,92,72,8,72],_ink,2.6,_green,true);
+  p.g(const [14,38,86,38,86,66,14,66],_ink,1.4,null,true);
+  p.e(28,52,11,13,_ink,1.8,_white);
+  p.g(const [60,44,82,44,82,50,60,50],_ink,0,_white,true);
+  p.g(const [60,56,74,56,74,60,60,60],_ink,0,_white,true);
+  p.l(46,38,46,66,_ink,0.8);
+  p.l(50,38,50,66,_ink,0.8);
+  p.e(50,52,0,0,_ink,0,null);
+}
+
+void _f_fl_gulab(_Pen p) {
+  p.e(62.1,38,11.44,11.44,_ink,1.6,_accent2);
+  p.e(56.05,48.48,11.44,11.44,_ink,1.6,_accent2);
+  p.e(43.95,48.48,11.44,11.44,_ink,1.6,_accent2);
+  p.e(37.9,38,11.44,11.44,_ink,1.6,_accent2);
+  p.e(43.95,27.52,11.44,11.44,_ink,1.6,_accent2);
+  p.e(56.05,27.52,11.44,11.44,_ink,1.6,_accent2);
+  p.e(57.62,42.4,8.32,8.32,_ink,1.6,_accent2);
+  p.e(50,46.8,8.32,8.32,_ink,1.6,_accent2);
+  p.e(42.38,42.4,8.32,8.32,_ink,1.6,_accent2);
+  p.e(42.38,33.6,8.32,8.32,_ink,1.6,_accent2);
+  p.e(50,29.2,8.32,8.32,_ink,1.6,_accent2);
+  p.e(57.62,33.6,8.32,8.32,_ink,1.6,_accent2);
+  p.e(54.76,40.75,5.2,5.2,_ink,1.6,_accent2);
+  p.e(50,43.5,5.2,5.2,_ink,1.6,_accent2);
+  p.e(45.24,40.75,5.2,5.2,_ink,1.6,_accent2);
+  p.e(45.24,35.25,5.2,5.2,_ink,1.6,_accent2);
+  p.e(50,32.5,5.2,5.2,_ink,1.6,_accent2);
+  p.e(54.76,35.25,5.2,5.2,_ink,1.6,_accent2);
+  p.e(50,38,7,7,_ink,1.6,_shade2);
+  p.l(50,60,50,90,_green,2.6);
+  p.a(36,70,14,9,300,70,_ink,2,_green,false);
+  p.a(64,78,14,9,150,70,_ink,2,_green,false);
+  p.l(46,68,42,64,_ink,1.4);
+  p.l(54,76,58,72,_ink,1.4);
+}
+
+void _f_fl_genda(_Pen p) {
+  p.e(68.6,40,9,9,_ink,1.2,_shade2);
+  p.e(67.18,47.12,9,9,_ink,1.2,_shade2);
+  p.e(63.15,53.15,9,9,_ink,1.2,_shade2);
+  p.e(57.12,57.18,9,9,_ink,1.2,_shade2);
+  p.e(50,58.6,9,9,_ink,1.2,_shade2);
+  p.e(42.88,57.18,9,9,_ink,1.2,_shade2);
+  p.e(36.85,53.15,9,9,_ink,1.2,_shade2);
+  p.e(32.82,47.12,9,9,_ink,1.2,_shade2);
+  p.e(31.4,40,9,9,_ink,1.2,_shade2);
+  p.e(32.82,32.88,9,9,_ink,1.2,_shade2);
+  p.e(36.85,26.85,9,9,_ink,1.2,_shade2);
+  p.e(42.88,22.82,9,9,_ink,1.2,_shade2);
+  p.e(50,21.4,9,9,_ink,1.2,_shade2);
+  p.e(57.12,22.82,9,9,_ink,1.2,_shade2);
+  p.e(63.15,26.85,9,9,_ink,1.2,_shade2);
+  p.e(67.18,32.88,9,9,_ink,1.2,_shade2);
+  p.e(64.88,40,7.2,7.2,_ink,1.2,_shade2);
+  p.e(62.52,48.04,7.2,7.2,_ink,1.2,_shade2);
+  p.e(56.18,53.54,7.2,7.2,_ink,1.2,_shade2);
+  p.e(47.88,54.73,7.2,7.2,_ink,1.2,_shade2);
+  p.e(40.26,51.25,7.2,7.2,_ink,1.2,_shade2);
+  p.e(35.72,44.19,7.2,7.2,_ink,1.2,_shade2);
+  p.e(35.72,35.81,7.2,7.2,_ink,1.2,_shade2);
+  p.e(40.26,28.75,7.2,7.2,_ink,1.2,_shade2);
+  p.e(47.88,25.27,7.2,7.2,_ink,1.2,_shade2);
+  p.e(56.18,26.46,7.2,7.2,_ink,1.2,_shade2);
+  p.e(62.52,31.96,7.2,7.2,_ink,1.2,_shade2);
+  p.e(60.54,40,5.1,5.1,_ink,1.2,_shade2);
+  p.e(56.57,48.24,5.1,5.1,_ink,1.2,_shade2);
+  p.e(47.65,50.28,5.1,5.1,_ink,1.2,_shade2);
+  p.e(40.5,44.57,5.1,5.1,_ink,1.2,_shade2);
+  p.e(40.5,35.43,5.1,5.1,_ink,1.2,_shade2);
+  p.e(47.65,29.72,5.1,5.1,_ink,1.2,_shade2);
+  p.e(56.57,31.76,5.1,5.1,_ink,1.2,_shade2);
+  p.e(50,40,7,7,_ink,1.4,_accent2);
+  p.l(50,62,50,90,_green,2.6);
+  p.a(36,72,13,8,300,70,_ink,1.8,_green,false);
+  p.a(64,80,13,8,150,70,_ink,1.8,_green,false);
+}
+
+void _f_fl_kamal(_Pen p) {
+  p.l(4,80,96,80,_accent,1.6);
+  p.a(4,80,92,7,180,180,_accent,1,null,false);
+  p.e(22,76,20,6,_ink,2,_green);
+  p.g(const [26,36,36,52,26,58,16,52],_ink,2,_shade,true);
+  p.g(const [37,25,47,44,37,50,27,44],_ink,2,_shade,true);
+  p.g(const [50,19,60,40,50,46,40,40],_ink,2,_shade,true);
+  p.g(const [63,25,73,44,63,50,53,44],_ink,2,_shade,true);
+  p.g(const [74,36,84,52,74,58,64,52],_ink,2,_shade,true);
+  p.e(50,50,13,8,_ink,2,_accent2);
+  p.l(50,58,52,80,_green,2.2);
+}
+
+void _f_fl_surajmukhi(_Pen p) {
+  p.g(const [60,38,79.78,34.41,84,38,79.78,41.59],_ink,1.4,_shade2,true);
+  p.g(const [59.24,41.83,78.89,46.08,81.41,51.01,76.14,52.72],_ink,1.4,_shade2,true);
+  p.g(const [57.07,45.07,73.6,56.52,74.04,62.04,68.52,61.6],_ink,1.4,_shade2,true);
+  p.g(const [53.83,47.24,64.72,64.14,63.01,69.41,58.08,66.89],_ink,1.4,_shade2,true);
+  p.g(const [50,48,53.59,67.78,50,72,46.41,67.78],_ink,1.4,_shade2,true);
+  p.g(const [46.17,47.24,41.92,66.89,36.99,69.41,35.28,64.14],_ink,1.4,_shade2,true);
+  p.g(const [42.93,45.07,31.48,61.6,25.96,62.04,26.4,56.52],_ink,1.4,_shade2,true);
+  p.g(const [40.76,41.83,23.86,52.72,18.59,51.01,21.11,46.08],_ink,1.4,_shade2,true);
+  p.g(const [40,38,20.22,41.59,16,38,20.22,34.41],_ink,1.4,_shade2,true);
+  p.g(const [40.76,34.17,21.11,29.92,18.59,24.99,23.86,23.28],_ink,1.4,_shade2,true);
+  p.g(const [42.93,30.93,26.4,19.48,25.96,13.96,31.48,14.4],_ink,1.4,_shade2,true);
+  p.g(const [46.17,28.76,35.28,11.86,36.99,6.59,41.92,9.11],_ink,1.4,_shade2,true);
+  p.g(const [50,28,46.41,8.22,50,4,53.59,8.22],_ink,1.4,_shade2,true);
+  p.g(const [53.83,28.76,58.08,9.11,63.01,6.59,64.72,11.86],_ink,1.4,_shade2,true);
+  p.g(const [57.07,30.93,68.52,14.4,74.04,13.96,73.6,19.48],_ink,1.4,_shade2,true);
+  p.g(const [59.24,34.17,76.14,23.28,81.41,24.99,78.89,29.92],_ink,1.4,_shade2,true);
+  p.e(50,38,15,15,_ink,2.4,_accent2);
+  p.e(57,38,2.2,2.2,_ink,0.9,_ink);
+  p.e(54.41,43.44,2.2,2.2,_ink,0.9,_ink);
+  p.e(48.54,44.85,2.2,2.2,_ink,0.9,_ink);
+  p.e(43.76,41.18,2.2,2.2,_ink,0.9,_ink);
+  p.e(43.61,35.15,2.2,2.2,_ink,0.9,_ink);
+  p.e(48.19,31.24,2.2,2.2,_ink,0.9,_ink);
+  p.e(54.11,32.34,2.2,2.2,_ink,0.9,_ink);
+  p.l(50,54,50,92,_green,2.8);
+  p.a(34,70,15,9,300,70,_ink,2,_green,false);
+  p.a(66,80,15,9,150,70,_ink,2,_green,false);
+}
+
+void _f_tr_nariyal(_Pen p) {
+  p.l(6,88,94,88,_ink,2.2);
+  p.g(const [40,36,50,34,62,88,48,88],_ink,2.6,_accent2,true);
+  p.l(41,44,52,42,_ink,1);
+  p.l(41.9,50,53.3,48,_ink,1);
+  p.l(42.8,56,54.6,54,_ink,1);
+  p.l(43.7,62,55.9,60,_ink,1);
+  p.l(44.6,68,57.2,66,_ink,1);
+  p.l(45.5,74,58.5,72,_ink,1);
+  p.l(46.4,80,59.8,78,_ink,1);
+  p.g(const [45,30,31.33,27.76,14.93,37.52],_green,2.6,null,false);
+  p.l(34.48,32.63,33.45,39.63,_green,1.2);
+  p.l(34.48,32.63,35.5,25.63,_green,1.2);
+  p.l(26.96,34.51,25.93,41.51,_green,1.2);
+  p.l(26.96,34.51,27.98,27.51,_green,1.2);
+  p.l(19.44,36.4,18.41,43.4,_green,1.2);
+  p.l(19.44,36.4,20.47,29.4,_green,1.2);
+  p.g(const [45,30,28.51,21.15,14.09,24.31],_green,2.6,null,false);
+  p.l(34.18,28.01,34.96,35.01,_green,1.2);
+  p.l(34.18,28.01,33.41,21.01,_green,1.2);
+  p.l(26.45,26.58,27.23,33.58,_green,1.2);
+  p.l(26.45,26.58,25.68,19.58,_green,1.2);
+  p.l(18.73,25.16,19.5,32.16,_green,1.2);
+  p.l(18.73,25.16,17.95,18.16,_green,1.2);
+  p.g(const [45,30,31.65,15.57,24.43,13.15],_green,2.6,null,false);
+  p.l(37.8,24.1,40.1,31.1,_green,1.2);
+  p.l(37.8,24.1,35.5,17.1,_green,1.2);
+  p.l(32.66,19.89,34.96,26.89,_green,1.2);
+  p.l(32.66,19.89,30.36,12.89,_green,1.2);
+  p.l(27.52,15.67,29.81,22.67,_green,1.2);
+  p.l(27.52,15.67,25.22,8.67,_green,1.2);
+  p.g(const [45,30,52.22,15.57,65.57,13.15],_green,2.6,null,false);
+  p.l(52.2,24.1,54.5,31.1,_green,1.2);
+  p.l(52.2,24.1,49.9,17.1,_green,1.2);
+  p.l(57.34,19.89,59.64,26.89,_green,1.2);
+  p.l(57.34,19.89,55.04,12.89,_green,1.2);
+  p.l(62.48,15.67,64.78,22.67,_green,1.2);
+  p.l(62.48,15.67,60.19,8.67,_green,1.2);
+  p.g(const [45,30,59.42,21.15,75.91,24.31],_green,2.6,null,false);
+  p.l(55.82,28.01,56.59,35.01,_green,1.2);
+  p.l(55.82,28.01,55.04,21.01,_green,1.2);
+  p.l(63.55,26.58,64.32,33.58,_green,1.2);
+  p.l(63.55,26.58,62.77,19.58,_green,1.2);
+  p.l(71.27,25.16,72.05,32.16,_green,1.2);
+  p.l(71.27,25.16,70.5,18.16,_green,1.2);
+  p.g(const [45,30,61.4,27.76,75.07,37.52],_green,2.6,null,false);
+  p.l(55.52,32.63,54.5,39.63,_green,1.2);
+  p.l(55.52,32.63,56.55,25.63,_green,1.2);
+  p.l(63.04,34.51,62.02,41.51,_green,1.2);
+  p.l(63.04,34.51,64.07,27.51,_green,1.2);
+  p.l(70.56,36.4,69.53,43.4,_green,1.2);
+  p.l(70.56,36.4,71.59,29.4,_green,1.2);
+  p.e(38,34,5,5,_ink,1.8,_accent2);
+  p.e(45,31,5,5,_ink,1.8,_accent2);
+  p.e(52,34,5,5,_ink,1.8,_accent2);
+}
+
+void _f_tr_bargad(_Pen p) {
+  p.l(6,88,94,88,_ink,2.2);
+  p.a(50,44,40,26,180,180,_ink,2.6,_green,false);
+  p.a(30,40,18,14,180,180,_ink,1.6,null,false);
+  p.a(70,40,18,14,180,180,_ink,1.6,null,false);
+  p.g(const [42,44,58,44,62,88,38,88],_ink,2.6,_accent2,true);
+  p.l(16,44,16,80,_accent2,1.8);
+  p.e(16,81,2,3,_ink,1.2,_accent2);
+  p.l(26,44,26,80,_accent2,1.8);
+  p.e(26,81,2,3,_ink,1.2,_accent2);
+  p.l(74,44,74,80,_accent2,1.8);
+  p.e(74,81,2,3,_ink,1.2,_accent2);
+  p.l(84,44,84,80,_accent2,1.8);
+  p.e(84,81,2,3,_ink,1.2,_accent2);
+  p.l(34,46,34,70,_accent2,1.4);
+  p.l(66,46,66,70,_accent2,1.4);
+  p.l(44,56,56,56,_ink,1);
+}
+
+void _f_tr_tulsi(_Pen p) {
+  p.g(const [30,62,70,62,64,88,36,88],_ink,2.6,_accent2,true);
+  p.g(const [26,56,74,56,74,64,26,64],_ink,2.4,_accent2,true);
+  p.l(50,34,50,56,_green,2.4);
+  p.a(42,38,16,7,180,160,_ink,1.8,_green,false);
+  p.a(58,38,16,7,200,160,_ink,1.8,_green,false);
+  p.a(43.5,44,13,7,180,160,_ink,1.8,_green,false);
+  p.a(56.5,44,13,7,200,160,_ink,1.8,_green,false);
+  p.a(45,50,10,7,180,160,_ink,1.8,_green,false);
+  p.a(55,50,10,7,200,160,_ink,1.8,_green,false);
+  p.e(50,30,4,5,_ink,1.8,_green);
+  p.l(34,88,66,88,_ink,2);
 }
