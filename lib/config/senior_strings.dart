@@ -260,6 +260,13 @@ class SeniorStrings {
         'पर्यायवाची, विलोम और मुहावरे',
       );
 
+  String get pehchanTitle => pick('WHAT IS THIS?', 'पहचानिए');
+
+  String get pehchanSubtitle => pick(
+        'Name the thing in the picture',
+        'तस्वीर में क्या है?',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(

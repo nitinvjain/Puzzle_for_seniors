@@ -317,6 +317,23 @@ const Map<String, _QuizFigureDraw> _figures = <String, _QuizFigureDraw>{
   'sci_compass': _f_sci_compass,
   'sci_states': _f_sci_states,
   'sci_eclipse': _f_sci_eclipse,
+  'obj_lantern': _f_obj_lantern,
+  'obj_charkha': _f_obj_charkha,
+  'obj_ghada': _f_obj_ghada,
+  'obj_tarazu': _f_obj_tarazu,
+  'obj_slate': _f_obj_slate,
+  'obj_davat': _f_obj_davat,
+  'obj_chhata': _f_obj_chhata,
+  'obj_tala': _f_obj_tala,
+  'obj_radio': _f_obj_radio,
+  'obj_cycle': _f_obj_cycle,
+  'obj_hookah': _f_obj_hookah,
+  'obj_chabi': _f_obj_chabi,
+  'obj_chashma': _f_obj_chashma,
+  'obj_diya': _f_obj_diya,
+  'obj_kitab': _f_obj_kitab,
+  'obj_kainchi': _f_obj_kainchi,
+  'obj_tabla': _f_obj_tabla,
 };
 
 void _f_ang_right(_Pen p) {
@@ -2391,4 +2408,216 @@ class _FigurePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FigurePainter old) => old.draw != draw;
+}
+
+
+// --- the things in his house, then ------------------------------------------
+//
+// Drawn for the Pehchaniye game rather than for a quiz question, but they
+// live here because this is where the pen is and the pen is private to this
+// library. Each was rendered and looked at before it shipped, which is how a
+// hookah whose pipe was three disconnected arcs floating beside it, an
+// inkwell that read as a flowerpot, and a lantern whose handle floated above
+// its own cap were all caught. A hand mill and a well were drawn, looked at,
+// and thrown away: neither could be made to read as itself, and a picture he
+// cannot name is not a question, it is a failure handed to him.
+
+void _f_obj_lantern(_Pen p) {
+  p.l(39,30,39,24,_ink,1.4);
+  p.l(61,30,61,24,_ink,1.4);
+  p.a(50,24,11,8,180,180,_ink,1.4,null,false);
+  p.g(const [36,30,64,30,60,38,40,38],_ink,1.8,_shade3,true);
+  p.l(40,34,60,34,_ink,1);
+  p.g(const [40,38,60,38,63,70,37,70],_ink,1.8,_white,true);
+  p.e(50,54,7,10,_accent2,1.4,_shade2);
+  p.l(50,62,50,68,_ink,1.2);
+  p.g(const [34,70,66,70,62,82,38,82],_ink,1.8,_shade3,true);
+  p.g(const [36,82,64,82,66,88,34,88],_ink,1.8,_shade3,true);
+  p.e(62,76,3,3,_ink,1.2,null);
+}
+
+void _f_obj_charkha(_Pen p) {
+  p.l(10,86,90,86,_ink,2.2);
+  p.e(36,54,26,26,_ink,2,_white);
+  p.e(36,54,3,3,_ink,1.6,_ink);
+  p.l(10,54,62,54,_ink,1);
+  p.l(13.48,41,58.52,67,_ink,1);
+  p.l(23,31.48,49,76.52,_ink,1);
+  p.l(36,28,36,80,_ink,1);
+  p.l(49,31.48,23,76.52,_ink,1);
+  p.l(58.52,41,13.48,67,_ink,1);
+  p.l(36,54,36,86,_ink,1.8);
+  p.l(78,64,78,86,_ink,1.8);
+  p.e(78,64,6,6,_ink,1.6,_white);
+  p.l(36,28,78,58,_accent,1.2);
+  p.l(36,80,78,70,_accent,1.2);
+  p.l(84,64,95,64,_ink,1.4);
+}
+
+void _f_obj_ghada(_Pen p) {
+  p.e(50,58,28,25,_ink,2,_shade2);
+  p.g(const [38,36,62,36,58,30,42,30],_ink,1.8,_shade2,true);
+  p.e(50,29,12,4,_ink,1.8,_shade3);
+  p.a(50,58,20,17,200,100,_accent2,1.2,null,false);
+}
+
+void _f_obj_tarazu(_Pen p) {
+  p.l(50,22,50,70,_ink,2);
+  p.g(const [40,70,60,70,64,78,36,78],_ink,1.8,_shade3,true);
+  p.l(18,28,82,28,_ink,2);
+  p.e(50,24,3,3,_ink,1.6,_ink);
+  p.l(18,28,9,44,_ink,1);
+  p.l(18,28,27,44,_ink,1);
+  p.a(18,44,11,7,0,180,_ink,1.8,_shade,false);
+  p.l(82,28,73,44,_ink,1);
+  p.l(82,28,91,44,_ink,1);
+  p.a(82,44,11,7,0,180,_ink,1.8,_shade,false);
+  p.l(50,28,50,22,_ink,1.4);
+}
+
+void _f_obj_slate(_Pen p) {
+  p.g(const [16,22,84,22,84,80,16,80],_ink,2,_shade2,true);
+  p.g(const [23,29,77,29,77,73,23,73],_ink,1.6,_shade3,true);
+  p.l(30,40,46,40,_accent,1.4);
+  p.l(30,51,58,51,_accent,1.4);
+  p.l(30,62,40,62,_accent,1.4);
+  p.g(const [62,66,70,58,73,61,65,69],_ink,1.2,_white,true);
+}
+
+void _f_obj_davat(_Pen p) {
+  p.l(14,78,86,78,_ink,1.6);
+  p.g(const [34,78,62,78,60,60,36,60],_ink,2,_shade,true);
+  p.g(const [36,60,60,60,56,54,40,54],_ink,1.8,_shade,true);
+  p.g(const [42,54,54,54,54,48,42,48],_ink,1.8,_shade3,true);
+  p.e(48,47,6,2.5,_ink,1.8,_shade3);
+  p.g(const [36,70,60,70,60,77,36,77],_ink,0,_accent,true);
+  p.l(84,18,54,46,_ink,2.2);
+  p.l(80,22,84,18,_ink,3);
+  p.g(const [54,46,60,40,62,43,56,49],_ink,1.2,_ink,true);
+}
+
+void _f_obj_chhata(_Pen p) {
+  p.a(50,56,36,30,180,180,_ink,2,_shade,false);
+  p.l(50,56,26,56,_ink,0);
+  p.l(50,56,50,56,_ink,0);
+  p.l(50,56,74,56,_ink,0);
+  p.l(50,26,50,56,_ink,1);
+  p.a(50,56,18,15,180,180,_ink,1,null,false);
+  p.a(50,56,36,30,180,60,_ink,1.4,null,false);
+  p.l(50,26,50,78,_ink,2);
+  p.a(44,78,6,6,0,180,_ink,2,null,false);
+  p.l(50,22,50,26,_ink,1.6);
+}
+
+void _f_obj_tala(_Pen p) {
+  p.a(50,46,16,16,180,180,_ink,3,null,false);
+  p.l(34,46,34,52,_ink,3);
+  p.l(66,46,66,52,_ink,3);
+  p.g(const [28,50,72,50,72,84,28,84],_ink,2,_shade2,true);
+  p.e(50,63,5,5,_ink,1.6,_ink);
+  p.g(const [47,63,53,63,51,75,49,75],_ink,0,_ink,true);
+}
+
+void _f_obj_radio(_Pen p) {
+  p.g(const [14,32,86,32,86,80,14,80],_ink,2,_shade2,true);
+  p.a(50,32,36,10,180,180,_ink,2,_shade2,false);
+  p.g(const [22,42,54,42,54,70,22,70],_ink,1.6,_shade3,true);
+  p.l(26,44,26,68,_ink,0.8);
+  p.l(31,44,31,68,_ink,0.8);
+  p.l(36,44,36,68,_ink,0.8);
+  p.l(41,44,41,68,_ink,0.8);
+  p.l(46,44,46,68,_ink,0.8);
+  p.l(51,44,51,68,_ink,0.8);
+  p.e(70,50,10,10,_ink,1.8,_white);
+  p.l(70,50,76,45,_accent2,1.4);
+  p.e(64,72,3,3,_ink,1.4,_shade3);
+  p.e(76,72,3,3,_ink,1.4,_shade3);
+}
+
+void _f_obj_cycle(_Pen p) {
+  p.e(24,66,16,16,_ink,2,_white);
+  p.e(76,66,16,16,_ink,2,_white);
+  p.e(24,66,2,2,_ink,1.2,_ink);
+  p.e(76,66,2,2,_ink,1.2,_ink);
+  p.g(const [24,66,44,66,52,44,34,44],_ink,1.8,null,true);
+  p.l(44,66,76,66,_ink,1.8);
+  p.l(52,44,76,66,_ink,1.8);
+  p.l(34,44,30,40,_ink,1.8);
+  p.l(26,40,34,40,_ink,2);
+  p.l(76,66,78,40,_ink,1.8);
+  p.l(70,38,86,38,_ink,2);
+  p.e(44,66,4,4,_ink,1.4,_shade3);
+}
+
+void _f_obj_hookah(_Pen p) {
+  p.e(40,74,22,16,_ink,2,_shade);
+  p.a(40,74,16,11,200,140,_accent,1.2,null,false);
+  p.g(const [33,60,47,60,45,52,35,52],_ink,1.8,_shade3,true);
+  p.l(40,56,40,30,_ink,2.6);
+  p.e(40,30,6,2.5,_ink,1.6,_shade3);
+  p.g(const [33,30,47,30,45,20,35,20],_ink,1.8,_shade2,true);
+  p.e(40,19,8,3,_ink,1.6,_shade3);
+  p.g(const [44,36,58,34,68,40,72,52,68,64,74,72],_ink,2.2,null,false);
+  p.l(74,72,86,78,_ink,2.8);
+}
+
+void _f_obj_chabi(_Pen p) {
+  p.e(28,40,14,14,_ink,2.6,_white);
+  p.e(28,40,5,5,_ink,1.8,_shade3);
+  p.l(40,48,76,76,_ink,3);
+  p.g(const [68,70,74,62,78,65,72,73],_ink,2,_shade3,true);
+  p.g(const [74,74,80,68,84,71,78,77],_ink,2,_shade3,true);
+}
+
+void _f_obj_chashma(_Pen p) {
+  p.e(30,52,16,13,_ink,2.4,_white);
+  p.e(70,52,16,13,_ink,2.4,_white);
+  p.a(50,50,10,7,200,140,_ink,2.2,null,false);
+  p.l(14,46,4,36,_ink,2.2);
+  p.l(86,46,96,36,_ink,2.2);
+}
+
+void _f_obj_diya(_Pen p) {
+  p.a(50,62,24,13,0,180,_ink,2.2,_shade2,false);
+  p.l(26,62,74,62,_ink,2);
+  p.g(const [70,62,80,66,70,66],_ink,1.4,_shade2,true);
+  p.l(72,62,76,58,_ink,1.6);
+  p.e(77,52,5,8,_accent2,1.6,_shade2);
+  p.e(50,78,20,4,_ink,1.4,_shade3);
+}
+
+void _f_obj_kitab(_Pen p) {
+  p.g(const [50,34,16,42,16,76,50,70],_ink,2,_white,true);
+  p.g(const [50,34,84,42,84,76,50,70],_ink,2,_white,true);
+  p.l(50,34,50,70,_ink,2);
+  p.l(22,48,44,46,_accent,1);
+  p.l(56,46,78,48,_accent,1);
+  p.l(22,55,44,53,_accent,1);
+  p.l(56,53,78,55,_accent,1);
+  p.l(22,62,44,60,_accent,1);
+  p.l(56,60,78,62,_accent,1);
+}
+
+void _f_obj_kainchi(_Pen p) {
+  p.g(const [36,62,46,62,74,18,70,16],_ink,2,_shade3,true);
+  p.g(const [64,62,54,62,26,18,30,16],_ink,2,_shade3,true);
+  p.e(50,46,3,3,_ink,1.6,_ink);
+  p.e(32,76,12,10,_ink,2.6,_white);
+  p.e(68,76,12,10,_ink,2.6,_white);
+  p.l(44,62,38,68,_ink,2.2);
+  p.l(56,62,62,68,_ink,2.2);
+}
+
+void _f_obj_tabla(_Pen p) {
+  p.e(32,80,17,6,_ink,1.6,_shade3);
+  p.g(const [19,46,45,46,42,80,22,80],_ink,2,_shade2,true);
+  p.e(32,46,13,5,_ink,2,_white);
+  p.e(32,46,5,2,_ink,1.4,_ink);
+  p.e(70,82,19,6,_ink,1.6,_shade3);
+  p.a(70,58,20,20,0,180,_ink,2,_shade3,false);
+  p.g(const [50,58,90,58,88,82,52,82],_ink,0,_shade3,false);
+  p.l(50,58,52,82,_ink,2);
+  p.l(90,58,88,82,_ink,2);
+  p.e(70,58,20,7,_ink,2,_white);
+  p.e(70,58,7,2.5,_ink,1.4,_ink);
 }

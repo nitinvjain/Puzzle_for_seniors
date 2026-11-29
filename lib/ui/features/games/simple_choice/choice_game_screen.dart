@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/config/senior_mode.dart';
 import 'package:puzzle/config/senior_strings.dart';
+import 'package:puzzle/ui/features/games/quiz_ladder/quiz_figures.dart';
 
 import '../../../../providers/user_providers.dart';
 import '../../../../config/rewards.dart';
@@ -209,6 +210,14 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
                 padding: const EdgeInsets.all(DesignSystem.spaceLG),
                 child: Column(
                   children: [
+                    // The picture, when the question has one. Above the
+                    // prompt rather than below it, because in a game whose
+                    // question is "what is this?" the picture IS the
+                    // question and the words are only the instruction.
+                    if (q.figure != null && hasQuizFigure(q.figure!)) ...[
+                      QuizFigure(q.figure!),
+                      const SizedBox(height: DesignSystem.spaceMD),
+                    ],
                     Text(
                       q.prompt,
                       textAlign: TextAlign.center,
