@@ -334,6 +334,22 @@ const Map<String, _QuizFigureDraw> _figures = <String, _QuizFigureDraw>{
   'obj_kitab': _f_obj_kitab,
   'obj_kainchi': _f_obj_kainchi,
   'obj_tabla': _f_obj_tabla,
+  'mon_taj': _f_mon_taj,
+  'mon_qutub': _f_mon_qutub,
+  'mon_indiagate': _f_mon_indiagate,
+  'mon_charminar': _f_mon_charminar,
+  'mon_redfort': _f_mon_redfort,
+  'mon_gateway': _f_mon_gateway,
+  'mon_konark': _f_mon_konark,
+  'mon_sanchi': _f_mon_sanchi,
+  'mon_hawamahal': _f_mon_hawamahal,
+  'app_microscope': _f_app_microscope,
+  'app_testtube': _f_app_testtube,
+  'app_thermometer': _f_app_thermometer,
+  'app_magnet': _f_app_magnet,
+  'app_prism': _f_app_prism,
+  'app_pulley': _f_app_pulley,
+  'app_circuit': _f_app_circuit,
 };
 
 void _f_ang_right(_Pen p) {
@@ -2620,4 +2636,381 @@ void _f_obj_tabla(_Pen p) {
   p.l(90,58,88,82,_ink,2);
   p.e(70,58,20,7,_ink,2,_white);
   p.e(70,58,7,2.5,_ink,1.4,_ink);
+}
+
+
+// --- monuments and apparatus -------------------------------------------------
+//
+// Drawn rather than photographed, for the same reasons as everything else in
+// this file, and for one more: a photograph of a monument carries somebody's
+// copyright and an uncredited one carries it just as surely. A drawing of a
+// four-hundred-year-old building, made here, carries none.
+//
+// Every one was rendered and looked at. Three were wrong first time and were
+// rebuilt: the microscope was a grey blob with a loose circle beside it and
+// read as no instrument at all, Charminar's four minarets collided into one
+// another above a two-arch bridge, and the Konark wheel had sixteen even
+// spokes, which is the Ashoka Chakra and not the wheel at Konark.
+
+void _f_mon_taj(_Pen p) {
+  p.g(const [6,84,94,84,94,90,6,90],_ink,2,_shade3,true);
+  p.g(const [10,46,18,46,17,84,11,84],_ink,1.8,_white,true);
+  p.e(14,46,5,2,_ink,1.4,_shade3);
+  p.a(14,41,4,4.2,165,210,_ink,2,_white,false);
+  p.l(11.92,43.2,12.4,44,_ink,2);
+  p.l(16.08,43.2,15.6,44,_ink,2);
+  p.l(14,36.2,14,34.2,_ink,1.6);
+  p.e(14,36.4,0.56,0.56,_ink,1.4,_ink);
+  p.g(const [82,46,90,46,89,84,83,84],_ink,1.8,_white,true);
+  p.e(86,46,5,2,_ink,1.4,_shade3);
+  p.a(86,41,4,4.2,165,210,_ink,2,_white,false);
+  p.l(83.92,43.2,84.4,44,_ink,2);
+  p.l(88.08,43.2,87.6,44,_ink,2);
+  p.l(86,36.2,86,34.2,_ink,1.6);
+  p.e(86,36.4,0.56,0.56,_ink,1.4,_ink);
+  p.g(const [30,54,70,54,70,84,30,84],_ink,2,_white,true);
+  p.g(const [37,60,63,60,63,84,37,84],_ink,0,_shade,true);
+  p.a(50,62,13,13,180,180,_ink,1.8,_shade,false);
+  p.l(37,62,37,84,_ink,1.8);
+  p.l(63,62,63,84,_ink,1.8);
+  p.a(50,42,16,16.8,165,210,_ink,2,_white,false);
+  p.l(41.68,50.8,43.6,54,_ink,2);
+  p.l(58.32,50.8,56.4,54,_ink,2);
+  p.l(50,22.8,50,14.8,_ink,1.6);
+  p.e(50,23.6,2.24,2.24,_ink,1.4,_ink);
+  p.a(33,51.88,5.5,5.78,165,210,_ink,2,_white,false);
+  p.l(30.14,54.9,30.8,56,_ink,2);
+  p.l(35.86,54.9,35.2,56,_ink,2);
+  p.l(33,45.27,33,42.52,_ink,1.6);
+  p.e(33,45.55,0.77,0.77,_ink,1.4,_ink);
+  p.a(67,51.88,5.5,5.78,165,210,_ink,2,_white,false);
+  p.l(64.14,54.9,64.8,56,_ink,2);
+  p.l(69.86,54.9,69.2,56,_ink,2);
+  p.l(67,45.27,67,42.52,_ink,1.6);
+  p.e(67,45.55,0.77,0.77,_ink,1.4,_ink);
+}
+
+void _f_mon_qutub(_Pen p) {
+  p.g(const [10,88,90,88,90,93,10,93],_ink,2,_shade3,true);
+  p.g(const [38,88,62,88,58,66,42,66],_ink,2,_shade2,true);
+  p.g(const [42,66,58,66,55,48,45,48],_ink,2,_shade2,true);
+  p.g(const [45,48,55,48,53,33,47,33],_ink,2,_shade2,true);
+  p.g(const [47,33,53,33,52,22,48,22],_ink,2,_shade2,true);
+  p.g(const [38.5,66,61.5,66,59.5,69,38.5,69],_ink,1.6,_shade3,true);
+  p.g(const [41.5,48,58.5,48,56.5,51,41.5,51],_ink,1.6,_shade3,true);
+  p.g(const [43.5,33,56.5,33,54.5,36,43.5,36],_ink,1.6,_shade3,true);
+  p.g(const [44.8,22,55.2,22,53.2,25,44.8,25],_ink,1.6,_shade3,true);
+  p.e(50,21,4,2,_ink,1.6,_shade3);
+  p.a(50,21,4,5,180,180,_ink,1.6,_white,false);
+  p.l(43,78,57,78,_ink,0.8);
+  p.l(43,58,57,58,_ink,0.8);
+  p.l(43,41,57,41,_ink,0.8);
+  p.l(43,28,57,28,_ink,0.8);
+}
+
+void _f_mon_indiagate(_Pen p) {
+  p.g(const [18,86,82,86,82,92,18,92],_ink,2,_shade3,true);
+  p.g(const [24,30,76,30,76,86,24,86],_ink,2.2,_shade2,true);
+  p.g(const [38,56,62,56,62,86,38,86],_ink,0,_paper,true);
+  p.a(50,56,12,14,180,180,_ink,2,_paper,false);
+  p.l(38,56,38,86,_ink,2);
+  p.l(62,56,62,86,_ink,2);
+  p.g(const [20,30,80,30,80,24,20,24],_ink,2,_shade3,true);
+  p.g(const [30,24,70,24,70,18,30,18],_ink,2,_shade3,true);
+  p.e(50,16,5,3,_ink,1.6,_shade3);
+  p.l(28,40,28,52,_ink,1);
+  p.l(72,40,72,52,_ink,1);
+}
+
+void _f_mon_charminar(_Pen p) {
+  p.g(const [16,88,84,88,84,93,16,93],_ink,2,_shade3,true);
+  p.g(const [22,46,78,46,78,88,22,88],_ink,2.2,_shade2,true);
+  p.g(const [38,62,62,62,62,88,38,88],_ink,0,_paper,true);
+  p.a(50,62,12,14,180,180,_ink,2,_paper,false);
+  p.l(38,62,38,88,_ink,2);
+  p.l(62,62,62,88,_ink,2);
+  p.l(22,56,78,56,_ink,1.4);
+  p.g(const [36.5,36,41.5,36,41,46,37,46],_ink,1.4,_shade3,true);
+  p.e(39,36,3.2,1.4,_ink,1,_shade3);
+  p.a(39,32.85,2.6,2.73,165,210,_ink,2,_white,false);
+  p.l(37.65,34.28,37.96,34.8,_ink,2);
+  p.l(40.35,34.28,40.04,34.8,_ink,2);
+  p.l(39,29.73,39,28.43,_ink,1.6);
+  p.e(39,29.86,0.36,0.36,_ink,1.4,_ink);
+  p.g(const [58.5,36,63.5,36,63,46,59,46],_ink,1.4,_shade3,true);
+  p.e(61,36,3.2,1.4,_ink,1,_shade3);
+  p.a(61,32.85,2.6,2.73,165,210,_ink,2,_white,false);
+  p.l(59.65,34.28,59.96,34.8,_ink,2);
+  p.l(62.35,34.28,62.04,34.8,_ink,2);
+  p.l(61,29.73,61,28.43,_ink,1.6);
+  p.e(61,29.86,0.36,0.36,_ink,1.4,_ink);
+  p.g(const [21,24,29,24,28.5,46,21.5,46],_ink,1.8,_white,true);
+  p.e(25,24,5,2,_ink,1.4,_shade3);
+  p.a(25,19,4,4.2,165,210,_ink,2,_white,false);
+  p.l(22.92,21.2,23.4,22,_ink,2);
+  p.l(27.08,21.2,26.6,22,_ink,2);
+  p.l(25,14.2,25,12.2,_ink,1.6);
+  p.e(25,14.4,0.56,0.56,_ink,1.4,_ink);
+  p.l(21,36,29,36,_ink,1);
+  p.g(const [71,24,79,24,78.5,46,71.5,46],_ink,1.8,_white,true);
+  p.e(75,24,5,2,_ink,1.4,_shade3);
+  p.a(75,19,4,4.2,165,210,_ink,2,_white,false);
+  p.l(72.92,21.2,73.4,22,_ink,2);
+  p.l(77.08,21.2,76.6,22,_ink,2);
+  p.l(75,14.2,75,12.2,_ink,1.6);
+  p.e(75,14.4,0.56,0.56,_ink,1.4,_ink);
+  p.l(71,36,79,36,_ink,1);
+}
+
+void _f_mon_redfort(_Pen p) {
+  p.g(const [6,46,94,46,94,88,6,88],_ink,2.2,_shade2,true);
+  p.g(const [8,46,13,46,13,41,10.5,38,8,41],_ink,1.4,_shade2,true);
+  p.g(const [16,46,21,46,21,41,18.5,38,16,41],_ink,1.4,_shade2,true);
+  p.g(const [24,46,29,46,29,41,26.5,38,24,41],_ink,1.4,_shade2,true);
+  p.g(const [32,46,37,46,37,41,34.5,38,32,41],_ink,1.4,_shade2,true);
+  p.g(const [40,46,45,46,45,41,42.5,38,40,41],_ink,1.4,_shade2,true);
+  p.g(const [48,46,53,46,53,41,50.5,38,48,41],_ink,1.4,_shade2,true);
+  p.g(const [56,46,61,46,61,41,58.5,38,56,41],_ink,1.4,_shade2,true);
+  p.g(const [64,46,69,46,69,41,66.5,38,64,41],_ink,1.4,_shade2,true);
+  p.g(const [72,46,77,46,77,41,74.5,38,72,41],_ink,1.4,_shade2,true);
+  p.g(const [80,46,85,46,85,41,82.5,38,80,41],_ink,1.4,_shade2,true);
+  p.g(const [88,46,93,46,93,41,90.5,38,88,41],_ink,1.4,_shade2,true);
+  p.g(const [38,56,62,56,62,88,38,88],_ink,2,_shade3,true);
+  p.g(const [44,70,56,70,56,88,44,88],_ink,0,_paper,true);
+  p.a(50,70,6,7,180,180,_ink,1.8,_paper,false);
+  p.l(44,70,44,88,_ink,1.8);
+  p.l(56,70,56,88,_ink,1.8);
+  p.g(const [29,52,39,52,38,56,30,56],_ink,1.6,_shade3,true);
+  p.a(34,48.25,5,5.25,165,210,_ink,2,_white,false);
+  p.l(31.4,51,32,52,_ink,2);
+  p.l(36.6,51,36,52,_ink,2);
+  p.l(34,42.25,34,39.75,_ink,1.6);
+  p.e(34,42.5,0.7,0.7,_ink,1.4,_ink);
+  p.g(const [61,52,71,52,70,56,62,56],_ink,1.6,_shade3,true);
+  p.a(66,48.25,5,5.25,165,210,_ink,2,_white,false);
+  p.l(63.4,51,64,52,_ink,2);
+  p.l(68.6,51,68,52,_ink,2);
+  p.l(66,42.25,66,39.75,_ink,1.6);
+  p.e(66,42.5,0.7,0.7,_ink,1.4,_ink);
+  p.l(6,88,94,88,_ink,2.2);
+}
+
+void _f_mon_gateway(_Pen p) {
+  p.g(const [10,86,90,86,90,92,10,92],_ink,2,_shade3,true);
+  p.g(const [26,28,74,28,74,86,26,86],_ink,2.2,_shade2,true);
+  p.g(const [38,54,62,54,62,86,38,86],_ink,0,_paper,true);
+  p.a(50,54,12,16,180,180,_ink,2,_paper,false);
+  p.l(38,54,38,86,_ink,2);
+  p.l(62,54,62,86,_ink,2);
+  p.g(const [15,44,25,44,25,86,15,86],_ink,1.8,_shade3,true);
+  p.e(20,44,6,2.5,_ink,1.4,_shade3);
+  p.a(20,38.25,5,5.25,165,210,_ink,2,_white,false);
+  p.l(17.4,41,18,42,_ink,2);
+  p.l(22.6,41,22,42,_ink,2);
+  p.l(20,32.25,20,29.75,_ink,1.6);
+  p.e(20,32.5,0.7,0.7,_ink,1.4,_ink);
+  p.g(const [75,44,85,44,85,86,75,86],_ink,1.8,_shade3,true);
+  p.e(80,44,6,2.5,_ink,1.4,_shade3);
+  p.a(80,38.25,5,5.25,165,210,_ink,2,_white,false);
+  p.l(77.4,41,78,42,_ink,2);
+  p.l(82.6,41,82,42,_ink,2);
+  p.l(80,32.25,80,29.75,_ink,1.6);
+  p.e(80,32.5,0.7,0.7,_ink,1.4,_ink);
+  p.g(const [24,28,76,28,76,22,24,22],_ink,2,_shade3,true);
+  p.a(50,22,13,9,180,180,_ink,1.8,_shade3,false);
+}
+
+void _f_mon_konark(_Pen p) {
+  p.e(50,52,34,34,_ink,2.4,_white);
+  p.e(50,52,28,28,_ink,1.8,_shade2);
+  p.e(50,52,7,7,_ink,2,_shade3);
+  p.l(57,52,78,52,_ink,2.2);
+  p.l(54.95,56.95,69.8,71.8,_ink,2.2);
+  p.l(50,59,50,80,_ink,2.2);
+  p.l(45.05,56.95,30.2,71.8,_ink,2.2);
+  p.l(43,52,22,52,_ink,2.2);
+  p.l(45.05,47.05,30.2,32.2,_ink,2.2);
+  p.l(50,45,50,24,_ink,2.2);
+  p.l(54.95,47.05,69.8,32.2,_ink,2.2);
+  p.l(56.47,54.68,75.87,62.72,_ink,0.9);
+  p.l(52.68,58.47,60.72,77.87,_ink,0.9);
+  p.l(47.32,58.47,39.28,77.87,_ink,0.9);
+  p.l(43.53,54.68,24.13,62.72,_ink,0.9);
+  p.l(43.53,49.32,24.13,41.28,_ink,0.9);
+  p.l(47.32,45.53,39.28,26.13,_ink,0.9);
+  p.l(52.68,45.53,60.72,26.13,_ink,0.9);
+  p.l(56.47,49.32,75.87,41.28,_ink,0.9);
+  p.e(78.64,63.86,2.2,2.2,_ink,1,_shade3);
+  p.e(61.86,80.64,2.2,2.2,_ink,1,_shade3);
+  p.e(38.14,80.64,2.2,2.2,_ink,1,_shade3);
+  p.e(21.36,63.86,2.2,2.2,_ink,1,_shade3);
+  p.e(21.36,40.14,2.2,2.2,_ink,1,_shade3);
+  p.e(38.14,23.36,2.2,2.2,_ink,1,_shade3);
+  p.e(61.86,23.36,2.2,2.2,_ink,1,_shade3);
+  p.e(78.64,40.14,2.2,2.2,_ink,1,_shade3);
+  p.l(16,90,84,90,_ink,2);
+}
+
+void _f_mon_sanchi(_Pen p) {
+  p.l(8,86,92,86,_ink,2.2);
+  p.g(const [16,76,84,76,84,86,16,86],_ink,2,_shade3,true);
+  p.a(50,76,32,30,180,180,_ink,2.4,_shade2,false);
+  p.g(const [42,46,58,46,58,42,42,42],_ink,1.8,_shade3,true);
+  p.l(50,42,50,30,_ink,2);
+  p.l(41,36,59,36,_ink,1.8);
+  p.l(43,32,57,32,_ink,1.8);
+  p.l(45,28,55,28,_ink,1.8);
+  p.g(const [22,66,26,66,26,86,22,86],_ink,1.6,_white,true);
+  p.g(const [74,66,78,66,78,86,74,86],_ink,1.6,_white,true);
+  p.l(20,70,80,70,_ink,1.2);
+  p.l(20,76,80,76,_ink,1.2);
+}
+
+void _f_mon_hawamahal(_Pen p) {
+  p.g(const [10,88,90,88,90,93,10,93],_ink,2,_shade3,true);
+  p.g(const [12,34,88,34,84,88,16,88],_ink,2.2,_shade2,true);
+  p.g(const [13,42,21,42,21,51,13,51],_ink,1.2,_white,true);
+  p.a(17,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [24,42,32,42,32,51,24,51],_ink,1.2,_white,true);
+  p.a(28,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [35,42,43,42,43,51,35,51],_ink,1.2,_white,true);
+  p.a(39,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [46,42,54,42,54,51,46,51],_ink,1.2,_white,true);
+  p.a(50,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [57,42,65,42,65,51,57,51],_ink,1.2,_white,true);
+  p.a(61,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [68,42,76,42,76,51,68,51],_ink,1.2,_white,true);
+  p.a(72,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [79,42,87,42,87,51,79,51],_ink,1.2,_white,true);
+  p.a(83,42,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [16,56,24,56,24,65,16,65],_ink,1.2,_white,true);
+  p.a(20,56,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [28,56,36,56,36,65,28,65],_ink,1.2,_white,true);
+  p.a(32,56,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [40,56,48,56,48,65,40,65],_ink,1.2,_white,true);
+  p.a(44,56,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [52,56,60,56,60,65,52,65],_ink,1.2,_white,true);
+  p.a(56,56,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [64,56,72,56,72,65,64,65],_ink,1.2,_white,true);
+  p.a(68,56,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [76,56,84,56,84,65,76,65],_ink,1.2,_white,true);
+  p.a(80,56,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [20,70,28,70,28,79,20,79],_ink,1.2,_white,true);
+  p.a(24,70,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [33,70,41,70,41,79,33,79],_ink,1.2,_white,true);
+  p.a(37,70,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [46,70,54,70,54,79,46,79],_ink,1.2,_white,true);
+  p.a(50,70,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [59,70,67,70,67,79,59,79],_ink,1.2,_white,true);
+  p.a(63,70,4,4,180,180,_ink,1.2,_white,false);
+  p.g(const [72,70,80,70,80,79,72,79],_ink,1.2,_white,true);
+  p.a(76,70,4,4,180,180,_ink,1.2,_white,false);
+  p.a(50,34,20,12,180,180,_ink,2,_shade3,false);
+  p.l(24,24,24,34,_ink,1);
+  p.l(50,24,50,34,_ink,1);
+  p.l(76,24,76,34,_ink,1);
+}
+
+void _f_app_microscope(_Pen p) {
+  p.g(const [22,84,78,84,74,90,26,90],_ink,2.2,_shade3,true);
+  p.g(const [58,40,70,40,70,86,58,86],_ink,2.2,_shade2,true);
+  p.a(58,52,14,14,270,90,_ink,2.2,null,false);
+  p.g(const [34,20,50,20,50,30,34,30],_ink,2.2,_shade3,true);
+  p.g(const [36,30,48,30,48,56,36,56],_ink,2.2,_white,true);
+  p.g(const [38,56,46,56,44,62,40,62],_ink,2,_shade3,true);
+  p.g(const [24,64,60,64,60,70,24,70],_ink,2.2,_shade2,true);
+  p.g(const [36,65,50,65,50,67,36,67],_ink,0,_accent,true);
+  p.e(42,78,8,5,_ink,2,_white);
+  p.l(42,73,42,76,_ink,1.6);
+  p.e(64,58,6,6,_ink,2,_white);
+  p.e(64,70,4,4,_ink,1.8,_white);
+}
+
+void _f_app_testtube(_Pen p) {
+  p.l(16,82,84,82,_ink,2);
+  p.g(const [30,34,70,34,70,40,30,40],_ink,2,_shade3,true);
+  p.g(const [30,76,70,76,70,82,30,82],_ink,2,_shade3,true);
+  p.l(32,40,32,76,_ink,1.6);
+  p.l(68,40,68,76,_ink,1.6);
+  p.g(const [35,30,47,30,47,66,35,66],_ink,1.8,_white,true);
+  p.a(41,66,6,6,0,180,_ink,1.8,_white,false);
+  p.g(const [35,58,47,58,47,66,35,66],_ink,0,_shade,true);
+  p.a(41,66,6,6,0,180,_accent,0,_shade,false);
+  p.e(41,30,6,2,_ink,1.6,null);
+  p.g(const [53,30,65,30,65,66,53,66],_ink,1.8,_white,true);
+  p.a(59,66,6,6,0,180,_ink,1.8,_white,false);
+  p.g(const [53,50,65,50,65,66,53,66],_ink,0,_shade,true);
+  p.a(59,66,6,6,0,180,_accent,0,_shade,false);
+  p.e(59,30,6,2,_ink,1.6,null);
+}
+
+void _f_app_thermometer(_Pen p) {
+  p.g(const [44,18,56,18,56,70,44,70],_ink,2,_white,true);
+  p.a(50,18,6,6,180,180,_ink,2,_white,false);
+  p.e(50,78,11,11,_ink,2.2,_accent2);
+  p.g(const [47,48,53,48,53,70,47,70],_ink,0,_accent2,true);
+  p.l(50,70,50,74,_accent2,5);
+  p.l(56,24,62,24,_ink,1);
+  p.l(56,29,59,29,_ink,1);
+  p.l(56,34,62,34,_ink,1);
+  p.l(56,39,59,39,_ink,1);
+  p.l(56,44,62,44,_ink,1);
+  p.l(56,49,59,49,_ink,1);
+  p.l(56,54,62,54,_ink,1);
+  p.l(56,59,59,59,_ink,1);
+  p.l(56,64,62,64,_ink,1);
+}
+
+void _f_app_magnet(_Pen p) {
+  p.a(50,52,26,26,180,180,_ink,2.6,null,false);
+  p.l(24,52,24,78,_ink,2.6);
+  p.l(76,52,76,78,_ink,2.6);
+  p.g(const [16,78,32,78,32,88,16,88],_ink,2,_accent2,true);
+  p.g(const [68,78,84,78,84,88,68,88],_ink,2,_accent,true);
+  p.t('N',24,83,8,_white);
+  p.t('S',76,83,8,_white);
+  p.a(50,52,18,18,180,180,_ink,1,null,false);
+}
+
+void _f_app_prism(_Pen p) {
+  p.g(const [50,24,76,70,24,70],_ink,2.2,_shade,true);
+  p.l(6,44,40,47,_ink,2);
+  p.l(60,52,94,48.4,_accent2,1.8);
+  p.l(60,52,94,54.8,_shade2,1.8);
+  p.l(60,52,94,61.2,_accent,1.8);
+  p.l(60,52,94,67.6,_ink,1.8);
+  p.l(40,47,60,52,_ink,1.4);
+}
+
+void _f_app_pulley(_Pen p) {
+  p.l(10,16,90,16,_ink,2.4);
+  p.l(50,16,50,24,_ink,1.8);
+  p.e(50,34,10,10,_ink,2.2,_white);
+  p.e(50,34,2.5,2.5,_ink,1.6,_ink);
+  p.l(40,34,40,62,_ink,1.4);
+  p.l(60,34,60,76,_ink,1.4);
+  p.g(const [32,62,48,62,48,78,32,78],_ink,2,_shade3,true);
+  p.t('W',40,70,8,_ink);
+  p.a(50,34,10,10,0,180,_ink,1.4,null,false);
+  p.e(60,80,5,5,_ink,1.8,_shade2);
+}
+
+void _f_app_circuit(_Pen p) {
+  p.g(const [20,30,80,30,80,76,20,76],_ink,1.8,null,false);
+  p.l(20,30,20,76,_ink,1.8);
+  p.g(const [34,26,40,26,40,34,34,34],_ink,2,_shade3,true);
+  p.l(46,24,46,36,_ink,2.6);
+  p.t('+',40,20,8,_ink);
+  p.t('−',50,20,8,_ink);
+  p.l(40,30,46,30,_paper,3);
+  p.e(66,76,9,9,_ink,2,_shade2);
+  p.g(const [62,84,70,84,70,88,62,88],_ink,1.8,_shade3,true);
+  p.l(63,78,66,72,_ink,1.2);
+  p.l(66,72,69,78,_ink,1.2);
+  p.l(78,76,82,76,_shade2,1.4);
+  p.l(72,86.39,74,89.86,_shade2,1.4);
+  p.l(60,86.39,58,89.86,_shade2,1.4);
+  p.l(54,76,50,76,_shade2,1.4);
+  p.l(60,65.61,58,62.14,_shade2,1.4);
+  p.l(72,65.61,74,62.14,_shade2,1.4);
 }

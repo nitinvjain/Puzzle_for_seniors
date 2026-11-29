@@ -41,6 +41,7 @@ import 'quiz_bank_geography.dart';
 import 'quiz_bank_history.dart';
 import 'quiz_bank_home.dart';
 import 'quiz_bank_maths.dart';
+import 'quiz_bank_monuments.dart';
 import 'quiz_bank_music.dart';
 import 'quiz_bank_quizbook.dart';
 import 'quiz_bank_quizbook2.dart';
@@ -68,6 +69,7 @@ export 'quiz_question.dart';
 /// so the order here does not decide the order of play.
 final List<QuizQuestion> quizQuestions = List<QuizQuestion>.unmodifiable([
   ...mathsQuestions,
+  ...monumentQuestions,
   ...classXMathsQuestions,
   ...scienceQuestions,
   ...generalQuestions,
