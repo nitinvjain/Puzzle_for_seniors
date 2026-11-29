@@ -253,6 +253,13 @@ class SeniorStrings {
         'सोलह आने का एक रुपया',
       );
 
+  String get shabdTitle => pick('WORDS', 'शब्द भंडार');
+
+  String get shabdSubtitle => pick(
+        'Synonyms, opposites and idioms',
+        'पर्यायवाची, विलोम और मुहावरे',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(
