@@ -42,6 +42,7 @@ import 'quiz_bank_history.dart';
 import 'quiz_bank_home.dart';
 import 'quiz_bank_maths.dart';
 import 'quiz_bank_monuments.dart';
+import 'quiz_bank_ghar.dart';
 import 'quiz_bank_nature.dart';
 import 'quiz_bank_music.dart';
 import 'quiz_bank_quizbook.dart';
@@ -72,6 +73,7 @@ final List<QuizQuestion> quizQuestions = List<QuizQuestion>.unmodifiable([
   ...mathsQuestions,
   ...monumentQuestions,
   ...natureQuestions,
+  ...gharQuestions,
   ...classXMathsQuestions,
   ...scienceQuestions,
   ...generalQuestions,
