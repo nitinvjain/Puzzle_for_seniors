@@ -274,6 +274,13 @@ class SeniorStrings {
         'हिसाब की कोई एक पंक्ति ग़लत हो सकती है',
       );
 
+  String get naapTolTitle => pick('WEIGHTS AND MEASURES', 'नाप-तोल');
+
+  String get naapTolSubtitle => pick(
+        'Seer, maund, anna, furlong',
+        'सेर, मन, आना, फर्लांग',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(

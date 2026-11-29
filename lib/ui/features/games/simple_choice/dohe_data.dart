@@ -151,4 +151,103 @@ const List<ChoiceQuestion> doheQuestions = [
       options: ['एक', 'नेक', 'टेक', 'अनेक'],
       answer: 0,
       note: 'तुलसीदास'),
+
+  // --- a second helping ------------------------------------------------
+  //
+  // Eighteen more. Three were confirmed word for word against printed
+  // collections and two of those corrected in the doing -- it is
+  // कबीरा रोय after चलती चक्की देख के, not देखि के, and दो पाटन rather than
+  // दुइ पाटन; and Rahim's समय दोहा ends का रहीम पछिताए, not पछतात.
+  // The rest are the forms printed in the school collections. Where his
+  // differs, his is the one that is right and the line should be changed.
+  ChoiceQuestion(
+      prompt: 'चलती चक्की देख के,\nदिया कबीरा रोय।\nदो पाटन के बीच में,\nसाबुत बचा न ______',
+      options: ['कोय', 'होय', 'सोय', 'रोय'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'माटी कहे कुम्हार से,\nतू क्या रौंदे मोय।\nएक दिन ऐसा आएगा,\nमैं रौंदूँगी ______',
+      options: ['तोय', 'मोय', 'सोय', 'जोय'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'तिनका कबहुँ न निन्दिए,\nजो पाँवन तर होय।\nकबहुँ उड़ि आँखिन पड़े,\nतो पीर घनेरी ______',
+      options: ['होय', 'कोय', 'सोय', 'रोय'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'साधु ऐसा चाहिए,\nजैसा सूप सुभाय।\nसार सार को गहि रहे,\nथोथा देई ______',
+      options: ['उड़ाय', 'बुझाय', 'सुनाय', 'बनाय'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'जहाँ दया तहँ धर्म है,\nजहाँ लोभ तहँ पाप।\nजहाँ क्रोध तहँ काल है,\nजहाँ क्षमा तहँ ______',
+      options: ['आप', 'ताप', 'माप', 'जाप'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'जब मैं था तब हरि नहीं,\nअब हरि हैं मैं नाहिं।\nसब अँधियारा मिट गया,\nजब दीपक देख्या ______',
+      options: ['माहिं', 'नाहिं', 'जाहिं', 'चाहिं'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'कबीरा खड़ा बाज़ार में,\nमाँगे सबकी ख़ैर।\nना काहू से दोस्ती,\nना काहू से ______',
+      options: ['बैर', 'फेर', 'गैर', 'सैर'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'लूट सके तो लूट ले,\nराम नाम की लूट।\nपाछे फिरि पछताओगे,\nप्राण जाहिं जब ______',
+      options: ['छूट', 'टूट', 'फूट', 'लूट'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'दुर्बल को न सताइए,\nजाकी मोटी हाय।\nमरी खाल की साँस सों,\nलोह भसम ह्वै ______',
+      options: ['जाय', 'आय', 'पाय', 'भाय'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'पानी केरा बुदबुदा,\nअस मानुस की जात।\nदेखत ही छिप जाएगा,\nज्यों तारा ______',
+      options: ['परभात', 'बरसात', 'मुलाक़ात', 'सौग़ात'],
+      answer: 0,
+      note: 'कबीर'),
+  ChoiceQuestion(
+      prompt: 'समय पाय फल होत है,\nसमय पाय झरि जाय।\nसदा रहे नहिं एक सी,\nका रहीम ______',
+      options: ['पछिताए', 'मुसकाए', 'बतलाए', 'सरमाए'],
+      answer: 0,
+      note: 'रहीम'),
+  ChoiceQuestion(
+      prompt: 'रहिमन विपदा हू भली,\nजो थोरे दिन होय।\nहित अनहित या जगत में,\nजानि परत सब ______',
+      options: ['कोय', 'होय', 'सोय', 'रोय'],
+      answer: 0,
+      note: 'रहीम'),
+  ChoiceQuestion(
+      prompt: 'जो बड़ेन को लघु कहे,\nनहिं रहीम घटि जाहिं।\nगिरिधर मुरलीधर कहे,\nकछु दुख मानत ______',
+      options: ['नाहिं', 'माहिं', 'जाहिं', 'चाहिं'],
+      answer: 0,
+      note: 'रहीम'),
+  ChoiceQuestion(
+      prompt: 'खीरा सिर ते काटिए,\nमलियत नमक लगाय।\nरहिमन करुए मुखन को,\nचहियत इहै ______',
+      options: ['सजाय', 'बनाय', 'दिखाय', 'छुड़ाय'],
+      answer: 0,
+      note: 'रहीम'),
+  ChoiceQuestion(
+      prompt: 'रहिमन चुप ह्वै बैठिए,\nदेखि दिनन के फेर।\nनीके दिन जब आइहैं,\nबनत न लगिहैं ______',
+      options: ['देर', 'फेर', 'हेर', 'घेर'],
+      answer: 0,
+      note: 'रहीम'),
+  ChoiceQuestion(
+      prompt: 'तुलसी इस संसार में,\nभाँति भाँति के लोग।\nसबसे हिलि मिलि चालिए,\nनदी नाव ______',
+      options: ['संजोग', 'सुभोग', 'वियोग', 'प्रयोग'],
+      answer: 0,
+      note: 'तुलसीदास'),
+  ChoiceQuestion(
+      prompt: 'आवत ही हरषै नहीं,\nनैनन नहीं सनेह।\nतुलसी तहाँ न जाइए,\nकंचन बरसे ______',
+      options: ['मेह', 'गेह', 'देह', 'नेह'],
+      answer: 0,
+      note: 'तुलसीदास'),
+  ChoiceQuestion(
+      prompt: 'सचिव बैद गुरु तीनि जौं,\nप्रिय बोलहिं भय आस।\nराज धर्म तन तीनि कर,\nहोइ बेगिहीं ______',
+      options: ['नास', 'पास', 'बास', 'त्रास'],
+      answer: 0,
+      note: 'तुलसीदास'),
 ];
