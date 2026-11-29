@@ -295,6 +295,13 @@ class SeniorStrings {
         'पुराने फ़िल्मी गीत का नाम',
       );
 
+  String get oddOneTitle => pick('NOT LIKE THE OTHERS', 'कौन अलग है');
+
+  String get oddOneSubtitle => pick(
+        'Three of a kind, and one that is not',
+        'तीन एक जैसे, एक अलग',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(
