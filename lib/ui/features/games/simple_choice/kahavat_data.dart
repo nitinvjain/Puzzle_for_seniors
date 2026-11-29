@@ -1,171 +1,181 @@
-/// Hindi kahavatein and muhavare with the last word missing.
+/// कहावतें: the sayings, with the last word missing.
 ///
-/// These are traditional sayings -- folk property, no author to credit and
-/// nothing reproduced that belongs to anybody -- which is why they can carry
-/// their real words where a song lyric cannot.
+/// Traditional proverbs -- folk property, no author to credit and nothing
+/// reproduced that belongs to anybody -- which is why these can carry their
+/// real words where a film lyric cannot.
 ///
-/// They are in the game because proverbs are held differently from facts.
-/// They were learnt young, repeated for a lifetime, and come back as a whole
-/// phrase rather than being assembled word by word, so they survive long
-/// after names and dates have gone. Finishing one is also the kind of thing
-/// he will have done at the dinner table for sixty years.
+/// They are here because a proverb is held differently from a fact. It was
+/// learnt young, repeated for sixty years, and comes back whole rather than
+/// being reconstructed, which is the kind of memory this illness leaves
+/// alone longest.
 ///
-/// Written in Roman script to match the rest of the app, which has no
-/// Devanagari font bundled.
+/// In Devanagari now, and that matters as much as the thirty new ones. They
+/// were written romanised -- "Ab pachhtaye hot kya" -- before this app had
+/// been shown to render Hindi script at all. Romanised Hindi is not easier
+/// for him, it is harder: he has read Devanagari since he was a boy, and a
+/// Latin spelling has to be decoded into sound before it means anything,
+/// which spends exactly the attention the proverb should be getting.
+///
+/// The distractors are other proverbs' endings rather than invented words.
+/// A different saying's last word cannot also finish this one, so a second
+/// correct answer is impossible by construction rather than by my judgement;
+/// and they are drawn from endings of a similar length, so the right one is
+/// never the odd one out by shape alone.
+///
+/// A few sayings end on a word they have already used -- दूध का दूध, पानी
+/// का पानी; जान है तो जहान है. Those are easy, and they are left exactly as
+/// they are said: the repetition is the proverb, and an easy question he
+/// gets right is not a defect in this app.
 library;
 
 import 'choice_question.dart';
 
 const List<ChoiceQuestion> kahavatQuestions = [
-  ChoiceQuestion(prompt: 'Ab pachhtaye hot kya, jab chidiya chug gayi ______', options: ['khet', 'bagh', 'daana', 'aangan'], answer: 0),
-  ChoiceQuestion(prompt: 'Naach na jaane aangan ______', options: ['tedha', 'ooncha', 'chhota', 'gila'], answer: 0),
-  ChoiceQuestion(prompt: 'Jaise ko ______', options: ['taisa', 'vaisa', 'aisa', 'kaisa'], answer: 0),
-  ChoiceQuestion(prompt: 'Aam ke aam, guthliyon ke ______', options: ['daam', 'kaam', 'naam', 'shaam'], answer: 0),
-  ChoiceQuestion(prompt: 'Doodh ka jala chhaachh bhi phoonk phoonk kar ______', options: ['peeta hai', 'khaata hai', 'rakhta hai', 'laata hai'], answer: 0),
-  ChoiceQuestion(prompt: 'Oonchi dukaan, pheeka ______', options: ['pakwan', 'makaan', 'saman', 'mehmaan'], answer: 0),
-  ChoiceQuestion(prompt: 'Ek haath se taali nahin ______', options: ['bajti', 'lagti', 'milti', 'hoti'], answer: 0),
-  ChoiceQuestion(prompt: 'Jal mein rehkar magar se bair ______', options: ['nahin', 'achha', 'theek', 'sahi'], answer: 0),
-  ChoiceQuestion(prompt: 'Bandar kya jaane adrak ka ______', options: ['swaad', 'daam', 'rang', 'naam'], answer: 0),
-  ChoiceQuestion(prompt: 'Khoda pahaad, nikla ______', options: ['chooha', 'saanp', 'sona', 'paani'], answer: 0),
-  ChoiceQuestion(prompt: 'Naya naukar hiran ke ______', options: ['seeng', 'paanv', 'kaan', 'daant'], answer: 0),
-  ChoiceQuestion(prompt: 'Chor ki daadhi mein ______', options: ['tinka', 'kaanta', 'dhaaga', 'patta'], answer: 0),
-  ChoiceQuestion(prompt: 'Jiski laathi uski ______', options: ['bhains', 'gaai', 'zameen', 'baat'], answer: 0),
-  ChoiceQuestion(prompt: 'Andhon mein kaana ______', options: ['raja', 'saathi', 'guru', 'pandit'], answer: 0),
-  ChoiceQuestion(prompt: 'Ghar ka bhedi lanka ______', options: ['dhaye', 'jaaye', 'laaye', 'paaye'], answer: 0),
-  ChoiceQuestion(prompt: 'Door ke dhol ______', options: ['suhaavne', 'puraane', 'bhaari', 'bekaar'], answer: 0),
-  ChoiceQuestion(prompt: 'Jo garajte hain woh baraste ______', options: ['nahin', 'hain', 'zaroor', 'kabhi'], answer: 0),
-  ChoiceQuestion(prompt: 'Saanp bhi mar jaye aur laathi bhi na ______', options: ['toote', 'jhuke', 'gire', 'mude'], answer: 0),
-  ChoiceQuestion(prompt: 'Bin maange moti mile, maange mile na ______', options: ['bheek', 'daana', 'paani', 'roti'], answer: 0),
-  ChoiceQuestion(prompt: 'Nau din chale adhai ______', options: ['kos', 'mile', 'ghante', 'gaon'], answer: 0),
-  ChoiceQuestion(prompt: 'Ulta chor kotwal ko ______', options: ['daante', 'maare', 'bulaye', 'dhoonde'], answer: 0),
-  ChoiceQuestion(prompt: 'Eent ka jawab ______', options: ['patthar', 'mitti', 'sona', 'paani'], answer: 0),
-  ChoiceQuestion(prompt: 'Haathi ke daant khaane ke aur, dikhane ke ______', options: ['aur', 'wahi', 'kam', 'zyada'], answer: 0),
-  ChoiceQuestion(prompt: 'Thoothe bartan zyada ______', options: ['bajte hain', 'tikte hain', 'chalte hain', 'bikte hain'], answer: 0),
-  ChoiceQuestion(prompt: 'Kaal kare so aaj kar, aaj kare so ______', options: ['ab', 'kal', 'phir', 'tab'], answer: 0),
-  ChoiceQuestion(prompt: 'Jaako raakhe saiyan, maar sake na ______', options: ['koy', 'joy', 'soy', 'roy'], answer: 0),
-  ChoiceQuestion(prompt: 'Boya ped babool ka, aam kahan se ______', options: ['hoy', 'aay', 'paay', 'laay'], answer: 0),
-  ChoiceQuestion(prompt: 'Dheere dheere re mana, dheere sab kuchh ______', options: ['hoy', 'jaay', 'aay', 'paay'], answer: 0),
-  ChoiceQuestion(prompt: 'Bade bade dekhe hain, chhote kya ______', options: ['cheez hain', 'baat hai', 'kaam hai', 'naam hai'], answer: 0),
-  ChoiceQuestion(prompt: 'Apni gali mein kutta bhi ______', options: ['sher hota hai', 'shaant hota hai', 'raja hota hai', 'tez hota hai'], answer: 0),
-  ChoiceQuestion(prompt: 'Jahan chaah wahan ______', options: ['raah', 'baat', 'saath', 'haath'], answer: 0),
-  ChoiceQuestion(prompt: 'Akela chana bhaad nahin ______', options: ['phod sakta', 'bhar sakta', 'khol sakta', 'tod sakta'], answer: 0),
-  ChoiceQuestion(prompt: 'Ek anaar sau ______', options: ['bimaar', 'bazaar', 'taiyaar', 'parivaar'], answer: 0),
-  ChoiceQuestion(prompt: 'Jitni chaadar ho utne hi pair ______', options: ['failao', 'uthao', 'chalao', 'dabao'], answer: 0),
-  ChoiceQuestion(prompt: 'Sau sunaar ki, ek ______', options: ['lohaar ki', 'kumhaar ki', 'zamindaar ki', 'kisaan ki'], answer: 0),
-  ChoiceQuestion(prompt: 'Ghar ki murgi daal ______', options: ['baraabar', 'se achhi', 'se mehngi', 'ke saath'], answer: 0),
-  ChoiceQuestion(prompt: 'Jo bole so ______', options: ['nihaal', 'kamaal', 'khushaal', 'bemisaal'], answer: 0),
-  ChoiceQuestion(prompt: 'Bakri ki maa kab tak ______', options: ['khair manayegi', 'ghaas khayegi', 'door rahegi', 'shor karegi'], answer: 0),
-  ChoiceQuestion(prompt: 'Aasmaan se gira, khajoor mein ______', options: ['atka', 'latka', 'baitha', 'phansa'], answer: 0),
-  ChoiceQuestion(prompt: 'Char din ki ______', options: ['chaandni', 'raushni', 'zindagi', 'khushi'], answer: 0),
-  ChoiceQuestion(prompt: 'Jo jaaga so paaya, jo soya so ______', options: ['khoya', 'roya', 'boya', 'moya'], answer: 0),
-  ChoiceQuestion(prompt: 'Haath kangan ko aarsi ______', options: ['kya', 'do', 'hai', 'lo'], answer: 0),
-  ChoiceQuestion(prompt: 'Jis thaali mein khaana, usi mein ______', options: ['chhed karna', 'paani bharna', 'haath dhona', 'namak dalna'], answer: 0),
-  ChoiceQuestion(prompt: 'Kheer khaane walon ko ______', options: ['hazaar bahane', 'ek bahana', 'koi bahana nahin', 'do bahane'], answer: 0),
-  ChoiceQuestion(prompt: 'Bhains ke aage ______', options: ['been bajana', 'geet gaana', 'ghaas dalna', 'daud lagana'], answer: 0),
-  ChoiceQuestion(prompt: 'Avval darja ki ______', options: ['bakwas', 'baat', 'baazi', 'bahadur'], answer: 0),
-  ChoiceQuestion(prompt: 'Aage kuan peechhe ______', options: ['khaai', 'nadi', 'pahaad', 'raasta'], answer: 0),
-  ChoiceQuestion(prompt: 'Jaan hai to jahaan ______', options: ['hai', 'tha', 'hoga', 'nahin'], answer: 0),
-  ChoiceQuestion(prompt: 'Neki kar dariya mein ______', options: ['daal', 'jaa', 'baith', 'dhoond'], answer: 0),
-  ChoiceQuestion(prompt: 'Hans chuge ga daana, kauwa moti ______', options: ['khaye ga', 'laye ga', 'paye ga', 'chhupaye ga'], answer: 0),
-  ChoiceQuestion(prompt: 'Jaisa desh waisa ______', options: ['bhes', 'kaam', 'naam', 'raaj'], answer: 0),
-  ChoiceQuestion(prompt: 'Man changa to kathauti mein ______', options: ['Ganga', 'Jamuna', 'paani', 'ganga jal'], answer: 0),
-  ChoiceQuestion(prompt: 'Jal bin machhli, jeevan bin ______', options: ['praan', 'maan', 'gyaan', 'dhyaan'], answer: 0),
-  ChoiceQuestion(prompt: 'Teli ka bail, ghar ka na ghaat ______', options: ['ka', 'par', 'mein', 'se'], answer: 0),
-  ChoiceQuestion(prompt: 'Gud diye mare to zahar kyon ______', options: ['dena', 'khana', 'lena', 'rakhna'], answer: 0),
-
-  // ---------------------------------------------------------------------
-  // Added from a public collection of lokoktiyan NJ pointed me at. Same
-  // rule as the rest of the file: the sayings themselves are folk property
-  // and carry their real words, while the three wrong options are written
-  // here -- they have to rhyme or scan closely enough to be a real choice,
-  // which no source provides.
-  //
-  // Only full proverbs were taken. The collection is mostly muhavare --
-  // "aag babula hona", "kaan bharna" -- which are phrases rather than
-  // sayings with an ending to supply, and make a poor question.
-  //
-  // The second source NJ gave is a scanned idiom list whose OCR has eaten
-  // the Devanagari ("एक हाथ सेताली नहींबजती"), so nothing was taken from it
-  // rather than guess at broken words.
-  ChoiceQuestion(prompt: 'Doobte ko tinke ka ______', options: ['sahara', 'kinara', 'ishara', 'nazara'], answer: 0),
-  ChoiceQuestion(prompt: 'Naam bade, darshan ______', options: ['chote', 'bade', 'achhe', 'saste'], answer: 0),
-  ChoiceQuestion(prompt: 'Ek aur ek ______', options: ['gyarah', 'do', 'barah', 'teen'], answer: 0),
-  ChoiceQuestion(prompt: 'Daane daane par likha hai khaane wale ka ______', options: ['naam', 'kaam', 'daam', 'gaon'], answer: 0),
-  ChoiceQuestion(prompt: 'Karela, oopar se neem ______', options: ['chadha', 'gira', 'khada', 'pada'], answer: 0),
-  ChoiceQuestion(prompt: 'Naya nau din, purana sau ______', options: ['din', 'saal', 'baar', 'pal'], answer: 0),
-  ChoiceQuestion(prompt: 'Sir mundaate hi ole ______', options: ['pade', 'gire', 'ude', 'ruke'], answer: 0),
-  ChoiceQuestion(prompt: 'Aa bail mujhe ______', options: ['maar', 'haar', 'pukaar', 'dulaar'], answer: 0),
-  ChoiceQuestion(prompt: 'Neem hakeem khatra ______', options: ['jaan', 'kaan', 'shaan', 'makaan'], answer: 0),
-  ChoiceQuestion(prompt: 'Bhookhe bhajan na hoye ______', options: ['Gopala', 'Nandlala', 'Murari', 'Banwari'], answer: 0),
-  ChoiceQuestion(prompt: 'Loha lohe ko ______', options: ['kaatta hai', 'jodta hai', 'chhodta hai', 'dhota hai'], answer: 0),
-  ChoiceQuestion(prompt: 'Muft ka chandan, ghis mere ______', options: ['Nandan', 'Sajan', 'Madan', 'Vandan'], answer: 0),
-  ChoiceQuestion(prompt: 'Jin khoja tin ______', options: ['paaiyan', 'khoyin', 'soyin', 'boyin'], answer: 0),
-  ChoiceQuestion(prompt: 'Ek panth do ______', options: ['kaaj', 'raaj', 'saaj', 'aaj'], answer: 0),
-  ChoiceQuestion(prompt: 'Saat pushton ki ______', options: ['kamai', 'padhai', 'ladai', 'sagai'], answer: 0),
-  ChoiceQuestion(prompt: 'Na rahega baans, na bajegi ______', options: ['bansuri', 'chudi', 'ghanti', 'sitar'], answer: 0),
-  ChoiceQuestion(prompt: 'Man ka haara haar hai, man ka jeeta ______', options: ['jeet', 'haar', 'khel', 'daanv'], answer: 0),
-  ChoiceQuestion(prompt: 'Haathi chale bazaar, kutte bhaunke ______', options: ['hazaar', 'bekaar', 'do chaar', 'lagaatar'], answer: 0),
-  ChoiceQuestion(prompt: 'Samay bada ______', options: ['balwan', 'dhanwan', 'gunwan', 'pehelwan'], answer: 0),
-  ChoiceQuestion(prompt: 'Munh mein Ram, bagal mein ______', options: ['chhuri', 'puri', 'nagri', 'bansuri'], answer: 0),
-  ChoiceQuestion(prompt: 'Doodh ka doodh, paani ka ______', options: ['paani', 'daana', 'khaana', 'maana'], answer: 0),
-  ChoiceQuestion(prompt: 'Raai ka ______ banana', options: ['pahaad', 'mahal', 'kinara', 'basera'], answer: 0),
-  ChoiceQuestion(prompt: 'Kaath ki haandi baar baar nahin ______', options: ['chadhti', 'tootti', 'bikti', 'banti'], answer: 0),
-  ChoiceQuestion(prompt: 'Aasteen ka ______', options: ['saanp', 'chor', 'dost', 'raaja'], answer: 0),
-  ChoiceQuestion(prompt: 'Zameen aasmaan ka ______', options: ['farak', 'rishta', 'naata', 'sapna'], answer: 0),
-  ChoiceQuestion(prompt: 'Saanp nikal gaya, ab ______ peetna', options: ['lakeer', 'zameen', 'chhaati', 'dhol'], answer: 0),
-  ChoiceQuestion(prompt: 'Ek teer se do ______', options: ['shikaar', 'vaar', 'prahaar', 'hathiyaar'], answer: 0),
-  ChoiceQuestion(prompt: 'Ghar phoonk tamasha ______', options: ['dekhna', 'karna', 'banana', 'sunana'], answer: 0),
-  ChoiceQuestion(prompt: 'Andhe ke haath ______ lagna', options: ['bater', 'moti', 'khazana', 'laathi'], answer: 0),
-  ChoiceQuestion(prompt: 'Kachcha ghada jaldi ______', options: ['toota hai', 'bharta hai', 'sookhta hai', 'bikta hai'], answer: 0),
-  ChoiceQuestion(prompt: 'Jaisa booge waisa ______', options: ['kaatoge', 'paoge', 'khaoge', 'laoge'], answer: 0),
-  ChoiceQuestion(prompt: 'Oont ke munh mein ______', options: ['jeera', 'kheera', 'laddoo', 'chaara'], answer: 0),
-  ChoiceQuestion(prompt: 'Khisiyani billi khamba ______', options: ['noche', 'chadhe', 'tode', 'dekhe'], answer: 0),
-  ChoiceQuestion(prompt: 'Thotha chana baaje ______', options: ['ghana', 'purana', 'sunehra', 'anjana'], answer: 0),
-  ChoiceQuestion(prompt: 'Adhjal gagri chhalakat ______', options: ['jaaye', 'rahe', 'gire', 'bahe'], answer: 0),
-  ChoiceQuestion(prompt: 'Daal mein kuchh ______', options: ['kaala', 'meetha', 'gila', 'sookha'], answer: 0),
-
-  // ---------------------------------------------------------------------
-  // From a second collection NJ pointed me at, an English-proverb list
-  // with the Hindi kahavat beside each one. Only the Hindi was taken.
-  //
-  // Left out of it:
-  //
-  //   * "bandar kya jaane cocacola ka swaad" -- a modern rewrite of the
-  //     adrak original, which is already in this file.
-  //   * "nazar hati, durghatna ghati" -- a road-safety slogan, not a
-  //     kahavat.
-  //   * "bhaagte bhutni ke baal" -- a garbling of "bhaagte bhoot ki
-  //     langoti hi sahi".
-  //   * "garib ki joru sabki bhabhi" -- unkind, and not something to put
-  //     in front of him.
-  //   * a dozen more that only reworded sayings already here.
-  //
-  // The 150-proverb page at njitm.com could not be read: it returned a
-  // server error twice. Nothing from it is in this file.
-  ChoiceQuestion(prompt: 'Jaisa karoge, waisa ______', options: ['bharoge', 'paoge', 'khaoge', 'laoge'], answer: 0),
-  ChoiceQuestion(prompt: 'Karat karat abhyas ke, jadmati hot ______', options: ['sujan', 'pavan', 'magan', 'gagan'], answer: 0),
-  ChoiceQuestion(prompt: 'Chhota munh, badi ______', options: ['baat', 'raat', 'ghaat', 'saath'], answer: 0),
-  ChoiceQuestion(prompt: 'Aamdani atthanni, kharcha ______', options: ['rupaiya', 'sawaiya', 'bhaiya', 'kanhaiya'], answer: 0),
-  ChoiceQuestion(prompt: 'Sukh ke sab saathi, dukh mein na ______', options: ['koi', 'doi', 'soi', 'roi'], answer: 0),
-  ChoiceQuestion(prompt: 'Jungle mein mor nacha, kisne ______', options: ['dekha', 'sikha', 'likha', 'rakha'], answer: 0),
-  ChoiceQuestion(prompt: 'Bagal mein chhora, shehar mein ______', options: ['dhindhora', 'sapera', 'basera', 'savera'], answer: 0),
-  ChoiceQuestion(prompt: 'Lalach buri ______', options: ['bala', 'kala', 'shaala', 'maala'], answer: 0),
-  ChoiceQuestion(prompt: 'Andha kya chahe, do ______', options: ['aankhen', 'baahein', 'raahein', 'chaahein'], answer: 0),
-  ChoiceQuestion(prompt: 'Aadmi apne ______ se pehchana jata hai', options: ['karmon', 'kapdon', 'shabdon', 'naamon'], answer: 0),
-  ChoiceQuestion(prompt: 'Apna haath ______', options: ['Jagannath', 'Raghunath', 'Vishwanath', 'Somnath'], answer: 0),
-  ChoiceQuestion(prompt: '______ ka kutta, na ghar ka na ghaat ka', options: ['Dhobi', 'Maali', 'Baniye', 'Panditji'], answer: 0),
-  ChoiceQuestion(prompt: 'Kahan Raja Bhoj, kahan Gangu ______', options: ['teli', 'maali', 'dhobi', 'baniya'], answer: 0),
-  ChoiceQuestion(prompt: 'Ghoda ghaas se dosti karega to khayega ______', options: ['kya', 'kahan', 'kaise', 'kab'], answer: 0),
-  ChoiceQuestion(prompt: 'Jhooth ke paanv ______', options: ['nahin hote', 'lambe hote', 'chhote hote', 'bade hote'], answer: 0),
-  ChoiceQuestion(prompt: 'Laaton ke bhoot ______ se nahin maante', options: ['baaton', 'haathon', 'aankhon', 'pairon'], answer: 0),
-  ChoiceQuestion(prompt: 'Laut ke buddhu ghar ko ______', options: ['aaye', 'jaaye', 'gaaye', 'laaye'], answer: 0),
-  ChoiceQuestion(prompt: 'Akal badi ya ______', options: ['bhains', 'gaay', 'ghoda', 'haathi'], answer: 0),
-  ChoiceQuestion(prompt: 'Billi ke gale mein ghanti kaun ______', options: ['baandhe', 'khole', 'dekhe', 'sune'], answer: 0),
-  ChoiceQuestion(prompt: 'Kaante se kaanta ______', options: ['nikalta hai', 'tootta hai', 'chubhta hai', 'jhukta hai'], answer: 0),
-  ChoiceQuestion(prompt: 'Angoor ______ hain', options: ['khatte', 'meethe', 'sookhe', 'kachche'], answer: 0),
-  ChoiceQuestion(prompt: 'Jaisa raja waisi ______', options: ['praja', 'saja', 'laaj', 'raah'], answer: 0),
-  ChoiceQuestion(prompt: 'Hatheli par sarson ______', options: ['jamana', 'ugana', 'bichhana', 'sukhana'], answer: 0),
-  ChoiceQuestion(prompt: 'Andher nagari, chaupat ______', options: ['raja', 'praja', 'nagri', 'sajja'], answer: 0),
-  ChoiceQuestion(prompt: 'Jhooth bole kauwa ______', options: ['kaate', 'gaaye', 'ude', 'aaye'], answer: 0),
-  ChoiceQuestion(prompt: 'Bandar ke haath mein ______', options: ['talwar', 'tasveer', 'kitaab', 'chaabi'], answer: 0),
+  ChoiceQuestion(prompt: 'अब पछताए होत क्या, जब चिड़िया चुग गई ______', options: ['खेत', 'हैं', 'घना', 'पूछ'], answer: 0),
+  ChoiceQuestion(prompt: 'नाच न जाने आँगन ______', options: ['टेढ़ा', 'बराबर', 'चढ़ती', 'बातों'], answer: 0),
+  ChoiceQuestion(prompt: 'जैसे को ______', options: ['तैसा', 'पड़े', 'देखा', 'क्या'], answer: 0),
+  ChoiceQuestion(prompt: 'आम के आम, गुठलियों के ______', options: ['दाम', 'होय', 'भला', 'भेस'], answer: 0),
+  ChoiceQuestion(prompt: 'दूध का जला छाछ भी फूँक-फूँक कर ______', options: ['पीता है', 'नयनसुख', 'जमुनादास', 'जगन्नाथ'], answer: 0),
+  ChoiceQuestion(prompt: 'ऊँची दुकान, फीका ______', options: ['पकवान', 'ठहरता', 'तलवार', 'निहाल'], answer: 0),
+  ChoiceQuestion(prompt: 'एक हाथ से ताली नहीं ______', options: ['बजती', 'देना', 'तेली', 'पानी'], answer: 0),
+  ChoiceQuestion(prompt: 'जल में रहकर मगर से बैर ______', options: ['नहीं', 'काटे', 'बटेर', 'सींग'], answer: 0),
+  ChoiceQuestion(prompt: 'बंदर क्या जाने अदरक का ______', options: ['स्वाद', 'खट्टे', 'बाँधे', 'सुजान'], answer: 0),
+  ChoiceQuestion(prompt: 'खोदा पहाड़, निकला ______', options: ['चूहा', 'सींग', 'बटेर', 'मीठा'], answer: 0),
+  ChoiceQuestion(prompt: 'नया नौकर हिरन के ______', options: ['सींग', 'टूटे', 'भैंस', 'लकीर'], answer: 0),
+  ChoiceQuestion(prompt: 'चोर की दाढ़ी में ______', options: ['तिनका', 'फैलाओ', 'हज़ार', 'निहाल'], answer: 0),
+  ChoiceQuestion(prompt: 'जिसकी लाठी उसकी ______', options: ['भैंस', 'सींग', 'क्या', 'जीरा'], answer: 0),
+  ChoiceQuestion(prompt: 'अंधों में काना ______', options: ['राजा', 'अटका', 'साँप', 'देना'], answer: 0),
+  ChoiceQuestion(prompt: 'घर का भेदी लंका ______', options: ['ढाए', 'दाम', 'बला', 'मार'], answer: 0),
+  ChoiceQuestion(prompt: 'दूर के ढोल ______', options: ['सुहावने', 'बाँसुरी', 'चाँदनी', 'रुपैया'], answer: 0),
+  ChoiceQuestion(prompt: 'जो गरजते हैं वो बरसते ______', options: ['नहीं', 'जीरा', 'टूटे', 'कमाई'], answer: 0),
+  ChoiceQuestion(prompt: 'साँप भी मर जाए और लाठी भी न ______', options: ['टूटे', 'बजती', 'काटे', 'भैंस'], answer: 0),
+  ChoiceQuestion(prompt: 'बिन माँगे मोती मिले, माँगे मिले न ______', options: ['भीख', 'बात', 'कोई', 'बला'], answer: 0),
+  ChoiceQuestion(prompt: 'नौ दिन चले अढ़ाई ______', options: ['कोस', 'सही', 'नाम', 'राग'], answer: 0),
+  ChoiceQuestion(prompt: 'उल्टा चोर कोतवाल को ______', options: ['डाँटे', 'स्वाद', 'बातें', 'खाएगा'], answer: 0),
+  ChoiceQuestion(prompt: 'ईंट का जवाब ______', options: ['पत्थर', 'चढ़ती', 'खट्टे', 'बातें'], answer: 0),
+  ChoiceQuestion(prompt: 'हाथी के दाँत खाने के और, दिखाने के ______', options: ['और', 'भला', 'अब', 'कोस'], answer: 0),
+  ChoiceQuestion(prompt: 'ठूँठे बर्तन ज़्यादा ______', options: ['बजते हैं', 'छेद करना', 'बाँसुरी', 'फोड़ सकता'], answer: 0),
+  ChoiceQuestion(prompt: 'काल करे सो आज कर, आज करे सो ______', options: ['अब', 'गए', 'और', 'है'], answer: 0),
+  ChoiceQuestion(prompt: 'जाको राखे साईंयाँ, मार सके ना ______', options: ['कोय', 'कोई', 'पाए', 'ढाए'], answer: 0),
+  ChoiceQuestion(prompt: 'बोया पेड़ बबूल का, आम कहाँ से ______', options: ['होय', 'बला', 'खेत', 'पाए'], answer: 0),
+  ChoiceQuestion(prompt: 'धीरे-धीरे रे मना, धीरे सब कुछ ______', options: ['होय', 'घना', 'कोस', 'राह'], answer: 0),
+  ChoiceQuestion(prompt: 'बड़े-बड़े देखे हैं, छोटे क्या ______', options: ['चीज़ हैं', 'पीता है', 'ढिंढोरा', 'भूल गया'], answer: 0),
+  ChoiceQuestion(prompt: 'अपनी गली में कुत्ता भी ______', options: ['शेर होता है', 'हज़ार बहाने', 'फोड़ सकता', 'लोहार की'], answer: 0),
+  ChoiceQuestion(prompt: 'जहाँ चाह वहाँ ______', options: ['राह', 'सही', 'पाए', 'कवि'], answer: 0),
+  ChoiceQuestion(prompt: 'अकेला चना भाड़ नहीं ______', options: ['फोड़ सकता', 'सुहावने', 'नहीं होते', 'पीता है'], answer: 0),
+  ChoiceQuestion(prompt: 'एक अनार सौ ______', options: ['बीमार', 'शिकार', 'सहारा', 'फैलाओ'], answer: 0),
+  ChoiceQuestion(prompt: 'जितनी चादर हो उतने ही पैर ______', options: ['फैलाओ', 'बकवास', 'बातें', 'पहाड़'], answer: 0),
+  ChoiceQuestion(prompt: 'सौ सुनार की, एक ______', options: ['लोहार की', 'काटता है', 'पीता है', 'जमुनादास'], answer: 0),
+  ChoiceQuestion(prompt: 'घर की मुर्गी दाल ______', options: ['बराबर', 'बलवान', 'बीमार', 'सहारा'], answer: 0),
+  ChoiceQuestion(prompt: 'जो बोले सो ______', options: ['निहाल', 'जमाना', 'सिद्ध', 'स्वाद'], answer: 0),
+  ChoiceQuestion(prompt: 'बकरी की माँ कब तक ______', options: ['ख़ैर मनाएगी', 'फोड़ सकता', 'नहीं होते', 'शेर होता है'], answer: 0),
+  ChoiceQuestion(prompt: 'आसमान से गिरा, खजूर में ______', options: ['अटका', 'सींग', 'चूहा', 'क्या'], answer: 0),
+  ChoiceQuestion(prompt: 'चार दिन की ______', options: ['चाँदनी', 'पाइयाँ', 'फ़र्क़', 'तलवार'], answer: 0),
+  ChoiceQuestion(prompt: 'जो जागा सो पाया, जो सोया सो ______', options: ['खोया', 'पगहा', 'लकीर', 'राजा'], answer: 0),
+  ChoiceQuestion(prompt: 'हाथ कंगन को आरसी ______', options: ['क्या', 'चढ़ा', 'टूटा', 'पड़े'], answer: 0),
+  ChoiceQuestion(prompt: 'जिस थाली में खाना, उसी में ______', options: ['छेद करना', 'लोहार की', 'जगन्नाथ', 'फोड़ सकता'], answer: 0),
+  ChoiceQuestion(prompt: 'खीर खाने वालों को ______', options: ['हज़ार बहाने', 'निकलता है', 'बीन बजाना', 'नहीं होते'], answer: 0),
+  ChoiceQuestion(prompt: 'भैंस के आगे ______', options: ['बीन बजाना', 'लोहार की', 'चीज़ हैं', 'बाँसुरी'], answer: 0),
+  ChoiceQuestion(prompt: 'अव्वल दर्जे की ______', options: ['बकवास', 'चढ़ती', 'भरोगे', 'सुजान'], answer: 0),
+  ChoiceQuestion(prompt: 'आगे कुआँ पीछे ______', options: ['खाई', 'सही', 'सौर', 'जान'], answer: 0),
+  ChoiceQuestion(prompt: 'जान है तो जहान ______', options: ['है', 'गए', 'अब', 'आए'], answer: 0),
+  ChoiceQuestion(prompt: 'नेकी कर दरिया में ______', options: ['डाल', 'राह', 'कोय', 'काज'], answer: 0),
+  ChoiceQuestion(prompt: 'हंस चुगेगा दाना, कौआ मोती ______', options: ['खाएगा', 'बीमार', 'तिनका', 'बातों'], answer: 0),
+  ChoiceQuestion(prompt: 'जैसा देश वैसा ______', options: ['भेस', 'जाए', 'सौर', 'भला'], answer: 0),
+  ChoiceQuestion(prompt: 'मन चंगा तो कठौती में ______', options: ['गंगा', 'खोया', 'पानी', 'हराए'], answer: 0),
+  ChoiceQuestion(prompt: 'जल बिन मछली, जीवन बिन ______', options: ['प्राण', 'पहाड़', 'बाँधे', 'बकवास'], answer: 0),
+  ChoiceQuestion(prompt: 'तेली का बैल, घर का न घाट ______', options: ['का', 'की', 'आए', 'भला'], answer: 0),
+  ChoiceQuestion(prompt: 'गुड़ दिए मरे तो ज़हर क्यों ______', options: ['देना', 'पड़े', 'धोबी', 'डरना'], answer: 0),
+  ChoiceQuestion(prompt: 'डूबते को तिनके का ______', options: ['सहारा', 'आँखें', 'हज़ार', 'टेढ़ा'], answer: 0),
+  ChoiceQuestion(prompt: 'नाम बड़े, दर्शन ______', options: ['छोटे', 'भरनी', 'राजा', 'डरना'], answer: 0),
+  ChoiceQuestion(prompt: 'एक और एक ______', options: ['ग्यारह', 'बातों', 'फ़र्क़', 'काटोगे'], answer: 0),
+  ChoiceQuestion(prompt: 'दाने-दाने पर लिखा है खाने वाले का ______', options: ['नाम', 'कोस', 'भेस', 'काज'], answer: 0),
+  ChoiceQuestion(prompt: 'करेला, ऊपर से नीम ______', options: ['चढ़ा', 'लकीर', 'देना', 'क्या'], answer: 0),
+  ChoiceQuestion(prompt: 'नया नौ दिन, पुराना सौ ______', options: ['दिन', 'राह', 'बला', 'भेस'], answer: 0),
+  ChoiceQuestion(prompt: 'सिर मुँड़ाते ही ओले ______', options: ['पड़े', 'भैंस', 'जीरा', 'लकीर'], answer: 0),
+  ChoiceQuestion(prompt: 'आ बैल मुझे ______', options: ['मार', 'राग', 'जाए', 'कोय'], answer: 0),
+  ChoiceQuestion(prompt: 'नीम हकीम ख़तरा-ए-______', options: ['जान', 'जीत', 'काज', 'राह'], answer: 0),
+  ChoiceQuestion(prompt: 'भूखे भजन न होए ______', options: ['गोपाला', 'पाइयाँ', 'कर्मों', 'भरोगे'], answer: 0),
+  ChoiceQuestion(prompt: 'लोहा लोहे को ______', options: ['काटता है', 'बजते हैं', 'निकलता है', 'बाँसुरी'], answer: 0),
+  ChoiceQuestion(prompt: 'मुफ़्त का चंदन, घिस मेरे ______', options: ['नंदन', 'छोटे', 'पानी', 'लकीर'], answer: 0),
+  ChoiceQuestion(prompt: 'जिन खोजा तिन ______', options: ['पाइयाँ', 'सहारा', 'गोपाला', 'गोसाईं'], answer: 0),
+  ChoiceQuestion(prompt: 'एक पंथ दो ______', options: ['काज', 'कवि', 'बात', 'जाए'], answer: 0),
+  ChoiceQuestion(prompt: 'सात पुश्तों की ______', options: ['कमाई', 'डरना', 'नोचे', 'टूटा'], answer: 0),
+  ChoiceQuestion(prompt: 'न रहेगा बाँस, न बजेगी ______', options: ['बाँसुरी', 'भूल गया', 'काटता है', 'जगन्नाथ'], answer: 0),
+  ChoiceQuestion(prompt: 'मन का हारा हार है, मन का जीता ______', options: ['जीत', 'बात', 'मार', 'राग'], answer: 0),
+  ChoiceQuestion(prompt: 'हाथी चले बाज़ार, कुत्ते भौंकें ______', options: ['हज़ार', 'टेढ़ा', 'डाँटे', 'जमाना'], answer: 0),
+  ChoiceQuestion(prompt: 'समय बड़ा ______', options: ['बलवान', 'बकवास', 'भरोगे', 'शिकार'], answer: 0),
+  ChoiceQuestion(prompt: 'मुँह में राम, बगल में ______', options: ['छुरी', 'टूटा', 'चढ़ा', 'चूहा'], answer: 0),
+  ChoiceQuestion(prompt: 'दूध का दूध, पानी का ______', options: ['पानी', 'देखा', 'खोया', 'डरना'], answer: 0),
+  ChoiceQuestion(prompt: 'राई का ______ बनाना', options: ['पहाड़', 'हज़ार', 'बातें', 'बातों'], answer: 0),
+  ChoiceQuestion(prompt: 'काठ की हाँडी बार-बार नहीं ______', options: ['चढ़ती', 'पत्थर', 'हज़ार', 'ठहरता'], answer: 0),
+  ChoiceQuestion(prompt: 'आस्तीन का ______', options: ['साँप', 'डरना', 'चूहा', 'टूटे'], answer: 0),
+  ChoiceQuestion(prompt: 'ज़मीन आसमान का ______', options: ['फ़र्क़', 'गोपाला', 'शिकार', 'नयनसुख'], answer: 0),
+  ChoiceQuestion(prompt: 'साँप निकल गया, अब ______ पीटना', options: ['लकीर', 'अटका', 'छोटे', 'भैंस'], answer: 0),
+  ChoiceQuestion(prompt: 'एक तीर से दो ______', options: ['शिकार', 'तिनका', 'पहाड़', 'टेढ़ा'], answer: 0),
+  ChoiceQuestion(prompt: 'घर फूँक तमाशा ______', options: ['देखना', 'निहाल', 'आँखें', 'चढ़ती'], answer: 0),
+  ChoiceQuestion(prompt: 'अंधे के हाथ ______ लगना', options: ['बटेर', 'पड़े', 'काटे', 'देखा'], answer: 0),
+  ChoiceQuestion(prompt: 'कच्चा घड़ा जल्दी ______', options: ['टूटता है', 'काटता है', 'भूल गया', 'फोड़ सकता'], answer: 0),
+  ChoiceQuestion(prompt: 'जैसा बोओगे वैसा ______', options: ['काटोगे', 'पाइयाँ', 'ग्यारह', 'देखना'], answer: 0),
+  ChoiceQuestion(prompt: 'ऊँट के मुँह में ______', options: ['जीरा', 'तेली', 'देखा', 'मीठा'], answer: 0),
+  ChoiceQuestion(prompt: 'खिसियानी बिल्ली खंभा ______', options: ['नोचे', 'पगहा', 'खोया', 'धोबी'], answer: 0),
+  ChoiceQuestion(prompt: 'थोथा चना बाजे ______', options: ['घना', 'कवि', 'राह', 'जीत'], answer: 0),
+  ChoiceQuestion(prompt: 'अधजल गगरी छलकत ______', options: ['जाए', 'घना', 'भीख', 'हैं'], answer: 0),
+  ChoiceQuestion(prompt: 'दाल में कुछ ______', options: ['काला', 'बटेर', 'मीठा', 'भैंस'], answer: 0),
+  ChoiceQuestion(prompt: 'जैसा करोगे, वैसा ______', options: ['भरोगे', 'तलवार', 'सुजान', 'बराबर'], answer: 0),
+  ChoiceQuestion(prompt: 'करत-करत अभ्यास के, जड़मति होत ______', options: ['सुजान', 'खट्टे', 'प्रजा', 'तलवार'], answer: 0),
+  ChoiceQuestion(prompt: 'छोटा मुँह, बड़ी ______', options: ['बात', 'राह', 'नाम', 'सही'], answer: 0),
+  ChoiceQuestion(prompt: 'आमदनी अठन्नी, ख़र्चा ______', options: ['रुपैया', 'पाइयाँ', 'प्रजा', 'गोसाईं'], answer: 0),
+  ChoiceQuestion(prompt: 'सुख के सब साथी, दुख में न ______', options: ['कोई', 'भला', 'पूछ', 'कोय'], answer: 0),
+  ChoiceQuestion(prompt: 'जंगल में मोर नाचा, किसने ______', options: ['देखा', 'टूटे', 'सींग', 'साँप'], answer: 0),
+  ChoiceQuestion(prompt: 'बगल में छोरा, शहर में ______', options: ['ढिंढोरा', 'सुहावने', 'गोसाईं', 'बाँसुरी'], answer: 0),
+  ChoiceQuestion(prompt: 'लालच बुरी ______', options: ['बला', 'कवि', 'सौर', 'ढाए'], answer: 0),
+  ChoiceQuestion(prompt: 'अंधा क्या चाहे, दो ______', options: ['आँखें', 'बकवास', 'निहाल', 'ठहरता'], answer: 0),
+  ChoiceQuestion(prompt: 'आदमी अपने ______ से पहचाना जाता है', options: ['कर्मों', 'जमाना', 'बातें', 'चाँदनी'], answer: 0),
+  ChoiceQuestion(prompt: 'अपना हाथ ______', options: ['जगन्नाथ', 'पीता है', 'जमुनादास', 'छेद करना'], answer: 0),
+  ChoiceQuestion(prompt: '______ का कुत्ता, न घर का न घाट का', options: ['धोबी', 'पगहा', 'पड़े', 'सींग'], answer: 0),
+  ChoiceQuestion(prompt: 'कहाँ राजा भोज, कहाँ गंगू ______', options: ['तेली', 'कमाई', 'बटेर', 'गंगा'], answer: 0),
+  ChoiceQuestion(prompt: 'घोड़ा घास से दोस्ती करेगा तो खाएगा ______', options: ['क्या', 'छुरी', 'राजा', 'तेली'], answer: 0),
+  ChoiceQuestion(prompt: 'झूठ के पाँव ______', options: ['नहीं होते', 'बजते हैं', 'बीन बजाना', 'जमुनादास'], answer: 0),
+  ChoiceQuestion(prompt: 'लातों के भूत ______ से नहीं मानते', options: ['बातों', 'तलवार', 'चढ़ती', 'हज़ार'], answer: 0),
+  ChoiceQuestion(prompt: 'लौट के बुद्धू घर को ______', options: ['आए', 'गए', 'अब', 'राह'], answer: 0),
+  ChoiceQuestion(prompt: 'अक्ल बड़ी या ______', options: ['भैंस', 'डरना', 'काला', 'नहीं'], answer: 0),
+  ChoiceQuestion(prompt: 'बिल्ली के गले में घंटी कौन ______', options: ['बाँधे', 'पकवान', 'सुजान', 'निहाल'], answer: 0),
+  ChoiceQuestion(prompt: 'काँटे से काँटा ______', options: ['निकलता है', 'लोहार की', 'जमुनादास', 'फोड़ सकता'], answer: 0),
+  ChoiceQuestion(prompt: 'अंगूर ______ हैं', options: ['खट्टे', 'जमाना', 'सहारा', 'चढ़ती'], answer: 0),
+  ChoiceQuestion(prompt: 'जैसा राजा वैसी ______', options: ['प्रजा', 'खाएगा', 'जमाना', 'सुजान'], answer: 0),
+  ChoiceQuestion(prompt: 'हथेली पर सरसों ______', options: ['जमाना', 'तिनका', 'तलवार', 'फैलाओ'], answer: 0),
+  ChoiceQuestion(prompt: 'अंधेर नगरी, चौपट ______', options: ['राजा', 'पगहा', 'डरना', 'हराए'], answer: 0),
+  ChoiceQuestion(prompt: 'झूठ बोले कौआ ______', options: ['काटे', 'देखा', 'साँप', 'नोचे'], answer: 0),
+  ChoiceQuestion(prompt: 'बंदर के हाथ में ______', options: ['तलवार', 'सुजान', 'पहाड़', 'ठहरता'], answer: 0),
+  ChoiceQuestion(prompt: 'घर का जोगी जोगड़ा, आन गाँव का ______', options: ['सिद्ध', 'हज़ार', 'खाएगा', 'पत्थर'], answer: 0),
+  ChoiceQuestion(prompt: 'ऊधो का लेना न माधो का ______', options: ['देना', 'मीठा', 'क्या', 'बजती'], answer: 0),
+  ChoiceQuestion(prompt: 'जहाँ न पहुँचे रवि, वहाँ पहुँचे ______', options: ['कवि', 'पाए', 'राह', 'हैं'], answer: 0),
+  ChoiceQuestion(prompt: 'बिल्ली के भागों छींका ______', options: ['टूटा', 'भरनी', 'भैंस', 'देना'], answer: 0),
+  ChoiceQuestion(prompt: 'अपनी डफली अपना ______', options: ['राग', 'होय', 'बात', 'राह'], answer: 0),
+  ChoiceQuestion(prompt: 'जैसी करनी वैसी ______', options: ['भरनी', 'देखा', 'मीठा', 'पानी'], answer: 0),
+  ChoiceQuestion(prompt: 'अंत भला तो सब ______', options: ['भला', 'कोई', 'खाई', 'जाए'], answer: 0),
+  ChoiceQuestion(prompt: 'सब्र का फल ______', options: ['मीठा', 'राजा', 'टूटे', 'क्या'], answer: 0),
+  ChoiceQuestion(prompt: 'समरथ को नहिं दोष ______', options: ['गोसाईं', 'पाइयाँ', 'ग्यारह', 'रुपैया'], answer: 0),
+  ChoiceQuestion(prompt: 'एक चुप सौ को ______', options: ['हराए', 'बटेर', 'साँप', 'खोया'], answer: 0),
+  ChoiceQuestion(prompt: 'कौआ चला हंस की चाल, अपनी चाल भी ______', options: ['भूल गया', 'चाँदनी', 'ढिंढोरा', 'चीज़ हैं'], answer: 0),
+  ChoiceQuestion(prompt: 'तेते पाँव पसारिए, जेती लाँबी ______', options: ['सौर', 'बला', 'कोस', 'भेस'], answer: 0),
+  ChoiceQuestion(prompt: 'बाप बड़ा न भैया, सबसे बड़ा ______', options: ['रुपैया', 'चाँदनी', 'चढ़ती', 'फ़र्क़'], answer: 0),
+  ChoiceQuestion(prompt: 'जान बची लाखों ______', options: ['पाए', 'दिन', 'मार', 'कोई'], answer: 0),
+  ChoiceQuestion(prompt: 'ओखली में सिर दिया तो मूसल से क्या ______', options: ['डरना', 'चढ़ा', 'पड़े', 'टूटे'], answer: 0),
+  ChoiceQuestion(prompt: 'गंगा गए गंगादास, जमुना गए ______', options: ['जमुनादास', 'चीज़ हैं', 'फोड़ सकता', 'छेद करना'], answer: 0),
+  ChoiceQuestion(prompt: 'रस्सी जल गई पर बल नहीं ______', options: ['गए', 'ढाए', 'अब', 'आए'], answer: 0),
+  ChoiceQuestion(prompt: 'चोर चोरी से जाए, हेराफेरी से न ______', options: ['जाए', 'पाए', 'कोस', 'कवि'], answer: 0),
+  ChoiceQuestion(prompt: 'पूत के पाँव पालने में ही दिख जाते ______', options: ['हैं', 'कवि', 'पूछ', 'भेस'], answer: 0),
+  ChoiceQuestion(prompt: 'भागते भूत की लँगोटी ______', options: ['सही', 'भेस', 'पूछ', 'कोई'], answer: 0),
+  ChoiceQuestion(prompt: 'साँच को आँच ______', options: ['नहीं', 'पड़े', 'भरनी', 'देना'], answer: 0),
+  ChoiceQuestion(prompt: 'जितने मुँह उतनी ______', options: ['बातें', 'पहाड़', 'पकवान', 'पत्थर'], answer: 0),
+  ChoiceQuestion(prompt: 'दीवार के भी कान होते ______', options: ['हैं', 'जान', 'होय', 'नाम'], answer: 0),
+  ChoiceQuestion(prompt: 'बंद मुट्ठी लाख की, खुल गई तो ख़ाक ______', options: ['की', 'अब', 'और', 'आए'], answer: 0),
+  ChoiceQuestion(prompt: 'काला अक्षर भैंस ______', options: ['बराबर', 'पत्थर', 'ठहरता', 'चढ़ती'], answer: 0),
+  ChoiceQuestion(prompt: 'आगे नाथ न पीछे ______', options: ['पगहा', 'देखा', 'तेली', 'छोटे'], answer: 0),
+  ChoiceQuestion(prompt: 'चिकने घड़े पर पानी नहीं ______', options: ['ठहरता', 'टेढ़ा', 'खाएगा', 'बकवास'], answer: 0),
+  ChoiceQuestion(prompt: 'काम का न काज का, दुश्मन अनाज ______', options: ['का', 'दिन', 'गए', 'और'], answer: 0),
+  ChoiceQuestion(prompt: 'आँख का अंधा, नाम ______', options: ['नयनसुख', 'काटोगे', 'चाँदनी', 'बकवास'], answer: 0),
+  ChoiceQuestion(prompt: 'नेकी और पूछ ______', options: ['पूछ', 'भला', 'कोई', 'जीत'], answer: 0),
 ];

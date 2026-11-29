@@ -95,4 +95,26 @@ const List<ChoiceQuestion> singerQuestions = [
   ChoiceQuestion(prompt: 'कहीं पे निगाहें कहीं पे निशाना', note: 'सीआईडी', options: ['शमशाद बेगम', 'गीता दत्त', 'आशा भोंसले', 'लता मंगेशकर'], answer: 0),
   ChoiceQuestion(prompt: 'सैयाँ दिल में आना रे', note: 'बहार', options: ['शमशाद बेगम', 'गीता दत्त', 'लता मंगेशकर', 'आशा भोंसले'], answer: 0),
   ChoiceQuestion(prompt: 'फिर वही शाम वही ग़म', note: 'जहाँआरा', options: ['तलत महमूद', 'मुकेश', 'मन्ना डे', 'महेंद्र कपूर'], answer: 0),
+
+  // --- fifteen more, chosen to keep the spread honest -----------------
+  //
+  // Solo renditions only, as before: a duet has no single right answer.
+  // Picked so no one voice runs away with the game -- the commonest male
+  // answer is a third of the men's songs and the commonest female answer
+  // under half of the women's, which is roughly what the era looked like.
+  ChoiceQuestion(prompt: 'मेरे महबूब तुझे मेरी मोहब्बत की क़सम', note: 'मेरे महबूब', options: ['मोहम्मद रफ़ी', 'महेंद्र कपूर', 'मन्ना डे', 'मुकेश'], answer: 0),
+  ChoiceQuestion(prompt: 'चाहूँगा मैं तुझे साँझ सवेरे', note: 'दोस्ती', options: ['मोहम्मद रफ़ी', 'महेंद्र कपूर', 'मुकेश', 'किशोर कुमार'], answer: 0),
+  ChoiceQuestion(prompt: 'सर जो तेरा चकराए', note: 'प्यासा', options: ['मोहम्मद रफ़ी', 'मुकेश', 'हेमंत कुमार', 'मन्ना डे'], answer: 0),
+  ChoiceQuestion(prompt: 'दिल का भँवर करे पुकार', note: 'तेरे घर के सामने', options: ['मोहम्मद रफ़ी', 'किशोर कुमार', 'तलत महमूद', 'मन्ना डे'], answer: 0),
+  ChoiceQuestion(prompt: 'एहसान तेरा होगा मुझ पर', note: 'जंगली', options: ['मोहम्मद रफ़ी', 'किशोर कुमार', 'महेंद्र कपूर', 'हेमंत कुमार'], answer: 0),
+  ChoiceQuestion(prompt: 'लिखे जो ख़त तुझे', note: 'कन्यादान', options: ['मोहम्मद रफ़ी', 'मुकेश', 'मन्ना डे', 'किशोर कुमार'], answer: 0),
+  ChoiceQuestion(prompt: 'जाने कहाँ गए वो दिन', note: 'मेरा नाम जोकर', options: ['मुकेश', 'मोहम्मद रफ़ी', 'मन्ना डे', 'हेमंत कुमार'], answer: 0),
+  ChoiceQuestion(prompt: 'छोड़ो कल की बातें', note: 'हम हिंदुस्तानी', options: ['मुकेश', 'हेमंत कुमार', 'किशोर कुमार', 'मोहम्मद रफ़ी'], answer: 0),
+  ChoiceQuestion(prompt: 'होठों पे सच्चाई रहती है', note: 'जिस देश में गंगा बहती है', options: ['मुकेश', 'महेंद्र कपूर', 'मन्ना डे', 'हेमंत कुमार'], answer: 0),
+  ChoiceQuestion(prompt: 'दिल का हाल सुने दिलवाला', note: 'श्री 420', options: ['मन्ना डे', 'हेमंत कुमार', 'मोहम्मद रफ़ी', 'मुकेश'], answer: 0),
+  ChoiceQuestion(prompt: 'कौन आया मेरे मन के द्वारे', note: 'देख कबीरा रोया', options: ['मन्ना डे', 'किशोर कुमार', 'हेमंत कुमार', 'महेंद्र कपूर'], answer: 0),
+  ChoiceQuestion(prompt: 'ऐ मालिक तेरे बंदे हम', note: 'दो आँखें बारह हाथ', options: ['लता मंगेशकर', 'शमशाद बेगम', 'गीता दत्त', 'आशा भोंसले'], answer: 0),
+  ChoiceQuestion(prompt: 'ओ सजना बरखा बहार आई', note: 'परख', options: ['लता मंगेशकर', 'शमशाद बेगम', 'गीता दत्त', 'आशा भोंसले'], answer: 0),
+  ChoiceQuestion(prompt: 'ज्योति कलश छलके', note: 'भाभी की चूड़ियाँ', options: ['लता मंगेशकर', 'शमशाद बेगम', 'आशा भोंसले', 'गीता दत्त'], answer: 0),
+  ChoiceQuestion(prompt: 'आगे भी जाने न तू', note: 'वक़्त', options: ['आशा भोंसले', 'शमशाद बेगम', 'लता मंगेशकर', 'गीता दत्त'], answer: 0),
 ];

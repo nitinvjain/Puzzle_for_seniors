@@ -281,6 +281,20 @@ class SeniorStrings {
         'सेर, मन, आना, फर्लांग',
       );
 
+  String get kahavatTitle => pick('FINISH THE SAYING', 'कहावत पूरी कीजिए');
+
+  String get kahavatSubtitle => pick(
+        'How does the saying end?',
+        'कहावत का अंत कैसे होता है?',
+      );
+
+  String get songTitle => pick('FINISH THE SONG', 'गीत पूरा कीजिए');
+
+  String get songSubtitle => pick(
+        'The name of an old film song',
+        'पुराने फ़िल्मी गीत का नाम',
+      );
+
   String get showPoints => pick('Show points', 'अंक दिखाएँ');
 
   String get showPointsHint => pick(
