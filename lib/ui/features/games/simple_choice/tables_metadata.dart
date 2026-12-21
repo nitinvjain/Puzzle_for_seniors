@@ -9,16 +9,21 @@ final tablesMetadata = GameMetadata(
   category: 'BOARD',
   icon: Icons.close_rounded,
   color: DesignSystem.gameBlue,
-  builder: (context) => const ChoiceGameScreen(
-    gameId: 'tables_drill',
-    title: 'Tables',
-    subtitle: 'What is the answer?',
-    generate: buildTables,
-  ),
+  builder: (context) {
+    final s = SeniorStrings.of(context);
+    return ChoiceGameScreen(
+      gameId: 'tables_drill',
+      title: s.tablesTitle,
+      subtitle: s.tablesSubtitle,
+      generate: buildTables,
+    );
+  },
   titleGetter: _title,
   subtitleGetter: _subtitle,
   popularity: Popularity.high,
 );
 
-String _title(BuildContext context) => 'Tables';
-String _subtitle(BuildContext context) => 'Straight multiplication, nothing else';
+String _title(BuildContext context) => SeniorStrings.of(context).tablesTitle;
+
+String _subtitle(BuildContext context) =>
+    SeniorStrings.of(context).tablesSubtitle;

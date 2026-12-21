@@ -9,16 +9,22 @@ final whichCameFirstMetadata = GameMetadata(
   category: 'BOARD',
   icon: Icons.history_rounded,
   color: DesignSystem.gameTeal,
-  builder: (context) => const ChoiceGameScreen(
-    gameId: 'which_came_first',
-    title: 'Which Came First',
-    subtitle: 'Four things. Which happened earliest?',
-    generate: buildWhichCameFirst,
-  ),
+  builder: (context) {
+    final s = SeniorStrings.of(context);
+    return ChoiceGameScreen(
+      gameId: 'which_came_first',
+      title: s.whichCameFirstTitle,
+      subtitle: s.whichCameFirstSubtitle,
+      generate: buildWhichCameFirst,
+    );
+  },
   titleGetter: _title,
   subtitleGetter: _subtitle,
   popularity: Popularity.high,
 );
 
-String _title(BuildContext context) => 'Which Came First';
-String _subtitle(BuildContext context) => 'Four things, one of them earliest';
+String _title(BuildContext context) =>
+    SeniorStrings.of(context).whichCameFirstTitle;
+
+String _subtitle(BuildContext context) =>
+    SeniorStrings.of(context).whichCameFirstSubtitle;

@@ -12,20 +12,20 @@ import '../../../../providers/user_providers.dart';
 import '../../../../utils/design_system.dart';
 import 'game_tile.dart';
 
-/// Today's date, and four games chosen for it.
+/// Four games chosen for the day.
 ///
-/// There are 317 games in this build. That is a good library and a bad
-/// menu: a list that long is not a choice, it is a scroll, and deciding
-/// what to play from it is planning -- the faculty vascular dementia takes
-/// early. Four tiles is a choice. The rest of the catalogue is still below,
-/// for whoever wants it.
+/// There are 323 games in this build. That is a good library and a bad menu:
+/// a list that long is not a choice, it is a scroll, and deciding what to
+/// play from it is planning -- the faculty vascular dementia takes early.
 ///
-/// The day comes first, and larger than the date, because knowing what day
-/// it is matters more than the number and is the thing that goes first. It
-/// is also the reason this sits at the top rather than in a corner: an app
-/// he opens most days can quietly do the work of a calendar on the wall.
+/// This used to carry the date and to lead with a board game. It carries
+/// neither now. The date moved up to sit with the greeting, and all nineteen
+/// board games are on the board above this, so a board game picked here would
+/// be the same tile twice on one screen. What is left is the job this still
+/// does well: four doors into the three hundred upstream puzzles he would
+/// never go looking for, chosen for him so that choosing is not work.
 ///
-/// The four games are fixed for the whole day and change at midnight. Fixed
+/// The four are fixed for the whole day and change at midnight. Fixed
 /// matters: if they shuffled on every visit, coming back to the one he was
 /// enjoying would mean hunting for it.
 class TodaysGames extends ConsumerStatefulWidget {
@@ -86,30 +86,7 @@ class _TodaysGamesState extends ConsumerState<TodaysGames> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            s.dayName(_today),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              // fontSize2XL, not an invented XXL: the scale runs
-              // SM, MD, LG, XL, 2XL, 3XL, Hero.
-              fontSize: DesignSystem.fontSize2XL,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.0,
-              color: scheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            s.dateLine(_today),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: DesignSystem.fontSizeLG,
-              fontWeight: FontWeight.w700,
-              color: scheme.onSurface.withValues(alpha: 0.75),
-            ),
-          ),
           if (games.isNotEmpty) ...[
-            const SizedBox(height: DesignSystem.spaceLG),
             Text(
               s.todaysGames,
               textAlign: TextAlign.center,
@@ -171,11 +148,13 @@ class _TodaysGamesState extends ConsumerState<TodaysGames> {
 
   // --- choosing the four --------------------------------------------------
 
-  /// One board game, then three more from three different other categories.
+  /// Four games, each from a different category, and never a board game.
   ///
-  /// A board game every day because those are the ones he plays; the other
-  /// three rotate through the remaining categories so the day brings
-  /// something he would not have gone looking for.
+  /// It used to lead with a board game because those are the ones he plays.
+  /// They are all on the board above this now, so leading with one would
+  /// print the same tile twice on one screen. These four rotate through the
+  /// other categories instead, which is the whole point of keeping the row:
+  /// it brings him something he would not have gone looking for.
   static const List<String> _otherCategories = [
     'MATH', 'MEMORY', 'ATTENTION', 'WORD', 'LOGIC', 'SPATIAL',
   ];
@@ -192,8 +171,7 @@ class _TodaysGamesState extends ConsumerState<TodaysGames> {
       taken.add(game.id);
     }
 
-    take('BOARD', 0);
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 4; i++) {
       take(_otherCategories[(n + i) % _otherCategories.length], i + 1);
     }
     return picked;

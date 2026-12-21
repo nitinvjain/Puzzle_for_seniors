@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:puzzle/config/senior_strings.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'cross_math_screen.dart';
@@ -17,6 +18,7 @@ final crossMathMetadata = GameMetadata(
   popularity: Popularity.high,
 );
 
-String _title(BuildContext context) => 'Cross Math';
+String _title(BuildContext context) =>
+    SeniorStrings.of(context).crossMathTitle;
 String _subtitle(BuildContext context) =>
     'Place the numbers so every equation is true';

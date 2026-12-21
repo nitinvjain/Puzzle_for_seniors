@@ -9,16 +9,21 @@ final formulaMetadata = GameMetadata(
   category: 'BOARD',
   icon: Icons.functions_rounded,
   color: DesignSystem.gameIndigo,
-  builder: (context) => const ChoiceGameScreen(
-    gameId: 'formula',
-    title: 'Finish the Formula',
-    subtitle: 'The ones he taught for thirty years',
-    pool: formulaQuestions,
-  ),
+  builder: (context) {
+    final s = SeniorStrings.of(context);
+    return ChoiceGameScreen(
+      gameId: 'formula',
+      title: s.formulaTitle,
+      subtitle: s.formulaSubtitle,
+      pool: formulaQuestions,
+    );
+  },
   titleGetter: _title,
   subtitleGetter: _subtitle,
   popularity: Popularity.high,
 );
 
-String _title(BuildContext context) => 'Finish the Formula';
-String _subtitle(BuildContext context) => 'The ones he taught for thirty years';
+String _title(BuildContext context) => SeniorStrings.of(context).formulaTitle;
+
+String _subtitle(BuildContext context) =>
+    SeniorStrings.of(context).formulaSubtitle;

@@ -13,6 +13,7 @@ import 'package:puzzle/utils/navigation_utils.dart';
 import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/widgets/tangible.dart';
 import 'game_guide_screen.dart';
+import 'game_logos.dart';
 
 class GameTile extends ConsumerWidget {
   final GameMetadata game;
@@ -91,16 +92,7 @@ class GameTile extends ConsumerWidget {
               bottom: isMobile ? -40 : -30,
               child: Transform.rotate(
                 angle: isMobile ? 0 : -0.2, // Tilted left for big screens
-                child: game.logoBuilder != null
-                    ? Opacity(
-                        opacity: 0.06,
-                        child: game.logoBuilder!(context, isMobile ? 180 : 240),
-                      )
-                    : Icon(
-                        game.icon,
-                        size: isMobile ? 180 : 240,
-                        color: game.color.withValues(alpha: 0.06),
-                      ),
+                child: _watermark(context, isMobile ? 180 : 240),
               ),
             ),
             // Content
@@ -122,6 +114,30 @@ class GameTile extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+
+  /// The faint mark behind the card.
+  ///
+  /// A game's own drawing if it declares one, then the board drawings added
+  /// for the home board, and the Material glyph last. The middle case matters
+  /// because the board games can still appear in this tile -- in today's four
+  /// if one is ever picked, in the hidden-games sheet, and on any build where
+  /// the board is switched off.
+  Widget _watermark(BuildContext context, double size) {
+    if (game.logoBuilder != null) {
+      return Opacity(opacity: 0.06, child: game.logoBuilder!(context, size));
+    }
+    if (hasGameLogo(game.id)) {
+      return Opacity(
+        opacity: 0.06,
+        child: GameLogo(gameId: game.id, size: size),
+      );
+    }
+    return Icon(
+      game.icon,
+      size: size,
+      color: game.color.withValues(alpha: 0.06),
     );
   }
 

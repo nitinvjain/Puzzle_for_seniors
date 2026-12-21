@@ -1,0 +1,407 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+/// A mark of its own for every board game.
+///
+/// Nineteen games sit on the board at the top of the home screen, and until
+/// now exactly one of them had a mark (KBC India). The other eighteen fell
+/// back on a Material glyph tinted with the game's colour. That is fine in a
+/// list of three hundred games and wrong for the screen he actually uses:
+/// eighteen glyphs in eighteen tints, two to a row, look like one thing
+/// repeated, and finding the game he wants becomes reading rather than
+/// recognising. Recognition is the faculty that lasts longest, so the board
+/// is the place to spend a drawing on.
+///
+/// Every mark is built from plain shapes -- no font, no image in the bundle,
+/// sharp at 65px on the board and at 180px as the faint watermark behind a
+/// card in the catalogue below. The fields are nineteen different colours and
+/// no two marks share a silhouette: a coin and a note, a balance with a beam,
+/// a record, an open book, an hourglass, a times sign.
+///
+/// Where two games are near neighbours the marks are made a matched pair
+/// rather than two goes at the same picture. Check the Copy and Find the
+/// Mistake are nearly the same game, so one is a page with a red tick through
+/// it and the other is three lines of a sum with the middle one struck out.
+///
+/// Four of these were drawn, judged against a contact sheet at both sizes,
+/// and drawn again: five cells in a plus read as a games controller, solid
+/// quotation marks read as map pins, and a scalloped one-anna coin -- which
+/// is the historically right coin, the real one had twelve waves -- read as a
+/// sunflower, a thing this app already asks him to name elsewhere.
+
+// --- the palette -----------------------------------------------------------
+//
+// Named per subject rather than taken from the game's own colour: a balance
+// wants brass, a record wants black, and a coin wants gold whatever tint the
+// registry gives the tile.
+
+const Color _ink = Color(0xFF102A3A);
+const Color _paper = Color(0xFFFFFDF5);
+const Color _white = Color(0xFFFFFFFF);
+const Color _cream = Color(0xFFF7E9C8);
+const Color _gold = Color(0xFFF5A524);
+const Color _navy = Color(0xFF0B1E3A);
+const Color _red = Color(0xFFCE1126);
+const Color _teal = Color(0xFF0D7D74);
+const Color _indigo = Color(0xFF4338CA);
+const Color _rose = Color(0xFFBE185D);
+const Color _slate = Color(0xFF475569);
+const Color _mist = Color(0xFFCBD5E1);
+const Color _leaf = Color(0xFF2E7D32);
+const Color _sky = Color(0xFF1D6FA8);
+const Color _plum = Color(0xFF6B21A8);
+const Color _clay = Color(0xFFB3401F);
+const Color _steel = Color(0xFF1E3A5F);
+const Color _moss = Color(0xFF3F6212);
+const Color _grape = Color(0xFF581C87);
+const Color _charcoal = Color(0xFF1F2937);
+const Color _rust = Color(0xFF9A3412);
+const Color _ocean = Color(0xFF0E7490);
+const Color _wine = Color(0xFF7F1D1D);
+const Color _forest = Color(0xFF14532D);
+const Color _vinyl = Color(0xFF0C0C10);
+
+// --- the pen ---------------------------------------------------------------
+
+/// Draws in a 0..100 square, whatever the widget's real size.
+///
+/// The same arrangement as quiz_figures.dart, and for the same reason: every
+/// mark was authored in a Python twin of this class which wrote both an SVG
+/// to look at and the Dart below, so what was approved on the contact sheet
+/// is exactly what ships.
+class _LogoPen {
+  _LogoPen(this.canvas, this.k);
+
+  final Canvas canvas;
+
+  /// Side of the widget over 100.
+  final double k;
+
+  Paint _fill(Color c) => Paint()
+    ..color = c
+    ..style = PaintingStyle.fill
+    ..isAntiAlias = true;
+
+  Paint _stroke(Color c, double w) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w * k
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..isAntiAlias = true;
+
+  void field(Color c, double r) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 0, 100 * k, 100 * k),
+        Radius.circular(r * k),
+      ),
+      _fill(c),
+    );
+  }
+
+  void rect(double x, double y, double w, double h, double r, Color? fill,
+      Color? stroke, double sw) {
+    final rr = RRect.fromRectAndRadius(
+      Rect.fromLTWH(x * k, y * k, w * k, h * k),
+      Radius.circular(r * k),
+    );
+    if (fill != null) canvas.drawRRect(rr, _fill(fill));
+    if (stroke != null) canvas.drawRRect(rr, _stroke(stroke, sw));
+  }
+
+  void circ(double cx, double cy, double r, Color? fill, Color? stroke,
+      double sw) {
+    final c = Offset(cx * k, cy * k);
+    if (fill != null) canvas.drawCircle(c, r * k, _fill(fill));
+    if (stroke != null) canvas.drawCircle(c, r * k, _stroke(stroke, sw));
+  }
+
+  void poly(List<double> v, Color? fill, Color? stroke, double sw, bool close) {
+    final path = Path()..moveTo(v[0] * k, v[1] * k);
+    for (var i = 2; i < v.length; i += 2) {
+      path.lineTo(v[i] * k, v[i + 1] * k);
+    }
+    if (close) path.close();
+    if (fill != null) canvas.drawPath(path, _fill(fill));
+    if (stroke != null) canvas.drawPath(path, _stroke(stroke, sw));
+  }
+
+  void line(double x1, double y1, double x2, double y2, Color c, double w) {
+    canvas.drawLine(
+        Offset(x1 * k, y1 * k), Offset(x2 * k, y2 * k), _stroke(c, w));
+  }
+
+  void arc(double cx, double cy, double r, double start, double sweep,
+      Color? c, double w, Color? fill) {
+    final rect = Rect.fromCircle(center: Offset(cx * k, cy * k), radius: r * k);
+    final a0 = start * math.pi / 180;
+    final a1 = sweep * math.pi / 180;
+    if (fill != null) canvas.drawArc(rect, a0, a1, true, _fill(fill));
+    if (c != null) canvas.drawArc(rect, a0, a1, false, _stroke(c, w));
+  }
+
+  void star(double cx, double cy, double outer, double inner, Color c) {
+    final path = Path();
+    for (var i = 0; i < 10; i++) {
+      final radius = (i.isEven ? outer : inner) * k;
+      final angle = -math.pi / 2 + i * math.pi / 5;
+      final p = Offset(cx * k + radius * math.cos(angle),
+          cy * k + radius * math.sin(angle));
+      if (i == 0) {
+        path.moveTo(p.dx, p.dy);
+      } else {
+        path.lineTo(p.dx, p.dy);
+      }
+    }
+    canvas.drawPath(path..close(), _fill(c));
+  }
+}
+
+// --- the marks ---------------------------------------------------------------
+
+void _l_cross_math(_LogoPen p) {
+  p.field(_steel, 24);
+  p.rect(14,14,32,32,5,_white,null,2);
+  p.rect(54,14,32,32,5,_white,null,2);
+  p.rect(14,54,32,32,5,_white,null,2);
+  p.rect(54,54,32,32,5,_white,null,2);
+  p.line(34,50,66,50,_gold,10);
+  p.line(50,34,50,66,_gold,10);
+}
+
+void _l_simple_sudoku(_LogoPen p) {
+  p.field(_moss, 24);
+  p.rect(22,22,16,16,2,_gold,null,2);
+  p.rect(42,42,16,16,2,_gold,null,2);
+  p.rect(62,62,16,16,2,_gold,null,2);
+  p.rect(20,20,60,60,4,null,_cream,5);
+  p.line(40,20,40,80,_cream,3);
+  p.line(20,40,80,40,_cream,3);
+  p.line(60,20,60,80,_cream,3);
+  p.line(20,60,80,60,_cream,3);
+}
+
+void _l_number_connect(_LogoPen p) {
+  p.field(_grape, 24);
+  p.poly(const [25,70,38,32,58,52,76,26,72,74],null,_gold,5,false);
+  p.circ(25,70,8,_cream,null,2);
+  p.circ(38,32,8,_cream,null,2);
+  p.circ(58,52,8,_cream,null,2);
+  p.circ(76,26,8,_cream,null,2);
+  p.circ(72,74,8,_cream,null,2);
+}
+
+void _l_check_the_work(_LogoPen p) {
+  p.field(_sky, 24);
+  p.rect(22,18,56,64,4,_paper,null,2);
+  p.line(30,34,66,34,_mist,3);
+  p.line(30,48,66,48,_mist,3);
+  p.line(30,62,66,62,_mist,3);
+  p.poly(const [33,57,44,70,69,33],null,_red,7,false);
+}
+
+void _l_galti(_LogoPen p) {
+  p.field(_rose, 24);
+  p.rect(16,24,68,12,6,_cream,null,2);
+  p.rect(16,44,68,12,6,_gold,null,2);
+  p.rect(16,64,68,12,6,_cream,null,2);
+  p.line(13,58,87,42,_ink,6);
+}
+
+void _l_song_title(_LogoPen p) {
+  p.field(_rust, 24);
+  p.circ(50,50,31,_vinyl,null,2);
+  p.circ(50,50,26,null,_slate,1.5);
+  p.circ(50,50,21,null,_slate,1.5);
+  p.circ(50,50,16,null,_slate,1.5);
+  p.arc(50,50,31,196,58,_white,3,null);
+  p.circ(50,50,10,_cream,null,2);
+  p.circ(50,50,2.5,_vinyl,null,2);
+}
+
+void _l_singer(_LogoPen p) {
+  p.field(_wine, 24);
+  p.rect(38,74,24,7,3.5,_cream,null,2);
+  p.rect(47,50,6,25,3,_cream,null,2);
+  p.rect(43,47,14,5,2.5,_gold,null,2);
+  p.circ(50,32,17,_cream,null,2);
+  p.line(38,26,62,26,_wine,2.5);
+  p.line(38,32,62,32,_wine,2.5);
+  p.line(38,38,62,38,_wine,2.5);
+}
+
+void _l_kahavat(_LogoPen p) {
+  p.field(_charcoal, 24);
+  p.poly(const [30,62,52,62,31,85],_gold,null,2,true);
+  p.rect(13,20,74,46,12,_gold,null,2);
+  p.line(26,36,74,36,_charcoal,5);
+  p.line(26,50,60,50,_charcoal,5);
+}
+
+void _l_dohe(_LogoPen p) {
+  p.field(_ocean, 24);
+  p.poly(const [50,30,20,36,20,74,50,77],_paper,null,2,true);
+  p.poly(const [50,30,80,36,80,74,50,77],_paper,null,2,true);
+  p.line(26,46,44,46,_mist,2.5);
+  p.line(56,46,74,46,_mist,2.5);
+  p.line(26,56,44,56,_mist,2.5);
+  p.line(56,56,74,56,_mist,2.5);
+  p.line(26,66,44,66,_mist,2.5);
+  p.line(56,66,74,66,_mist,2.5);
+  p.line(50,30,50,77,_ocean,3);
+}
+
+void _l_purana_hisab(_LogoPen p) {
+  p.field(_forest, 24);
+  p.rect(10,28,66,34,3,_cream,null,2);
+  p.rect(15,33,56,24,1.5,null,_forest,2);
+  p.circ(43,45,6,null,_forest,2);
+  p.circ(68,66,21,_gold,_forest,3);
+  p.circ(68,66,13,null,_forest,2.5);
+  p.circ(68,66,4,_forest,null,2);
+}
+
+void _l_formula(_LogoPen p) {
+  p.field(_navy, 24);
+  p.rect(18,18,38,38,0,_gold,null,2);
+  p.rect(56,18,26,38,0,_sky,null,2);
+  p.rect(18,56,38,26,0,_sky,null,2);
+  p.rect(56,56,26,26,0,_clay,null,2);
+  p.rect(18,18,64,64,2,null,_cream,3);
+  p.line(56,18,56,82,_cream,3);
+  p.line(18,56,82,56,_cream,3);
+}
+
+void _l_naap_tol(_LogoPen p) {
+  p.field(_clay, 24);
+  p.poly(const [34,82,66,82,60,74,40,74],_cream,null,2,true);
+  p.rect(47,34,6,42,3,_cream,null,2);
+  p.line(20,34,80,34,_cream,6);
+  p.line(24,34,24,46,_cream,2.5);
+  p.line(76,34,76,46,_cream,2.5);
+  p.poly(const [12,46,36,46,31,58,17,58],_cream,null,2,true);
+  p.poly(const [64,46,88,46,83,58,69,58],_cream,null,2,true);
+  p.rect(18,38,12,8,2,_gold,null,2);
+  p.circ(50,30,5,_gold,null,2);
+}
+
+void _l_hindi_shabd(_LogoPen p) {
+  p.field(_indigo, 24);
+  p.rect(16,20,68,14,7,_cream,null,2);
+  p.rect(16,66,68,14,7,_cream,null,2);
+  p.line(50,44,50,56,_gold,6);
+  p.poly(const [43,46,57,46,50,37],_gold,null,2,true);
+  p.poly(const [43,54,57,54,50,63],_gold,null,2,true);
+}
+
+void _l_pehchan(_LogoPen p) {
+  p.field(_teal, 24);
+  p.line(60,60,80,80,_cream,9);
+  p.circ(44,44,22,_paper,_cream,5);
+  p.poly(const [36,53,52,53,44,34],_gold,null,2,true);
+}
+
+void _l_which_came_first(_LogoPen p) {
+  p.field(_plum, 24);
+  p.poly(const [28,23,72,23,50,50],_paper,null,2,true);
+  p.poly(const [50,50,28,77,72,77],_paper,null,2,true);
+  p.poly(const [34,29,66,29,50,47],_gold,null,2,true);
+  p.poly(const [34,77,66,77,58,66,42,66],_gold,null,2,true);
+  p.line(50,50,50,64,_gold,2.5);
+  p.rect(24,16,52,7,3,_cream,null,2);
+  p.rect(24,77,52,7,3,_cream,null,2);
+}
+
+void _l_tables_drill(_LogoPen p) {
+  p.field(_slate, 24);
+  p.rect(16,16,68,68,10,null,_gold,3);
+  p.line(31,31,69,69,_cream,13);
+  p.line(69,31,31,69,_cream,13);
+}
+
+void _l_not_like_the_others(_LogoPen p) {
+  p.field(_leaf, 24);
+  p.circ(34,34,12,_cream,null,2);
+  p.circ(66,34,12,_cream,null,2);
+  p.circ(34,66,12,_cream,null,2);
+  p.rect(54,54,24,24,3,_gold,null,2);
+}
+
+void _l_visible_match(_LogoPen p) {
+  p.field(_ink, 24);
+  p.rect(10,26,34,48,6,_paper,null,2);
+  p.rect(56,26,34,48,6,_paper,null,2);
+  p.poly(const [19,58,35,58,27,38],_gold,null,2,true);
+  p.poly(const [65,58,81,58,73,38],_gold,null,2,true);
+  p.line(46,46,54,46,_cream,3);
+  p.line(46,54,54,54,_cream,3);
+}
+
+
+// --- the register ------------------------------------------------------------
+
+typedef _Draw = void Function(_LogoPen p);
+
+const Map<String, _Draw> _logos = <String, _Draw>{
+  'cross_math': _l_cross_math,
+  'simple_sudoku': _l_simple_sudoku,
+  'number_connect': _l_number_connect,
+  'check_the_work': _l_check_the_work,
+  'galti': _l_galti,
+  'song_title': _l_song_title,
+  'singer': _l_singer,
+  'kahavat': _l_kahavat,
+  'dohe': _l_dohe,
+  'purana_hisab': _l_purana_hisab,
+  'formula': _l_formula,
+  'naap_tol': _l_naap_tol,
+  'hindi_shabd': _l_hindi_shabd,
+  'pehchan': _l_pehchan,
+  'which_came_first': _l_which_came_first,
+  'tables_drill': _l_tables_drill,
+  'not_like_the_others': _l_not_like_the_others,
+  'visible_match': _l_visible_match,
+};
+
+/// True when [gameId] has a drawn mark of its own.
+bool hasGameLogo(String gameId) => _logos.containsKey(gameId);
+
+/// The mark for [gameId], drawn at [size] square.
+///
+/// Call [hasGameLogo] first; this throws rather than drawing nothing, so a
+/// game that loses its drawing fails loudly here instead of quietly showing
+/// an empty square on the board.
+class GameLogo extends StatelessWidget {
+  const GameLogo({super.key, required this.gameId, required this.size});
+
+  final String gameId;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final draw = _logos[gameId]!;
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(painter: _LogoPainter(draw)),
+    );
+  }
+}
+
+class _LogoPainter extends CustomPainter {
+  const _LogoPainter(this.draw);
+
+  final _Draw draw;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    if (s <= 0) return;
+    draw(_LogoPen(canvas, s / 100));
+  }
+
+  @override
+  bool shouldRepaint(_LogoPainter oldDelegate) => oldDelegate.draw != draw;
+}

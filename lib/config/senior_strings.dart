@@ -297,6 +297,50 @@ class SeniorStrings {
 
   String get oddOneTitle => pick('NOT LIKE THE OTHERS', 'कौन अलग है');
 
+  // --- the board ------------------------------------------------------------
+
+  /// Over the catalogue, under the board and today's four.
+  String get moreGames => pick('MORE GAMES', 'और खेल');
+
+  /// The seven board games that were still answering in English.
+  ///
+  /// Four of them are upstream (Cross Math, Simple Sudoku, Number Connect,
+  /// Matching Pairs) and have no entry in the twenty-four .arb files, so
+  /// L10nGameHelpers falls through to the name the registry declares -- which
+  /// was English. Three more are this fork's own and were written before this
+  /// table existed. On a nineteen-tile board where everything else is in
+  /// Devanagari, seven English names are seven tiles he has to read in his
+  /// second language, and a second language is the first thing to go.
+  String get crossMathTitle => pick('CROSS MATH', 'अंक पहेली');
+
+  String get simpleSudokuTitle => pick('SIMPLE SUDOKU', 'सरल सुडोकु');
+
+  String get numberConnectTitle => pick('NUMBER CONNECT', 'बिंदु मिलाइए');
+
+  String get matchPairsTitle => pick('MATCHING PAIRS', 'जोड़ी बनाइए');
+
+  String get formulaTitle => pick('FINISH THE FORMULA', 'सूत्र पूरा कीजिए');
+
+  String get formulaSubtitle => pick(
+        'The ones you taught for thirty years',
+        'वही सूत्र जो आप पढ़ाते रहे',
+      );
+
+  String get whichCameFirstTitle => pick('WHICH CAME FIRST', 'पहले क्या हुआ');
+
+  String get whichCameFirstSubtitle => pick(
+        'Four things, one of them earliest',
+        'चार बातें — इनमें सबसे पहले क्या',
+      );
+
+  /// पहाड़े, which is what a UP Board classroom calls them.
+  String get tablesTitle => pick('TABLES', 'पहाड़े');
+
+  String get tablesSubtitle => pick(
+        'Straight multiplication, nothing else',
+        'सीधा गुणा, और कुछ नहीं',
+      );
+
   String get oddOneSubtitle => pick(
         'Three of a kind, and one that is not',
         'तीन एक जैसे, एक अलग',

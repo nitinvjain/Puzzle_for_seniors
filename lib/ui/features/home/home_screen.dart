@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/config/senior_mode.dart';
+import 'package:puzzle/config/senior_strings.dart';
 import 'package:puzzle/data/game_registry.dart';
 import 'package:puzzle/providers/game_providers.dart';
 import 'package:puzzle/providers/game_session_provider.dart';
@@ -18,6 +19,8 @@ import 'package:puzzle/utils/navigation_utils.dart';
 import 'package:puzzle/ui/features/senior_settings/senior_settings_screen.dart';
 
 import 'widgets/player_greeting.dart';
+import 'widgets/date_heading.dart';
+import 'widgets/board_games_section.dart';
 import 'widgets/todays_games.dart';
 import 'widgets/favorites_section.dart';
 import 'widgets/category_button.dart';
@@ -80,7 +83,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     // unexpected. Search and category filters are the exception: with a short
     // curated list they are clutter, but with the full catalogue they are the
     // only way to find anything, so SeniorMode.showGameFilters brings them back.
+    //
+    // The order down the screen is the order of what he came for: who is
+    // playing and how he is doing, what day it is, then his own games on a
+    // two-column board, and only then the three hundred upstream puzzles.
+    // Board games are drawn once, on the board; the catalogue below leaves
+    // them out rather than printing the same tile twice on one screen.
     if (SeniorMode.enabled) {
+      final showBoard =
+          _selectedCategory == 'ALL' || _selectedCategory == 'BOARD';
+      final catalogue =
+          filteredGames.where((g) => g.category != 'BOARD').toList();
       return Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         body: CustomScrollView(
@@ -154,6 +167,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             // turns the points off, have all been controlling a widget that
             // never rendered. Put right here.
             const SliverToBoxAdapter(child: PlayerGreeting()),
+            const SliverToBoxAdapter(child: DateHeading()),
+            if (showBoard)
+              SliverToBoxAdapter(
+                child: BoardGamesSection(searchQuery: _searchQuery),
+              ),
             const SliverToBoxAdapter(child: TodaysGames()),
             if (SeniorMode.showGameFilters)
               SliverToBoxAdapter(
@@ -176,12 +194,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       setState(() => _selectedCategory = value),
                 ),
               ),
-            filteredGames.isEmpty
-                ? const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: EmptyGamesState(),
-                  )
-                : _buildGameGrid(filteredGames),
+            // Nothing at all matched: not on the board and not in the
+            // catalogue. An empty catalogue on its own is not that -- it is
+            // what the Board filter looks like, with his nineteen games
+            // showing above.
+            if (catalogue.isEmpty && filteredGames.isEmpty)
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: EmptyGamesState(),
+              )
+            else if (catalogue.isNotEmpty) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    DesignSystem.spaceLG,
+                    DesignSystem.spaceSM,
+                    DesignSystem.spaceLG,
+                    0,
+                  ),
+                  child: Text(
+                    SeniorStrings.of(context).moreGames,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Geist',
+                      fontSize: DesignSystem.fontSizeSM,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.6,
+                      color: colorScheme.onSurface.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ),
+              ),
+              _buildGameGrid(catalogue),
+            ],
           ],
         ),
       );

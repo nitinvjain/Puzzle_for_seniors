@@ -17,9 +17,11 @@ final checkTheWorkMetadata = GameMetadata(
   // BOARD, like every other game this fork added -- including KBC India,
   // which is no more a board game than this one. In this build the category
   // means "the games he plays" rather than anything about boards, and it is
-  // what puts a game at the top of the list instead of at position 250 of
-  // 318. It also puts it into the daily rotation: TodaysGames picks one
-  // BOARD game every day, so he will meet this without having to find it.
+  // what puts a game on the board at the top of the home screen instead of
+  // at position 250 of 323. It used to put it into the daily rotation too --
+  // TodaysGames picked one BOARD game a day -- but every board game is now
+  // on the board above that row, so the rotation draws from the rest of the
+  // catalogue and this is always one tap from the home screen instead.
   category: 'BOARD',
   icon: Icons.edit_note_rounded,
   color: DesignSystem.gameRed,

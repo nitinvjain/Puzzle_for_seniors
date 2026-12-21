@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:puzzle/config/senior_strings.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'kbc_india_logo.dart';
@@ -20,6 +21,11 @@ final quizLadderMetadata = GameMetadata(
   popularity: Popularity.high,
 );
 
-String _title(BuildContext context) => 'KBC India';
+// The table already carried both of these -- the game's own screen has been
+// drawing them in Hindi since the day it was localised. Only the registry was
+// still answering in English, which put the one Latin name on a board of
+// nineteen Devanagari ones.
+String _title(BuildContext context) => SeniorStrings.of(context).quizTitle;
+
 String _subtitle(BuildContext context) =>
-    'Fifteen questions, climbing for the top prize';
+    SeniorStrings.of(context).quizSubtitle;
