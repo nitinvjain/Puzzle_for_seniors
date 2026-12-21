@@ -70,19 +70,34 @@ class BoardGamesSection extends ConsumerWidget {
           for (var i = 0; i < games.length; i += 2) {
             rows.add(Padding(
               padding: const EdgeInsets.only(bottom: DesignSystem.spaceMD),
-              child: Row(
-                // Stretch, so the two tiles in a row are the same height even
-                // when one name wraps to three lines and the other does not.
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: _BoardTile(game: games[i], width: tileWidth)),
-                  const SizedBox(width: DesignSystem.spaceMD),
-                  Expanded(
-                    child: i + 1 < games.length
-                        ? _BoardTile(game: games[i + 1], width: tileWidth)
-                        : const SizedBox.shrink(),
-                  ),
-                ],
+              // IntrinsicHeight is what makes the stretch below legal.
+              //
+              // A Row with CrossAxisAlignment.stretch lays its children out
+              // with a height tight to its own incoming maxHeight. Inside a
+              // Column in a sliver that maxHeight is infinity, so every tile
+              // was being given an infinitely tall box: in a debug build that
+              // is an assertion, and in the release build it is a blank white
+              // screen from the date downwards, which is how this shipped.
+              //
+              // IntrinsicHeight measures the two tiles first and gives the Row
+              // a real height to stretch into. It is an expensive widget in
+              // general and cheap here: two children, laid out once.
+              child: IntrinsicHeight(
+                child: Row(
+                  // So the two tiles in a row are the same height even when
+                  // one name wraps to three lines and the other does not.
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                        child: _BoardTile(game: games[i], width: tileWidth)),
+                    const SizedBox(width: DesignSystem.spaceMD),
+                    Expanded(
+                      child: i + 1 < games.length
+                          ? _BoardTile(game: games[i + 1], width: tileWidth)
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
               ),
             ));
           }
