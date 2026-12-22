@@ -329,8 +329,11 @@ class SeniorStrings {
 
   String get jigsawDone => pick('Done!', 'हो गया!');
 
-  String get jigsawHint =>
-      pick('Tap one piece, then another', 'एक टुकड़ा छुएँ, फिर दूसरा');
+  /// The whole instruction, in two steps, each shown only when it is the
+  /// next thing to do.
+  String get jigsawPickUp => pick('Tap a piece', 'एक टुकड़ा छुएँ');
+
+  String get jigsawPutDown => pick('Now tap its place', 'अब उसकी जगह छुएँ');
 
   String get nextPicture => pick('Next picture', 'अगली तस्वीर');
 
