@@ -2,6 +2,9 @@ import 'game_metadata.dart';
 import '../config/senior_mode.dart';
 import '../ui/features/games/cross_math/cross_math_metadata.dart';
 import '../ui/features/games/number_connect/number_connect_metadata.dart';
+import '../ui/features/games/jigsaw/jigsaw_metadata.dart';
+import '../ui/features/games/simple_choice/antakshari_metadata.dart';
+import '../ui/features/games/simple_choice/kaksha_metadata.dart';
 import '../ui/features/games/quiz_ladder/quiz_ladder_metadata.dart';
 import '../ui/features/games/simple_choice/song_title_metadata.dart';
 import '../ui/features/games/simple_choice/kahavat_metadata.dart';
@@ -368,6 +371,9 @@ List<GameMetadata> _buildGameList() {
     crossMathMetadata,
     simpleSudokuMetadata,
     numberConnectMetadata,
+    antakshariMetadata,
+    kakshaMetadata,
+    jigsawMetadata,
     quizLadderMetadata,
     checkTheWorkMetadata,
     songTitleMetadata,

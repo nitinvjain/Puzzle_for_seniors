@@ -83,32 +83,40 @@ class WordSearchNotifier extends _$WordSearchNotifier {
     // Long enough for the larger board to fill. It held exactly ten words,
     // which is the large board's target -- so a single word that would not
     // place left the round one short, with no spare to try instead.
+    //
+    // The words themselves changed with the asset. They were APPLE, CHERRY,
+    // DRAGON, UMBRELLA -- a perfectly good English word list, in a game that
+    // now sits on the board between पुराना हिसाब and जोड़ी बनाइए. The grid is
+    // still Latin letters, because the engine places one character to a cell
+    // and Devanagari does not divide that way, but there is no reason for the
+    // words in it to be ones he has no feeling for. GANNA and MANDI are what
+    // Baraut runs on; CHARPAI and SANDOOK are the furniture; the rest is
+    // food, rivers and towns. A word he recognises half-spelled is a word he
+    // finds in a grid.
     if (selectedWords.isEmpty) {
       selectedWords = [
-        'APPLE',
-        'BANANA',
-        'CHERRY',
-        'DRAGON',
-        'ELDER',
-        'FLOWER',
-        'GALAXY',
-        'HONEY',
-        'ISLAND',
-        'JUNGLE',
-        'KETTLE',
-        'LANTERN',
-        'MANGO',
-        'NUTMEG',
-        'ORCHID',
-        'PEPPER',
-        'QUILT',
-        'RIVER',
-        'SUNSET',
-        'TEMPLE',
-        'UMBRELLA',
-        'VILLAGE',
-        'WALNUT',
-        'YELLOW',
+        'AGRA',
+        'BANSURI',
+        'BARAUT',
+        'CHARPAI',
+        'DIWALI',
+        'GANGA',
+        'GANNA',
+        'HALWA',
+        'JALEBI',
+        'KHEER',
+        'LADDU',
+        'MANDI',
+        'MATKA',
+        'PANEER',
+        'ROTI',
+        'SAMOSA',
+        'SANDOOK',
+        'SITAR',
+        'TABLA',
+        'THALI',
+        'TULSI',
+        'YAMUNA',
       ]..shuffle();
     }
 

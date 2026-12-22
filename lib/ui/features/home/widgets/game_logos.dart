@@ -62,6 +62,10 @@ const Color _wine = Color(0xFF7F1D1D);
 const Color _forest = Color(0xFF14532D);
 const Color _vinyl = Color(0xFF0C0C10);
 const Color _berry = Color(0xFF7A1F5C);
+const Color _bark = Color(0xFF4A3728);
+const Color _teak = Color(0xFF6D3B0F);
+const Color _board = Color(0xFF1F3B2F);
+const Color _dusk = Color(0xFF3B2E5A);
 
 // The five category marks share one near-black field and differ only in the
 // colour of the mark. That is the point: the game tiles are nineteen
@@ -433,6 +437,35 @@ void _l_word_search(_LogoPen p) {
   p.line(73,80,87,80,_cream,4);
 }
 
+void _l_jigsaw(_LogoPen p) {
+  p.field(_bark, 24);
+  p.circ(50,25,9.5,_gold,null,2);
+  p.rect(26,26,48,48,4,_gold,null,2);
+  p.circ(76,50,9.5,_gold,null,2);
+  p.circ(26,50,9.5,_bark,null,2);
+  p.circ(50,74,9.5,_bark,null,2);
+}
+
+void _l_kaksha(_LogoPen p) {
+  p.field(_teak, 24);
+  p.rect(13,16,74,52,3,_board,_cream,4);
+  p.line(22,30,62,30,_cream,3);
+  p.line(22,40,70,40,_cream,3);
+  p.line(22,50,48,50,_cream,3);
+  p.circ(66,52,7,null,_gold,3);
+  p.rect(11,70,78,6,3,_cream,null,2);
+  p.rect(62,78,18,6,3,_gold,null,2);
+}
+
+void _l_antakshari(_LogoPen p) {
+  p.field(_dusk, 24);
+  p.rect(40,22,5,44,2.5,_gold,null,2);
+  p.rect(74,16,5,50,2.5,_gold,null,2);
+  p.poly(const [40,22,79,14,79,26,40,34],_gold,null,2,true);
+  p.circ(32,66,11,_gold,null,2);
+  p.circ(66,66,11,_gold,null,2);
+}
+
 // --- the register ------------------------------------------------------------
 
 typedef _Draw = void Function(_LogoPen p);
@@ -457,6 +490,9 @@ const Map<String, _Draw> _logos = <String, _Draw>{
   'not_like_the_others': _l_not_like_the_others,
   'visible_match': _l_visible_match,
   'word_search': _l_word_search,
+  'jigsaw': _l_jigsaw,
+  'kaksha': _l_kaksha,
+  'antakshari': _l_antakshari,
   // Categories. Keyed by the category name the registry uses, so there is no
   // second table to keep in step with the first.
   'MEMORY': _l_cat_memory,

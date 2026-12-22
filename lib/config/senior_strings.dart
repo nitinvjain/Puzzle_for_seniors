@@ -297,6 +297,46 @@ class SeniorStrings {
 
   String get oddOneTitle => pick('NOT LIKE THE OTHERS', 'कौन अलग है');
 
+  // --- the last letter ----------------------------------------------------
+
+  String get antakshariTitle => pick('ANTAKSHARI', 'अंताक्षरी');
+
+  String get antakshariSubtitle => pick(
+        'The last letter of one song starts the next',
+        'एक गीत का अंतिम अक्षर, अगले का पहला',
+      );
+
+  // --- back in the classroom ---------------------------------------------
+
+  String get kakshaTitle => pick('IN THE CLASSROOM', 'कक्षा में');
+
+  String get kakshaSubtitle => pick(
+        'A pupil has a doubt. What do you tell him?',
+        'छात्र को शंका है — आप क्या समझाएँगे?',
+      );
+
+  // --- putting the picture together --------------------------------------
+
+  String get jigsawTitle =>
+      pick('PUT IT TOGETHER', 'तस्वीर जोड़िए');
+
+  String get jigsawSubtitle => pick(
+        'Six pieces of one picture',
+        'एक तस्वीर, छह टुकड़े',
+      );
+
+  String get jigsawMakeThis => pick('Make this picture', 'यह तस्वीर बनाइए');
+
+  String get jigsawDone => pick('Done!', 'हो गया!');
+
+  String get jigsawHint =>
+      pick('Tap one piece, then another', 'एक टुकड़ा छुएँ, फिर दूसरा');
+
+  String get nextPicture => pick('Next picture', 'अगली तस्वीर');
+
+  String picturesDone(int n) =>
+      pick('Pictures done: $n', 'पूरी हुईं तस्वीरें: $n');
+
   // --- the board ------------------------------------------------------------
 
   /// Over the catalogue, under the board and today's four.

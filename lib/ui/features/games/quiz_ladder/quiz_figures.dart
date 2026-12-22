@@ -2469,13 +2469,28 @@ class QuizFigure extends StatelessWidget {
 }
 
 class _FigurePainter extends CustomPainter {
-  const _FigurePainter(this.draw);
+  const _FigurePainter(this.draw, {this.crop});
 
   final _QuizFigureDraw draw;
+
+  /// An (x, y, side) window in the 0..100 space to fill the canvas with,
+  /// instead of the whole square. The jigsaw uses it to crop each drawing to
+  /// its own ink: cut a figure into six without cropping and the corner
+  /// pieces are blank paper, which is not a piece -- it cannot be placed by
+  /// looking at it, and two blank ones are interchangeable, so a puzzle can
+  /// be "unfinished" while looking exactly like the finished picture.
+  final List<double>? crop;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.width <= 0 || size.height <= 0) return;
+    final window = crop;
+    if (window != null && window.length == 3 && window[2] > 0) {
+      final scale = math.min(size.width, size.height) / window[2];
+      draw(_Pen(canvas, scale,
+          Offset(-window[0] * scale, -window[1] * scale)));
+      return;
+    }
     // A uniform scale, centred, so nothing is ever stretched out of shape.
     final scale = math.min(size.width, size.height) / 100.0;
     final org = Offset(
@@ -2486,7 +2501,44 @@ class _FigurePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _FigurePainter old) => old.draw != draw;
+  bool shouldRepaint(covariant _FigurePainter old) =>
+      old.draw != draw || old.crop != crop;
+}
+
+/// The drawing on its own, at any size, with no card around it.
+///
+/// [QuizFigure] is a finished object -- paper, border, rounded corners, a
+/// size worked out from the screen -- because a quiz question wants one. The
+/// jigsaw wants the opposite: the bare art, at a size it chooses, cropped to
+/// [crop], so that it can paint the same drawing six times and show a
+/// different sixth of it each time.
+class QuizFigureArt extends StatelessWidget {
+  const QuizFigureArt(
+    this.id, {
+    super.key,
+    required this.width,
+    required this.height,
+    this.crop,
+  });
+
+  final String id;
+  final double width;
+  final double height;
+  final List<double>? crop;
+
+  @override
+  Widget build(BuildContext context) {
+    final draw = _figures[id];
+    if (draw == null) return SizedBox(width: width, height: height);
+    return SizedBox(
+      width: width,
+      height: height,
+      child: CustomPaint(
+        size: Size(width, height),
+        painter: _FigurePainter(draw, crop: crop),
+      ),
+    );
+  }
 }
 
 
