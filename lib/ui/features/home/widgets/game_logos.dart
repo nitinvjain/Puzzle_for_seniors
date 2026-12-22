@@ -62,6 +62,18 @@ const Color _wine = Color(0xFF7F1D1D);
 const Color _forest = Color(0xFF14532D);
 const Color _vinyl = Color(0xFF0C0C10);
 
+// The five category marks share one near-black field and differ only in the
+// colour of the mark. That is the point: the game tiles are nineteen
+// different fields carrying a cream drawing, and a category tile is a door to
+// a list rather than a game. He should be able to tell the two apart before
+// he has read either.
+const Color _slateDeep = Color(0xFF111A24);
+const Color _catBlue = Color(0xFF4FA3E3);
+const Color _catOrange = Color(0xFFF0912F);
+const Color _catRose = Color(0xFFE8537F);
+const Color _catPurple = Color(0xFFA872E8);
+const Color _catGreen = Color(0xFF55B76B);
+
 // --- the pen ---------------------------------------------------------------
 
 /// Draws in a 0..100 square, whatever the widget's real size.
@@ -340,6 +352,64 @@ void _l_visible_match(_LogoPen p) {
 }
 
 
+void _l_cat_memory(_LogoPen p) {
+  p.field(_slateDeep, 24);
+  p.rect(14,30,30,44,4,null,_catBlue,3);
+  p.rect(26,26,30,44,4,_slateDeep,_catBlue,3);
+  p.rect(38,22,34,48,4,_catBlue,null,2);
+  p.star(55,46,13,6.5,_slateDeep);
+}
+
+void _l_cat_attention(_LogoPen p) {
+  p.field(_slateDeep, 24);
+  p.circ(50,50,30,null,_catOrange,5);
+  p.circ(50,50,19,null,_catOrange,5);
+  p.circ(50,50,8,_catOrange,null,2);
+}
+
+void _l_cat_word(_LogoPen p) {
+  p.field(_slateDeep, 24);
+  p.rect(14,14,22,22,2.5,_catPurple,null,2);
+  p.rect(39,14,22,22,2.5,_catPurple,null,2);
+  p.rect(64,14,22,22,2.5,_catPurple,null,2);
+  p.rect(14,39,22,22,2.5,_catPurple,null,2);
+  p.rect(64,39,22,22,2.5,_catPurple,null,2);
+  p.rect(39,64,22,22,2.5,_catPurple,null,2);
+  p.rect(64,64,22,22,2.5,_catPurple,null,2);
+  p.rect(14,14,72,72,3,null,_catPurple,2.5);
+}
+
+void _l_cat_logic(_LogoPen p) {
+  p.field(_slateDeep, 24);
+  p.rect(49,36,8,8,1.5,_catRose,null,2);
+  p.rect(44.02,48.02,8,8,1.5,_catRose,null,2);
+  p.rect(32,53,8,8,1.5,_catRose,null,2);
+  p.rect(19.98,48.02,8,8,1.5,_catRose,null,2);
+  p.rect(15,36,8,8,1.5,_catRose,null,2);
+  p.rect(19.98,23.98,8,8,1.5,_catRose,null,2);
+  p.rect(32,19,8,8,1.5,_catRose,null,2);
+  p.rect(44.02,23.98,8,8,1.5,_catRose,null,2);
+  p.circ(36,40,17,_catRose,null,2);
+  p.circ(36,40,7.14,_slateDeep,null,2);
+  p.rect(73.78,65.49,8,8,1.5,_catRose,null,2);
+  p.rect(65.05,72.64,8,8,1.5,_catRose,null,2);
+  p.rect(54.02,70.26,8,8,1.5,_catRose,null,2);
+  p.rect(49,60.16,8,8,1.5,_catRose,null,2);
+  p.rect(53.77,49.94,8,8,1.5,_catRose,null,2);
+  p.rect(64.73,47.29,8,8,1.5,_catRose,null,2);
+  p.rect(73.64,54.21,8,8,1.5,_catRose,null,2);
+  p.circ(66,64,13,_catRose,null,2);
+  p.circ(66,64,5.46,_slateDeep,null,2);
+}
+
+void _l_cat_spatial(_LogoPen p) {
+  p.field(_slateDeep, 24);
+  p.poly(const [50,16,82,34,82,68,50,86,18,68,18,34],_catGreen,null,2,true);
+  p.poly(const [50,16,82,34,50,52,18,34],_slateDeep,null,2,true);
+  p.line(50,52,50,86,_slateDeep,3);
+  p.poly(const [50,16,82,34,50,52,18,34],null,_catGreen,3,true);
+}
+
 // --- the register ------------------------------------------------------------
 
 typedef _Draw = void Function(_LogoPen p);
@@ -363,6 +433,13 @@ const Map<String, _Draw> _logos = <String, _Draw>{
   'tables_drill': _l_tables_drill,
   'not_like_the_others': _l_not_like_the_others,
   'visible_match': _l_visible_match,
+  // Categories. Keyed by the category name the registry uses, so there is no
+  // second table to keep in step with the first.
+  'MEMORY': _l_cat_memory,
+  'ATTENTION': _l_cat_attention,
+  'WORD': _l_cat_word,
+  'LOGIC': _l_cat_logic,
+  'SPATIAL': _l_cat_spatial,
 };
 
 /// True when [gameId] has a drawn mark of its own.

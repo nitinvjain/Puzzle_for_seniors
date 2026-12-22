@@ -13,47 +13,48 @@ import '../../../../widgets/tangible.dart';
 import 'game_guide_screen.dart';
 import 'game_logos.dart';
 
-/// The board: his nineteen games, two to a row, each with a mark of its own.
+/// Games two to a row, each with a mark of its own.
 ///
-/// This sits directly under the greeting and the date, and it is the menu.
-/// Everything else in the build -- three hundred upstream puzzles, the search
-/// box, the category filters -- is below it and he never has to reach any of
-/// it.
+/// Three places use this: the board of his own games at the top of the home
+/// screen, the thirty-five surviving maths games under it, and the screen a
+/// category tile opens. One grid for all three, so a game looks the same
+/// wherever he meets it.
 ///
-/// Two columns rather than the one-per-row list the catalogue uses, because a
-/// row of nineteen full-width cards is a scroll and a grid of nineteen marks
-/// is a board. Two is also as many as a long Devanagari name will take: at
-/// the largest text size "कहावत पूरी कीजिए" needs three lines in a tile this
-/// wide, and three columns would need four.
+/// Two columns rather than the one-per-row list the old catalogue used,
+/// because a row of nineteen full-width cards is a scroll and a grid of
+/// nineteen marks is a board. Two is also as many as a long Devanagari name
+/// will take: at the largest text size "कहावत पूरी कीजिए" needs three lines
+/// in a tile this wide, and three columns would need four.
 ///
 /// The tile is a drawing above a name, both centred, and the whole card is
 /// the tap target. The one thing on it that is not the game is the question
 /// mark in the corner, which opens how to play; it is small on purpose and a
 /// wrong tap costs one Back.
-class BoardGamesSection extends ConsumerWidget {
-  const BoardGamesSection({super.key, this.searchQuery = ''});
 
-  /// Typed into the search box above. The board filters with it so that
-  /// searching still finds a board game -- they are not in the list below.
-  final String searchQuery;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final hidden = <String>{
+/// Games the senior build hides: the ones [SeniorMode] names, plus whatever
+/// he has hidden himself.
+///
+/// The twenty-eight maths games in SeniorMode.hiddenGameIds are his own list,
+/// gone through by hand.
+Set<String> hiddenGameIdsFor(WidgetRef ref) => <String>{
       ...SeniorMode.hiddenGameIds,
       ...ref.watch(
           userDataNotifierProvider.select((d) => d.hiddenGameIds ?? const [])),
     };
-    final query = searchQuery.toLowerCase();
 
-    final games = allGamesMetadata.where((g) {
-      if (g.category != 'BOARD') return false;
-      if (hidden.contains(g.id)) return false;
-      if (query.isEmpty) return true;
-      final title = L10nGameHelpers.getGameTitle(context, g.id).toLowerCase();
-      return title.contains(query) || g.id.toLowerCase().contains(query);
-    }).toList();
+/// Every visible game in [category], in registry order.
+List<GameMetadata> gamesInCategory(String category, Set<String> hidden) =>
+    allGamesMetadata
+        .where((g) => g.category == category && !hidden.contains(g.id))
+        .toList();
 
+class GameGrid extends StatelessWidget {
+  const GameGrid({super.key, required this.games});
+
+  final List<GameMetadata> games;
+
+  @override
+  Widget build(BuildContext context) {
     if (games.isEmpty) return const SizedBox.shrink();
 
     return Padding(
@@ -89,11 +90,11 @@ class BoardGamesSection extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                        child: _BoardTile(game: games[i], width: tileWidth)),
+                        child: _GameTile(game: games[i], width: tileWidth)),
                     const SizedBox(width: DesignSystem.spaceMD),
                     Expanded(
                       child: i + 1 < games.length
-                          ? _BoardTile(game: games[i + 1], width: tileWidth)
+                          ? _GameTile(game: games[i + 1], width: tileWidth)
                           : const SizedBox.shrink(),
                     ),
                   ],
@@ -108,8 +109,8 @@ class BoardGamesSection extends ConsumerWidget {
   }
 }
 
-class _BoardTile extends ConsumerWidget {
-  const _BoardTile({required this.game, required this.width});
+class _GameTile extends ConsumerWidget {
+  const _GameTile({required this.game, required this.width});
 
   final GameMetadata game;
 
@@ -124,6 +125,8 @@ class _BoardTile extends ConsumerWidget {
     // 44% of the tile on a phone, capped so a tablet does not get a logo the
     // size of a coaster, floored so it stays a picture rather than a bullet.
     final markSide = (width * 0.44).clamp(60.0, 140.0);
+
+    final titleSize = _fittedTitleSize(context, title);
 
     return TangibleContainer(
       // A stronger outline than the default. Nineteen cards in a grid have to
@@ -142,7 +145,7 @@ class _BoardTile extends ConsumerWidget {
         ScaffoldMessenger.of(context).clearSnackBars();
         ref.read(gameSessionNotifierProvider.notifier).setSession(
               gameId: game.id,
-              category: 'BOARD',
+              category: game.category,
               query: '',
             );
         Navigator.push(
@@ -163,7 +166,7 @@ class _BoardTile extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
-                  fontSize: DesignSystem.fontSizeMD,
+                  fontSize: titleSize,
                   fontWeight: FontWeight.w800,
                   height: 1.15,
                   color: theme.colorScheme.onSurface,
@@ -196,6 +199,59 @@ class _BoardTile extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// A type size at which the longest word in [title] still fits the tile.
+  ///
+  /// Flutter wraps between words and never inside one, so a title like
+  /// "Common Denominator" or "Pythagoras" is a single unbreakable run: at the
+  /// largest text size it is wider than a half-width tile and the end of it
+  /// is simply cut off. Ellipsis would be worse -- "Percentage Shop..." is
+  /// not the name of anything -- and he cannot be asked to choose a game
+  /// whose name he cannot read.
+  ///
+  /// So the few tiles that need it set their own type smaller. The first
+  /// version of this estimated the width as characters x 0.58 x size, and the
+  /// estimate was wrong: "Common Denominator" still overflowed, because a
+  /// made-up ratio for a font I cannot measure in the sandbox is a guess
+  /// dressed as arithmetic. This measures the real thing instead -- one
+  /// TextPainter over the longest word, in the actual font, at the viewer's
+  /// actual text scale -- and shrinks by exactly the ratio needed.
+  ///
+  /// The floor keeps a very long name legible rather than letting it vanish;
+  /// anything that already fits is untouched, so the board and all the
+  /// Devanagari names are exactly as they were.
+  double _fittedTitleSize(BuildContext context, String title) {
+    const base = DesignSystem.fontSizeMD;
+
+    var longest = '';
+    for (final word in title.split(RegExp(r'\s+'))) {
+      if (word.length > longest.length) longest = word;
+    }
+    if (longest.isEmpty) return base;
+
+    final available = width - DesignSystem.spaceSM * 2 - 4;
+    if (available <= 0) return base;
+
+    final painter = TextPainter(
+      text: TextSpan(
+        text: longest,
+        style: const TextStyle(
+          fontFamily: 'Geist',
+          fontSize: base,
+          fontWeight: FontWeight.w800,
+          height: 1.15,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final needed = painter.width;
+    painter.dispose();
+
+    if (needed <= available) return base;
+    return (base * available / needed).clamp(base * 0.62, base);
   }
 
   /// The game's own mark, the drawn one, or the Material glyph as a last

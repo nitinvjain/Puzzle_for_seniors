@@ -99,6 +99,48 @@ class SeniorMode {
   /// confusion they cause.
   static const List<String> hiddenGameIds = <String>[
     'collatz', // the 3n+1 rule is unguessable without being told it
+
+    // The twenty-eight maths games NJ went through and took out by hand.
+    //
+    // Worth recording why this list is his and not mine: these are not the
+    // hard ones, they are the ones that are not arithmetic. A man who taught
+    // mathematics to class twelve for forty years is not defeated by matrix
+    // multiplication -- he is being asked to do something that was never part
+    // of the UP Board syllabus he taught, in English, under a name he has no
+    // word for. Modulo paths, base conversion, vectors, Collatz, KenKen and
+    // crypto-arithmetic are recreational-maths inventions, not school
+    // mathematics, and meeting one is being told you have forgotten something
+    // you never knew. That is exactly the feeling this fork exists to avoid.
+    //
+    // Listed in his order, with the English titles he named them by.
+    'kenken', // KenKen
+    'math_guess', // Math Guess
+    'set_theory_venn', // Venn Sets
+    'sum_snake', // Sum Snake
+    'base_shift', // BASE SHIFT BLITZ
+    'missing_operator', // Operator Mix
+    'inequality_dash', // Inequality Dash
+    'target_number', // Target 24
+    'arithmetic_chain', // Chain Calc
+    'fibonacci_merge', // Fibonacci Merge
+    'balance_scale', // BALANCE SCALE
+    'math_path', // Math Path
+    'venn_numbers', // Venn Numbers
+    'calculation_sprint', // CALCULATION SPRINT
+    'binary_code', // Binary Speed
+    'countdown_math', // Countdown Math
+    'matrix_multiplier', // Matrix Multiplier
+    'algebraic_balance', // Algebraic Balance
+    'math_maze', // Math Maze
+    'matrix_multiplier_match', // Matrix Matcher
+    'crypto_arithmetic', // Crypto-Arithmetic
+    'modulo_path', // Modulo Path
+    'digit_swap_eq', // Digit Swap Equations
+    'graph_coordinate_plot', // Graph Plotter
+    'base_conversion_run', // Base Conversion
+    'vektor_vector', // Vector Vector
+    'mental_calendar', // Mental Calendar
+    'mental_abacus', // Mental Abacus
   ];
 
   /// Whether to show only [enabledGameIds], or the whole catalogue.

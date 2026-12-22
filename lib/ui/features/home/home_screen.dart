@@ -20,8 +20,8 @@ import 'package:puzzle/ui/features/senior_settings/senior_settings_screen.dart';
 
 import 'widgets/player_greeting.dart';
 import 'widgets/date_heading.dart';
-import 'widgets/board_games_section.dart';
-import 'widgets/todays_games.dart';
+import 'widgets/category_grid.dart';
+import 'widgets/game_grid.dart';
 import 'widgets/favorites_section.dart';
 import 'widgets/category_button.dart';
 import 'widgets/search_bar.dart' as custom;
@@ -90,10 +90,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     // Board games are drawn once, on the board; the catalogue below leaves
     // them out rather than printing the same tile twice on one screen.
     if (SeniorMode.enabled) {
-      final showBoard =
-          _selectedCategory == 'ALL' || _selectedCategory == 'BOARD';
-      final catalogue =
-          filteredGames.where((g) => g.category != 'BOARD').toList();
+      final hidden = hiddenGameIdsFor(ref);
+      final boardGames = gamesInCategory('BOARD', hidden);
+      final mathsGames = gamesInCategory('MATH', hidden);
       return Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         body: CustomScrollView(
@@ -134,31 +133,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ),
-                if (SeniorMode.showGameFilters)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
-                    child: TangibleButton(
-                      color: Colors.transparent,
-                      drawBorder: false,
-                      padding: const EdgeInsets.all(12),
-                      onTap: () {
-                        setState(() {
-                          _isSearchVisible = !_isSearchVisible;
-                          if (!_isSearchVisible) {
-                            _searchQuery = "";
-                            _searchController.clear();
-                          }
-                        });
-                      },
-                      child: Icon(
-                        _isSearchVisible
-                            ? Icons.close_rounded
-                            : Icons.search_rounded,
-                        color: colorScheme.onSurface,
-                        size: 30,
-                      ),
-                    ),
-                  ),
               ],
             ),
             // The greeting has never appeared in a senior build. It was added
@@ -168,65 +142,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             // never rendered. Put right here.
             const SliverToBoxAdapter(child: PlayerGreeting()),
             const SliverToBoxAdapter(child: DateHeading()),
-            if (showBoard)
+
+            // The order down the screen is his, given in his own summary:
+            // his games first, then maths, then a door to each of the rest.
+            //
+            // What used to be here and is not any more: the row of four daily
+            // picks, the search box, the category filter chips, and the flat
+            // list of every game in the build. Four separate ways to arrive
+            // at a game, three of which required reading a control before it
+            // would do anything. Three sections of two-column tiles is one
+            // way, used three times.
+            SliverToBoxAdapter(child: GameGrid(games: boardGames)),
+
+            if (mathsGames.isNotEmpty) ...[
               SliverToBoxAdapter(
-                child: BoardGamesSection(searchQuery: _searchQuery),
+                child: _SectionHeading(SeniorStrings.of(context).mathsHeading),
               ),
-            const SliverToBoxAdapter(child: TodaysGames()),
-            if (SeniorMode.showGameFilters)
-              SliverToBoxAdapter(
-                child: _HomeFilterSection(
-                  isSearchVisible: _isSearchVisible,
-                  searchController: _searchController,
-                  searchQuery: _searchQuery,
-                  selectedCategory: _selectedCategory,
-                  onSearchChanged: (value) {
-                    if (_debounce?.isActive ?? false) _debounce!.cancel();
-                    _debounce = Timer(const Duration(milliseconds: 300), () {
-                      setState(() => _searchQuery = value);
-                    });
-                  },
-                  onSearchClear: () {
-                    _searchController.clear();
-                    setState(() => _searchQuery = "");
-                  },
-                  onCategorySelected: (value) =>
-                      setState(() => _selectedCategory = value),
-                ),
-              ),
-            // Nothing at all matched: not on the board and not in the
-            // catalogue. An empty catalogue on its own is not that -- it is
-            // what the Board filter looks like, with his nineteen games
-            // showing above.
-            if (catalogue.isEmpty && filteredGames.isEmpty)
+              SliverToBoxAdapter(child: GameGrid(games: mathsGames)),
+            ],
+
+            SliverToBoxAdapter(
+              child: _SectionHeading(SeniorStrings.of(context).moreGames),
+            ),
+            const SliverToBoxAdapter(child: CategoryGrid()),
+
+            if (boardGames.isEmpty && mathsGames.isEmpty)
               const SliverFillRemaining(
                 hasScrollBody: false,
                 child: EmptyGamesState(),
-              )
-            else if (catalogue.isNotEmpty) ...[
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    DesignSystem.spaceLG,
-                    DesignSystem.spaceSM,
-                    DesignSystem.spaceLG,
-                    0,
-                  ),
-                  child: Text(
-                    SeniorStrings.of(context).moreGames,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Geist',
-                      fontSize: DesignSystem.fontSizeSM,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.6,
-                      color: colorScheme.onSurface.withValues(alpha: 0.6),
-                    ),
-                  ),
-                ),
               ),
-              _buildGameGrid(catalogue),
-            ],
           ],
         ),
       );
@@ -806,6 +750,40 @@ class _HiddenGameTile extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The quiet label over a block of tiles.
+///
+/// Small, spaced, and in the same grey as the count under a category tile:
+/// loud enough to say what the block is, quiet enough that it never competes
+/// with the tiles themselves for his attention.
+class _SectionHeading extends StatelessWidget {
+  const _SectionHeading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        DesignSystem.spaceLG,
+        DesignSystem.spaceMD,
+        DesignSystem.spaceLG,
+        0,
+      ),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontFamily: 'Geist',
+          fontSize: DesignSystem.fontSizeSM,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 1.6,
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
         ),
       ),
     );

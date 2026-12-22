@@ -302,6 +302,41 @@ class SeniorStrings {
   /// Over the catalogue, under the board and today's four.
   String get moreGames => pick('MORE GAMES', 'और खेल');
 
+  /// Over the thirty-five maths games, which are listed in full rather than
+  /// shut behind a door like the other categories. Maths is the subject he
+  /// taught; it is the one category worth the length.
+  String get mathsHeading => pick('MATHS', 'गणित');
+
+  String get back => pick('Back', 'वापस');
+
+  /// Under a category tile, so opening one is not a surprise.
+  String gamesCount(int n) => pick('$n games', '$n खेल');
+
+  /// The five categories that are doors rather than lists.
+  ///
+  /// SPATIAL is आकार rather than a literal rendering of "spatial": the games
+  /// behind it are about shapes, and आकार is the word a classroom uses.
+  String categoryName(String category) {
+    switch (category) {
+      case 'MEMORY':
+        return pick('MEMORY', 'याददाश्त');
+      case 'ATTENTION':
+        return pick('ATTENTION', 'ध्यान');
+      case 'WORD':
+        return pick('WORDS', 'शब्द');
+      case 'LOGIC':
+        return pick('LOGIC', 'तर्क');
+      case 'SPATIAL':
+        return pick('SHAPES', 'आकार');
+      case 'MATH':
+        return mathsHeading;
+      case 'BOARD':
+        return pick('BOARD', 'अपने खेल');
+      default:
+        return category;
+    }
+  }
+
   /// The seven board games that were still answering in English.
   ///
   /// Four of them are upstream (Cross Math, Simple Sudoku, Number Connect,
