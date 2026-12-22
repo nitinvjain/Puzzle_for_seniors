@@ -1,7 +1,3 @@
-import 'dart:math';
-
-import 'choice_question.dart';
-
 /// अंताक्षरी -- the last letter of one song, the first of the next.
 ///
 /// Not a quiz about film music; this app already has two of those. This is a
@@ -21,6 +17,10 @@ import 'choice_question.dart';
 /// turning up among its own options, because the filter only excluded songs
 /// starting with the wrong letter. Fixed below, and the twin reruns clean.
 library;
+
+import 'dart:math';
+
+import 'choice_question.dart';
 
 const List<String> antakshariSongs = [
   'आएगा आनेवाला',
