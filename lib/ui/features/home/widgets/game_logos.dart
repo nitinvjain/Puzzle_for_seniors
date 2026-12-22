@@ -61,6 +61,7 @@ const Color _ocean = Color(0xFF0E7490);
 const Color _wine = Color(0xFF7F1D1D);
 const Color _forest = Color(0xFF14532D);
 const Color _vinyl = Color(0xFF0C0C10);
+const Color _berry = Color(0xFF7A1F5C);
 
 // The five category marks share one near-black field and differ only in the
 // colour of the mark. That is the point: the game tiles are nineteen
@@ -410,6 +411,28 @@ void _l_cat_spatial(_LogoPen p) {
   p.poly(const [50,16,82,34,50,52,18,34],null,_catGreen,3,true);
 }
 
+void _l_word_search(_LogoPen p) {
+  p.field(_berry, 24);
+  p.line(20,20,60,60,_gold,21);
+  p.line(20,20,60,60,_berry,14);
+  p.line(13,20,27,20,_cream,4);
+  p.line(33,20,47,20,_cream,4);
+  p.line(53,20,67,20,_cream,4);
+  p.line(73,20,87,20,_cream,4);
+  p.line(13,40,27,40,_cream,4);
+  p.line(33,40,47,40,_cream,4);
+  p.line(53,40,67,40,_cream,4);
+  p.line(73,40,87,40,_cream,4);
+  p.line(13,60,27,60,_cream,4);
+  p.line(33,60,47,60,_cream,4);
+  p.line(53,60,67,60,_cream,4);
+  p.line(73,60,87,60,_cream,4);
+  p.line(13,80,27,80,_cream,4);
+  p.line(33,80,47,80,_cream,4);
+  p.line(53,80,67,80,_cream,4);
+  p.line(73,80,87,80,_cream,4);
+}
+
 // --- the register ------------------------------------------------------------
 
 typedef _Draw = void Function(_LogoPen p);
@@ -433,6 +456,7 @@ const Map<String, _Draw> _logos = <String, _Draw>{
   'tables_drill': _l_tables_drill,
   'not_like_the_others': _l_not_like_the_others,
   'visible_match': _l_visible_match,
+  'word_search': _l_word_search,
   // Categories. Keyed by the category name the registry uses, so there is no
   // second table to keep in step with the first.
   'MEMORY': _l_cat_memory,
