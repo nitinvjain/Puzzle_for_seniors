@@ -96,6 +96,43 @@ battery. The point is not to exercise a faculty; it is to be recognised.
 
 ---
 
+## और खेल — what is behind the five doors
+
+These are upstream's games, unchanged. The fork does not touch how any of them
+plays; it only stops them being the first thing on the screen. Each tile opens
+that category in the same two-column grid of marks and names.
+
+| | Door | Behind it |
+| --- | --- | --- |
+| 🃏 | **याददाश्त** · Memory (54) | Recall and span: Memory Palace, Grocery List, Pattern Recall, Face-Name, Corsi Blocks, Story Builder, Word Pairs |
+| 🎯 | **ध्यान** · Attention (54) | Spotting and reacting: Visual Search, Stroop Test, Schulte Table, Odd One Out, Shell Game, Trail Making, Counting Sheep |
+| 🔤 | **शब्द** · Words (50) | English wordplay: Crossword, Word Wheel, Anagram Definition, Rhyme Master, Missing Vowels, Word Ladder, Cryptogram |
+| 🧠 | **तर्क** · Logic (44) | The classic grid puzzles: Sudoku, Minesweeper, Nonogram, Kakuro, Slitherlink, Futoshiki, Akari, Einstein Riddle |
+| 🧊 | **आकार** · Shapes (38) | Seeing in space: Tangram Puzzle, Slide Puzzle, Classic Maze, Mental Rotation, Paper Folding, Symmetry, Cube Net Fold |
+
+Two honest caveats about this part of the app, since they are the reason it
+sits behind doors rather than in front of them.
+
+**A good number of these are cognitive tests, not games.** N-Back, Stroop,
+Corsi Blocks, Trail Making, the Wisconsin Card Sort, the d2 and the SDMT are
+instruments out of the neuropsychology literature, and several of them are
+timed and scored by design. They are a fine thing to offer a fifty-year-old
+who wants to train. They are the exact opposite of what the board at the top
+of this screen is for, and for a man who already knows what is happening to
+him, being handed a timed attention test is not neutral.
+
+**Words is in English.** Fifty games of English wordplay — anagrams, rhymes,
+spelling, etymology — in front of a man whose mother tongue is Hindi. The
+board has शब्द भंडार, शब्द खोज, कहावत and दोहा instead, which is where that
+ground is covered here.
+
+Both are reasons to leave them where they are, not reasons to remove them.
+They are still there, two taps away, for anyone in the house who wants them —
+and that is most of the point of keeping the whole catalogue rather than
+cutting it down.
+
+---
+
 ## The drawings
 
 **241 figures**, drawn in code — no font, no image in the bundle, sharp at 64px
