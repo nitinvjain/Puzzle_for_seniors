@@ -165,23 +165,6 @@ They are hidden, not deleted: one list in `lib/config/senior_mode.dart`.
 
 ---
 
-## Building it
-
-```bash
-flutter pub get
-flutter build apk --release
-```
-
-Built against Gradle 9.5, AGP 9.1.1 and JDK 21. Flutter prints a deprecation
-warning about the AGP version on every build; it is a warning and nothing in
-this fork depends on acting on it.
-
-`pubspec.yaml` sets `generate: true`, so `AppLocalizations` is produced by
-`flutter gen-l10n` at build time — `lib/l10n/app_localizations.dart` is
-regenerated on every build and will show as modified in `git status`.
-
----
-
 ## If you want to run this for someone of your own
 
 Two things to change first:
