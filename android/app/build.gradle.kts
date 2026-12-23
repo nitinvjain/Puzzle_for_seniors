@@ -42,7 +42,19 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.sidhant.puzzle"
+        // Moved out of upstream's namespace: two apps cannot share an id,
+        // and this one identifies the install on every device that gets it.
+        //
+        // io.github.<user> rather than a reverse domain, because that is a
+        // namespace NJ demonstrably controls -- in.nitinjain.* would be
+        // claiming a domain. Change it if you own one.
+        //
+        // `namespace` above is deliberately left as upstream's: it is only
+        // the package of the generated R class and MainActivity, invisible to
+        // anyone using the app, and changing it means moving
+        // kotlin/com/sidhant/puzzle/MainActivity.kt to match or the build
+        // breaks. Not worth the risk for something no user ever sees.
+        applicationId = "io.github.nitinvjain.fursatganj"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

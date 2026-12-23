@@ -1,4 +1,6 @@
-# Puzzle — a Hindi fork for an older reader
+# फुरसतगंज · Fursatganj
+
+*A Hindi fork of Puzzle, for an older reader.*
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Upstream](https://img.shields.io/badge/forked%20from-sidhant947%2FPuzzle-informational.svg)](https://github.com/sidhant947/Puzzle)
@@ -204,14 +206,32 @@ They are hidden, not deleted: one list in `lib/config/senior_mode.dart`.
 
 ## If you want to run this for someone of your own
 
-Two things to change first:
+The app is called **फुरसतगंज · Fursatganj** — a quarter made of leisure, in
+the naming pattern of the towns he knows, and a real one in Amethi district.
+`values/strings.xml` carries the Latin form and `values-hi/strings.xml` the
+Devanagari, so whoever installs it reads one and he reads the other, from the
+same build.
 
-1. **`android:label`** in `android/app/src/main/AndroidManifest.xml`. It still
-   says "Puzzle for Seniors", which is the one place in the whole app that
-   tells the person holding it what their family thinks of their condition.
-   Give it a name that names the time of life rather than the condition.
-2. **`applicationId`** in `android/app/build.gradle.kts`, which is still
-   upstream's namespace. Two apps cannot share an id.
+Fork it for someone of your own and there are two things to change:
+
+1. **`app_name`** in `android/app/src/main/res/values/strings.xml` and
+   `values-hi/strings.xml`. Pick something that names the time of life rather
+   than the condition. Nothing with *senior*, *elder*, *memory*, *brain* or
+   *care* in it — the person holding the phone reads that name every day, and
+   they know what is happening to them.
+2. **`applicationId`** in `android/app/build.gradle.kts`, currently
+   `io.github.nitinvjain.fursatganj`. Two apps cannot share an id, and it
+   cannot be changed after people have installed it without breaking every
+   update. `namespace` just above it is deliberately still upstream's: it is
+   only the package of the generated R class, no user ever sees it, and
+   changing it means moving MainActivity.kt to match.
+
+**Sign it with your own key before the first APK leaves your machine.**
+`build.gradle.kts` falls back to `signingConfigs.getByName("debug")` when
+`android/key.properties` is absent, and the Android debug key is public and
+identical everywhere. Worse, the day you introduce a real key, every existing
+install has to be removed to upgrade — which takes their name, their points
+and their hidden-games list with it.
 
 And be aware that handing someone an APK is conveying under the GPL: they are
 owed the corresponding source, the licence text, and a note that it has been

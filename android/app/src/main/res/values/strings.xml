@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The name under the icon. Fursatganj: a quarter made of leisure, in
+         the naming pattern of the towns he knows, and a real one in Amethi
+         district. The Hindi form is in values-hi/, so whoever installs it
+         reads one and he reads the other, from the same build. -->
+    <string name="app_name">Fursatganj</string>
+</resources>
