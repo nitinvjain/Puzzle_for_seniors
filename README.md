@@ -1,6 +1,6 @@
-# फुरसतगंज · Fursatganj
+<img src="docs/fursatganj.png" alt="फुरसतगंज · Fursatganj" width="620">
 
-*A Hindi fork of Puzzle, for an older reader.*
+*सब के लिए*
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Upstream](https://img.shields.io/badge/forked%20from-sidhant947%2FPuzzle-informational.svg)](https://github.com/sidhant947/Puzzle)
