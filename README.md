@@ -1,112 +1,212 @@
-# Puzzle Games : 304 Free Brain Games & Logic Puzzles
+# Puzzle — a Hindi fork for an older reader
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Linux%20%7C%20macOS%20%7C%20Web%20%7C%20Windows-blue.svg)](#-downloads)
-[![X Follow](https://img.shields.io/twitter/follow/vgbhuop)](https://x.com/vgbhuop)
-[![AI-DECLARATION: auto](https://img.shields.io/badge/䷼%20AI--DECLARATION-auto-ede9fe?labelColor=ede9fe)](AI-DECLARATION.md)
+[![Upstream](https://img.shields.io/badge/forked%20from-sidhant947%2FPuzzle-informational.svg)](https://github.com/sidhant947/Puzzle)
 
-<a href="https://ko-fi.com/M4M01C1R6J" target="_blank">
-  <img src="https://storage.ko-fi.com/cdn/kofi2.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36" />
-</a>
+A fork of [**sidhant947/Puzzle**](https://github.com/sidhant947/Puzzle), a
+minimalist offline collection of brain games built with Flutter. All the
+original work, and the three hundred-odd games, are his — this fork adds a
+layer on top for one particular kind of player and changes nothing about how
+the upstream games themselves work.
 
-
-The ultimate collection of **puzzle challenge games** available for Android , Linux, macOS, Web, and Windows. A professional suite of minimalist **free brain games** built with Flutter. Master over 304 unique puzzles in this essential **logic puzzle** library, featuring the best **offline games** including **Minesweeper**, **2048**, **Sudoku**, and more. 
-
----
-
-## 🚀 Why PUZZLE?
-
-PUZZLE is engineered for performance and mental stimulation. Whether you are looking for **puzzle games**, **free puzzle games for adults**, or simply want to play **offline games**, our collection covers all major cognitive domains:
-
-*   **Logic Puzzles:** Challenge your reasoning with Akari, Einstein Riddle, and classic Sudoku.
-*   **Math Games:** Improve your mental arithmetic with 2048, KenKen, and the trending **Snake Game** variant (Sum Snake).
-*   **Memory Games:** Sharpen your recall with N-Back, Memory Palace, and Chimp Test.
-*   **Word Puzzles:** Expand your vocabulary with **typing games**, Crosswords, and Word Search.
-*   **Minesweeper:** Ready to **play Minesweeper**? Enjoy it fully offline with no ads.
-*   **Brain Training:** 304 minimalist experiences designed to sharpen your focus and attention.
+> Looking for the original app, with all 326 games, the store listings and the
+> desktop builds? Go to [upstream](https://github.com/sidhant947/Puzzle). The
+> Play Store, F-Droid, Snap and Microsoft Store listings all belong to that
+> project, not to this fork.
 
 ---
 
-## 📥 Downloads
+## What this fork is for
 
-### 📱 Android
-The best **puzzle games for adults** and kids on the Play Store.
-| **Play Store** | **F-Droid** |
-| :---: | :---: |
-| <a href="https://play.google.com/store/apps/details?id=com.sidhant.puzzle"><img src="https://github.com/user-attachments/assets/5ff479ee-9c86-47fd-a583-2a4f8f10633e" height="60"></a> | [<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.sidhant.puzzle) |
+It was built for my father: eighty-four, a retired lecturer in mathematics who
+taught classes nine to twelve at a UP Board college, from Baoli village by way
+of Baraut, a listener to old Hindi film songs, and a native speaker of Hindi
+who has lived most of his life in it. He has moderate vascular dementia.
 
-### 🐧 Linux
-Get the full suite of **puzzle games** for your linux.
+That diagnosis is the design brief, and it is more specific than "make it
+simpler". Vascular dementia takes working memory, new learning and planning
+early, and leaves remote memory, recognition, overlearned procedure, music and
+language largely alone for a long time. It also tends to leave **insight**
+intact, which is the part that matters most here: he knows what is happening to
+him. A game that talks down to him is not a kindness.
 
-| **Snap Store** | **Github** |
-| :---: | :---: |
-| <a href="https://snapcraft.io/puzzle-games"><img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" height="60"></a> | [<img  height="80" alt="image" src="https://github.com/user-attachments/assets/22dac90e-9807-4ce6-ba7c-d6829a083358" />](https://github.com/sidhant947/Puzzle/releases/latest/) |
+So the rules the fork works to:
 
-### 🍎 macOS
-Get the full suite of **puzzle games** for your Mac.
-
-| **Github** |
-| :---: |
-| [<img  height="80" alt="image" src="https://github.com/user-attachments/assets/22dac90e-9807-4ce6-ba7c-d6829a083358" />](https://github.com/sidhant947/Puzzle/releases/latest/) |
-
-### Windows
-Get the full suite of **puzzle games** for your Windows.
-
-| **Github** | **Microsoft Store** |
-| :---: | :---: |
-| [<img  height="80" alt="image" src="https://github.com/user-attachments/assets/22dac90e-9807-4ce6-ba7c-d6829a083358" />](https://github.com/sidhant947/Puzzle/releases/latest/) | [<img src="https://get.microsoft.com/images/en-us%20light.svg" width="200"/>](https://apps.microsoft.com/detail/9nnzhw197lgf) |
-
-
+| Rule | Why |
+| --- | --- |
+| No timers, no countdowns | A clock turns thinking time into failing time |
+| No fail states, no "wrong" screens | Nothing in here should be losable |
+| No scores to compare day to day | Today against yesterday is a test he can only lose |
+| Difficulty locked to the easiest setting | A difficulty picker is a decision, and deciding is the hard part |
+| Everything large, dark on light | Not decoration; he reads it at 1.6× text scale |
+| One Back route, no settings to get lost in | Every extra control is a way to end up somewhere unexplained |
+| Hindi first | A second language is the first thing to go |
 
 ---
 
-## 🎮 Included Games (304 Total)
+## What the home screen looks like
 
-<details>
-<summary><b>🧠 Attention & Focus (54) - Elite Brain Training</b></summary>
-A-B Reversal, Attentional Blink, Blink Detector, Blink Probe, COLOR MATCH, Chalk & Talk, Change Blindness, Choice Reaction Time, Color Match-Up, Color Maze Nav, Conj. Search, Conjunction Search, Counting Sheep, Divided Attention, Double Trouble, Dual Mirror Nav, Dynamic Salience, FLANKER TEST, Focus Tunnel, Frequency Tap, Ghost Tap, Go / No-Go, Letter Cancel, Multi-Track Counter, Navon Global, Object Tracker, Odd One Out, Odd-Even Flash, Orbit Tap, Peripheral Focus, Reflex Tap, Reverse Stroop, Rhythm Master, Rule Switcher, Schulte Table, Sdmt Test, Shape Shifter, Shell Game, Simon Command, Size Stroop, Spatial Conflict, Spatial Cue, Spotlight Track, Stop Signal, Stroop Test, Subitize Rush, Switch Task, Symbolic Flanker, Time Order, Trail Making, Vigilance Task, Visual Crowd, Visual Search, d2 Attention.
-</details>
+Three blocks, in this order, and nothing else:
 
-<details>
-<summary><b>🧩 Logic & Reasoning (44) - Best Offline Logic Puzzles</b></summary>
-ALPHABET SUDOKU, Akari, BINARY PUZZLE, BLOCK ESCAPE, BRIDGES, CROWN, Color Flood, DOMINOSA, EINSTEIN RIDDLE, FILLOMINO, Futoshiki, Gokigen Naname, HITORI, Heyawake, Kakurasu Sums, Kakuro, Kurodoko, LIGHTHOUSES, LIGHTS OUT, Lock Pattern, Logical Syllogisms, MAGNETS, Masyu Loop, Matrix Reasoning, Minesweeper, NURIKABE, Nonogram, Norinori, Path Finder, Pipes, SKYSCRAPERS, Shikaku, Slitherlink, Sudoku, Symbol Logic, Tangle Fix, Tapa, Tenner Grid, Tents & Trees, Tower of London, Triplets Trio, Water Sort, Wisconsin Card Sort, Yajilin.
-</details>
+1. **Greeting, points and the date** — the date in full, because an app he
+   opens most days can quietly do the work of a calendar on the wall.
+2. **His games — 23 tiles, two to a row**, each with a drawing of its own.
+   This is the menu. Everything else is below it and he need never reach it.
+3. **गणित — the 34 surviving maths games**, two to a row.
+4. **और खेल — five category tiles**, one per remaining category. Tapping one
+   opens that category's games in the same two-column grid, with one way back.
 
-<details>
-<summary><b>🔢 Math & Numbers (63) - Free Math Puzzle Games</b></summary>
-2048, Algebraic Balance, Angle Finder, Area & Perimeter, BALANCE SCALE, BASE SHIFT BLITZ, Base Conversion, Binary Scale Balance, Binary Speed, Binomial Match, CALCULATION SPRINT, Chain Calc, Clock Modulo, Collatz Path, Common Denominator, Countdown Math, Crypto-Arithmetic, Digit Swap Equations, Divisibility Dash, Dot Product, Exponent Tower, Factor Finder, Fibonacci Merge, Fraction Match, Fraction Matcher, Fractional Pizza, Graph Plotter, Inequality, Inequality Balance, Inequality Dash, KenKen, Magic Square, Math Guess, Math Maze, Math Path, Matrix Matcher, Matrix Multiplier, Matrix Rank, Mental Abacus, Mental Calendar, Modulo Clock, Modulo Path, Number Bonds, Numerical Estimation, Operator Mix, Percentage Peak, Percentage Shopping, Prime Factor Trees, Prime Gap, Prime Hunter, Pythagoras, Quick Math, Radical Roots, Roman Arithmetic, Sequence Sleuth, Sum Pyramid, Sum Snake, Target 10, Target 24, Unit Converter, Vector Vector, Venn Numbers, Venn Sets.
-</details>
-
-<details>
-<summary><b>💾 Memory Training (54) - Brain Games for Adults</b></summary>
-Action Recall, Associative Pairs, CORSI BLOCKS, Card Counter, Chimp Test, Continuous Recog, Corsi Backward, Counting Span, Delayed Match, Digit Probe, Directions Recall, Distractor Matrix, Double N-Back, Dual Coding, Dual-Task Memory, Event Timeline, Face-Name, Face-Trait, Fact Binder, Feature Matrix, Grid Displacement, Grocery List, Mandala Recall, Memory Matrix, Memory Palace, N-Back Test, Narrative Recall, Non-Matching Memory, Object Displacement, Object Shuffle, Operation Span, Pair Associate, Path Recall, Pattern Recall, Pixel Mimic, Reading Span, Relational Memory, Reverse Span, Room Inspector, Running Span, Self-Ordered Pointing, Sequence, Sequence Stack, Source Monitoring, Spatial Cabinets, Staircase Memory, Sternberg Task, Story Builder, Symbol-Digit Assoc, Symmetry Span, Temporal Order, Visual Stats Learning, Word Association, Word Pairs.
-</details>
-
-<details>
-<summary><b>📐 Spatial Awareness (37) - 3D & Rotation Challenges</b></summary>
-3D Block Count, 3D Maze Nav, Block Stacking, Box Completion, Classic Maze, Compass Maze, Cross-Section Slice, Cube Net Fold, Folding Nets, Gear Rotation, Gear Train, HUE SORT, Interlock Puzzle, Klotski Escape, Laser Link, Mental Mapping, Mental Rotation, Mirror Image, Mirror Maze, Mirror Tracing, Negative Space, Odd Rotation, Paper Folding, Path Intersect, Perspective Shift, Perspective Taking, Polyomino, Rotating Maze, Shadow Pivot, Silhouette Match, Slide Puzzle, Symmetry, TOPOLOGY, Tangram Puzzle, Trace Path, Vector Alignment, Wireframe 3D.
-</details>
-
-<details>
-<summary><b>📝 Word & Language (51) - Word Puzzle Games Online</b></summary>
-Affix Factory, Anagram Definition, Association Word, CRYPTOGRAM, Category Fluency, Chain Reaction, Cognate Catch, Compound Connect, Conundrum, Consonant Reconstruct, Context Clues, Crossword, Definition Dash, Etymology Origin, Etymon Oddball, Find Word, Grammar Police, Grammar Sort, Homophone Hunt, Letter Bridge, Letter Frequency Scan, Letter Swapper, Missing Vowels, One-Letter Shift, Oxymoron Hunt, Palindrome Builder, Pangram Sprint, Phonetic Guess, Portmanteau Split, Rhyme Master, Semantic Distance, Semantic Link, Sentence Unscramble, Silent Letter Search, Spelling Sprint, Spoonerism Solver, Syllable Stack, Typing Speed, Typoglycemia Decoder, Verbal Analogies, Vocabulary Builder, Vowel Reconstruct, Word Connections, Word Ladder, Word Ladder Step, Word Mastermind, Word Scramble, Word Search, Word Snake, Word Surge, Word Wheel.
-</details>
-
+What is deliberately *not* there any more: a row of daily picks, a search box,
+a row of category filter chips, and a flat list of all 326 games. Four ways to
+arrive at a game, three of which needed a control to be understood before it
+would do anything.
 
 ---
 
-## 🤝 Contributing
+## The 23 games this fork added or promoted
 
-Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a pull request.
+Every one of them is built out of his own life rather than out of a cognitive
+battery. The point is not to exercise a faculty; it is to be recognised.
+
+| | Game | What it asks |
+| --- | --- | --- |
+| 🪜 | **केबीसी इंडिया** · KBC India | 15 questions up a prize ladder, 3,842 of them, 265 with pictures |
+| 📖 | **दोहा पूरा कीजिए** · Finish the Doha | Kabir, Rahim, Tulsidas — the last word is missing |
+| 💬 | **कहावत पूरी कीजिए** · Finish the Saying | How does the proverb end? |
+| 🎵 | **गीत पूरा कीजिए** · Finish the Song | The name of an old film song |
+| 🎙️ | **किसने गाया?** · Who Sang It? | Rafi, Lata, Kishore, Mukesh, Asha — whose voice? |
+| 🎼 | **अंताक्षरी** · Antakshari | The last letter of one song starts the next — 88 titles |
+| 🏫 | **कक्षा में** · In the Classroom | A pupil has a doubt. Which explanation do you give? |
+| 📓 | **कॉपी जाँचिए** · Check the Copy | One line of the pupil's working is wrong |
+| ✖️ | **ग़लती खोजिए** · Find the Mistake | Three lines of a sum, at most one of them wrong |
+| 🪙 | **पुराना हिसाब** · Annas and Rupees | Sixteen annas to the rupee. He was fifteen at decimalisation |
+| ⚖️ | **नाप-तोल** · Weights and Measures | Seer, maund, anna, furlong |
+| 📐 | **सूत्र पूरा कीजिए** · Finish the Formula | The identities he taught for thirty years |
+| ✏️ | **पहाड़े** · Tables | Straight multiplication, nothing else |
+| 🔤 | **शब्द भंडार** · Words | Synonyms, opposites, idioms |
+| 🔍 | **पहचानिए** · What Is This? | Name the thing in the drawing — 80 of them |
+| 🧩 | **तस्वीर जोड़िए** · Put It Together | Six pieces of one drawing, back into an empty frame |
+| 🔎 | **शब्द खोज** · Word Search | A grid of letters — GANNA, MANDI, CHARPAI, GANGA |
+| ⏳ | **पहले क्या हुआ** · Which Came First | Four things, one of them earliest |
+| 🚫 | **कौन अलग है** · Not Like the Others | Three of a kind and one that is not |
+| 🃏 | **जोड़ी बनाइए** · Matching Pairs | *(upstream, promoted to the board)* |
+| ➕ | **अंक पहेली** · Cross Math | *(upstream, promoted to the board)* |
+| 🔢 | **सरल सुडोकु** · Simple Sudoku | *(upstream, promoted to the board)* |
+| 🔗 | **बिंदु मिलाइए** · Number Connect | *(upstream, promoted to the board)* |
 
 ---
 
-## 🛡️ Security
+## The drawings
 
-To report security vulnerabilities, please refer to our [Security Policy](SECURITY.md).
+**241 figures**, drawn in code — no font, no image in the bundle, sharp at 64px
+on a tile and at 180px behind a card. They carry the पहचानिए game, illustrate
+265 quiz questions, and supply the pictures तस्वीर जोड़िए cuts up.
+
+They are line drawings of things he would name without hesitating: a charpai, a
+hookah, a sandook, a bullock cart, a tabla, a peepal, a one-anna coin, the
+Charminar, a Konark wheel. Each one was rendered and judged before it shipped,
+and a fair number were drawn twice or dropped — a buffalo that read as a grey
+blob with a loop over it, a scalloped anna that read as a sunflower, a rakhi
+that read as an eye. **A picture he cannot name is not a question; it is a
+failure handed to him.**
+
+Each board game also has a **mark of its own** — 27 of them, including five for
+the category tiles, built from plain shapes in the same way.
 
 ---
 
-## 📄 License
+## What else the fork changes
 
-This project is licensed under the **GNU General Public License v3.0**. See the [LICENSE](LICENSE) file for details.
+- **Hindi for everything this fork added.** Upstream localised the app into
+  twenty-four languages properly; the new screens follow in a hand-written
+  table (`lib/config/senior_strings.dart`, 104 entries) rather than new `.arb`
+  keys, so a missing translation can never become a build that does not
+  compile. Numerals stay Latin in both languages, deliberately — Devanagari
+  digits are correct and almost nobody reads a date in them.
+- **28 maths games hidden**, by his own choice, listed by hand. They are not
+  the hard ones; they are the ones that are not arithmetic. Modulo paths, base
+  conversion, vectors, KenKen and crypto-arithmetic are recreational-maths
+  inventions rather than school mathematics, and meeting one is being told you
+  have forgotten something you never knew.
+- **Tiles that shrink their own type** when a title's longest word will not fit,
+  measured with a `TextPainter` in the real font at the viewer's real text
+  scale. At 1.6× "Common Denominator" was simply being cut off.
+- **A settings screen** with four things on it: language, name, sound, text
+  size.
+
+<details>
+<summary><b>The 28 maths games hidden in this build</b></summary>
+
+KenKen, Math Guess, Venn Sets, Sum Snake, Base Shift Blitz, Operator Mix,
+Inequality Dash, Target 24, Chain Calc, Fibonacci Merge, Balance Scale, Math
+Path, Venn Numbers, Calculation Sprint, Binary Speed, Countdown Math, Matrix
+Multiplier, Algebraic Balance, Math Maze, Matrix Matcher, Crypto-Arithmetic,
+Modulo Path, Digit Swap Equations, Graph Plotter, Base Conversion, Vector
+Vector, Mental Calendar, Mental Abacus — and Collatz, whose 3n+1 rule is
+unguessable without being told it.
+
+They are hidden, not deleted: one list in `lib/config/senior_mode.dart`.
+</details>
+
+---
+
+## By the numbers
+
+| | |
+| --- | --- |
+| Games in the build | 326 |
+| Visible in this fork | 297 |
+| On the board | 23 |
+| Maths · Memory · Attention · Words · Logic · Shapes | 34 · 54 · 54 · 50 · 44 · 38 |
+| Drawings | 241 (161 of them cut cleanly into six) |
+| Quiz questions | 3,842, with 265 pictured |
+| Hand-written choice questions | 774 |
+| Film songs in अंताक्षरी | 88 |
+
+---
+
+## Building it
+
+```bash
+flutter pub get
+flutter build apk --release
+```
+
+Built against Gradle 9.5, AGP 9.1.1 and JDK 21. Flutter prints a deprecation
+warning about the AGP version on every build; it is a warning and nothing in
+this fork depends on acting on it.
+
+`pubspec.yaml` sets `generate: true`, so `AppLocalizations` is produced by
+`flutter gen-l10n` at build time — `lib/l10n/app_localizations.dart` is
+regenerated on every build and will show as modified in `git status`.
+
+---
+
+## If you want to run this for someone of your own
+
+Two things to change first:
+
+1. **`android:label`** in `android/app/src/main/AndroidManifest.xml`. It still
+   says "Puzzle for Seniors", which is the one place in the whole app that
+   tells the person holding it what their family thinks of their condition.
+   Give it a name that names the time of life rather than the condition.
+2. **`applicationId`** in `android/app/build.gradle.kts`, which is still
+   upstream's namespace. Two apps cannot share an id.
+
+And be aware that handing someone an APK is conveying under the GPL: they are
+owed the corresponding source, the licence text, and a note that it has been
+changed. A link to your fork covers all three.
+
+---
+
+## Credit
+
+Everything that makes this app work was written by
+[**sidhant947**](https://github.com/sidhant947) and the contributors to
+[Puzzle](https://github.com/sidhant947/Puzzle) — 326 games, the engine, the
+design system, and localisation into twenty-four languages. This fork adds a
+set of screens, some drawings and a lot of Hindi, and stands entirely on that.
+
+## License
+
+GNU General Public License v3.0, the same as upstream. See [LICENSE](LICENSE).
