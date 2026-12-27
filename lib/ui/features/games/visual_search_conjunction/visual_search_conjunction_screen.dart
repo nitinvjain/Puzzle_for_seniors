@@ -142,6 +142,7 @@ class _VisualSearchConjunctionScreenState extends ConsumerState<VisualSearchConj
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -162,6 +163,7 @@ class _VisualSearchConjunctionScreenState extends ConsumerState<VisualSearchConj
                 'ACCURACY: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -191,6 +193,7 @@ class _VisualSearchConjunctionScreenState extends ConsumerState<VisualSearchConj
             'TARGET: ',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.8,
@@ -202,6 +205,7 @@ class _VisualSearchConjunctionScreenState extends ConsumerState<VisualSearchConj
             'RED SQUARE',
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: DesignSystem.gameRed,
@@ -256,6 +260,7 @@ class _VisualSearchConjunctionScreenState extends ConsumerState<VisualSearchConj
                   'PRESENT',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,
@@ -280,6 +285,7 @@ class _VisualSearchConjunctionScreenState extends ConsumerState<VisualSearchConj
                   'ABSENT',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,

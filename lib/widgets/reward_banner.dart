@@ -97,6 +97,7 @@ class _RewardBannerState extends State<RewardBanner>
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: DesignSystem.fontSizeLG,
                   fontWeight: FontWeight.w900,
                   color: _deepAmber,
@@ -113,6 +114,7 @@ class _RewardBannerState extends State<RewardBanner>
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Geist',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: DesignSystem.fontSizeSM,
                 fontWeight: FontWeight.w700,
                 color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -126,6 +128,7 @@ class _RewardBannerState extends State<RewardBanner>
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Geist',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: DesignSystem.fontSizeSM,
                 fontWeight: FontWeight.w700,
                 color: colorScheme.onSurface.withValues(alpha: 0.65),
@@ -150,6 +153,7 @@ class _RewardBannerState extends State<RewardBanner>
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontFamily: 'Geist',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: DesignSystem.fontSizeMD,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,

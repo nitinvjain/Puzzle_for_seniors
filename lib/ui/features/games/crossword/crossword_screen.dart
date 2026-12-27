@@ -243,6 +243,7 @@ extension CrosswordScreenControls on _CrosswordScreenState {
                         "CLUE",
                         style: TextStyle(
                           fontFamily: 'Bebas Neue',
+                          fontFamilyFallback: DesignSystem.devanagariFallback,
                           fontSize: DesignSystem.fontSize2XL,
                           fontWeight: FontWeight.w700,
                           color: colorScheme.primary,

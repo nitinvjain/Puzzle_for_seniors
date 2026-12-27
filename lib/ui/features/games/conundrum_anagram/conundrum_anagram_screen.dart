@@ -169,6 +169,7 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
                 '9-LETTER CONUNDRUM',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -189,6 +190,7 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -219,6 +221,7 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
             'UNSCRAMBLE THE 9-LETTER WORD',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -251,6 +254,7 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
                       letter,
                       style: const TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
                         color: DesignSystem.primary,
@@ -291,6 +295,7 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
                       letter,
                       style: const TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 30,
                         fontWeight: FontWeight.bold,
                       ),
@@ -315,6 +320,7 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
                 'BACKSPACE',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.0,

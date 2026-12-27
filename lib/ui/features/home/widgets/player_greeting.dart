@@ -62,6 +62,7 @@ class PlayerGreeting extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'Geist',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: DesignSystem.fontSizeLG,
                       fontWeight: FontWeight.w900,
                       color: name == null
@@ -86,6 +87,7 @@ class PlayerGreeting extends ConsumerWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontFamily: 'Geist',
+                              fontFamilyFallback: DesignSystem.devanagariFallback,
                               fontSize: DesignSystem.fontSizeSM,
                               fontWeight: FontWeight.w700,
                               color: colorScheme.onSurface.withValues(alpha: 0.8),
@@ -126,6 +128,7 @@ class PlayerGreeting extends ConsumerWidget {
             SeniorStrings.of(dialogContext).whoIsPlaying,
             style: const TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeLG,
               fontWeight: FontWeight.w900,
             ),
@@ -139,6 +142,7 @@ class PlayerGreeting extends ConsumerWidget {
             onSubmitted: (value) => Navigator.of(dialogContext).pop(value),
             style: const TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeLG,
               fontWeight: FontWeight.w800,
             ),
@@ -162,6 +166,7 @@ class PlayerGreeting extends ConsumerWidget {
                 SeniorStrings.of(dialogContext).cancel.toUpperCase(),
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: DesignSystem.fontSizeMD,
                   fontWeight: FontWeight.w800,
                   color: scheme.onSurface.withValues(alpha: 0.8),
@@ -182,6 +187,7 @@ class PlayerGreeting extends ConsumerWidget {
                 SeniorStrings.of(dialogContext).save.toUpperCase(),
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: DesignSystem.fontSizeMD,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,

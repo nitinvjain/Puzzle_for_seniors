@@ -188,6 +188,7 @@ class GameTile extends ConsumerWidget {
                   l10n.newGameLabel.toUpperCase(),
                   style: const TextStyle(
                     fontFamily: 'Geist',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 12.0,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
@@ -213,6 +214,7 @@ class GameTile extends ConsumerWidget {
                       '$streakCount',
                       style: const TextStyle(
                         fontFamily: 'Geist',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 10.0,
                         fontWeight: FontWeight.w900,
                         color: DesignSystem.accentAmber,

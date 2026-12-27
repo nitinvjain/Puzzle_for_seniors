@@ -200,6 +200,7 @@ class _ContinuousPairedAssociateScreenState extends ConsumerState<ContinuousPair
                 _isStudyPhase ? 'STUDY: $_studySecondsLeft s' : 'RECALL: ${_queryIndex >= _currentRound.queryQueue.length ? _currentRound.queryQueue.length : _queryIndex + 1}/${_currentRound.queryQueue.length}',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -220,6 +221,7 @@ class _ContinuousPairedAssociateScreenState extends ConsumerState<ContinuousPair
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -249,6 +251,7 @@ class _ContinuousPairedAssociateScreenState extends ConsumerState<ContinuousPair
             'MEMORIZE THESE SYMBOL PAIRS',
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 22,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.0,
@@ -308,6 +311,7 @@ class _ContinuousPairedAssociateScreenState extends ConsumerState<ContinuousPair
                   'WHAT WAS PAIRED WITH THIS SYMBOL?',
                   style: TextStyle(
                     fontFamily: 'Geist',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,

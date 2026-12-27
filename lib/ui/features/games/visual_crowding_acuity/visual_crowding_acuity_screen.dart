@@ -142,6 +142,7 @@ class _VisualCrowdingAcuityScreenState extends ConsumerState<VisualCrowdingAcuit
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -162,6 +163,7 @@ class _VisualCrowdingAcuityScreenState extends ConsumerState<VisualCrowdingAcuit
                 'ACCURACY: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -191,6 +193,7 @@ class _VisualCrowdingAcuityScreenState extends ConsumerState<VisualCrowdingAcuit
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),

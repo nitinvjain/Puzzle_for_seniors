@@ -187,6 +187,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
                         'ROTATE SELECTED PIECE',
                         style: TextStyle(
                           fontFamily: 'Bebas Neue',
+                          fontFamilyFallback: DesignSystem.devanagariFallback,
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
                           color: _selectedPieceId != null ? Colors.white : colorScheme.onSurface.withValues(alpha: 0.3),
@@ -219,6 +220,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
                 'TILING',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -236,7 +238,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
             children: [
               Icon(Icons.refresh_rounded, size: 18),
               SizedBox(width: 6),
-              Text('RESET', style: TextStyle(fontFamily: 'Bebas Neue', fontSize: 16, fontWeight: FontWeight.bold)),
+              Text('RESET', style: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: DesignSystem.devanagariFallback, fontSize: 16, fontWeight: FontWeight.bold)),
             ],
           ),
         ),

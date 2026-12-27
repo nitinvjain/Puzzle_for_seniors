@@ -199,6 +199,7 @@ class _TemporalOrderJudgmentScreenState extends ConsumerState<TemporalOrderJudgm
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -219,6 +220,7 @@ class _TemporalOrderJudgmentScreenState extends ConsumerState<TemporalOrderJudgm
                 'ACCURACY: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -248,6 +250,7 @@ class _TemporalOrderJudgmentScreenState extends ConsumerState<TemporalOrderJudgm
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -308,6 +311,7 @@ class _TemporalOrderJudgmentScreenState extends ConsumerState<TemporalOrderJudgm
                 'LEFT FIRST',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.5,
@@ -327,6 +331,7 @@ class _TemporalOrderJudgmentScreenState extends ConsumerState<TemporalOrderJudgm
                 'RIGHT FIRST',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.5,

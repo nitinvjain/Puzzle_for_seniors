@@ -137,6 +137,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
                 'NAVON TASK',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -157,6 +158,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -191,6 +193,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
           isGlobal ? 'IDENTIFY THE LARGE (GLOBAL) LETTER' : 'IDENTIFY THE SMALL (LOCAL) LETTER',
           style: TextStyle(
             fontFamily: 'Geist',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 13,
             fontWeight: FontWeight.w800,
             color: isGlobal ? DesignSystem.primary : DesignSystem.gameRose,
@@ -228,6 +231,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
                             local,
                             style: TextStyle(
                               fontFamily: 'Geist',
+                              fontFamilyFallback: DesignSystem.devanagariFallback,
                               fontSize: 14,
                               fontWeight: FontWeight.w900,
                               color: colorScheme.onSurface,
@@ -314,6 +318,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
             letter,
             style: const TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 26,
               fontWeight: FontWeight.w700,
             ),

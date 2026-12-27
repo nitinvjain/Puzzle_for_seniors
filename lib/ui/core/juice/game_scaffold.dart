@@ -137,7 +137,7 @@ class _GameScaffoldState extends ConsumerState<GameScaffold> {
                 child: Text(
                   widget.title.toUpperCase(), // Game titles uppercase
                   style: TextStyle(
-                    fontFamily: 'Bebas Neue', // Header font family
+                    fontFamily: 'Bebas Neue', fontFamilyFallback: DesignSystem.devanagariFallback, // Header font family
                     fontSize: DesignSystem.fontSize2XL, // 24.0 (Gorgeous, high-readability title)
                     letterSpacing: 1.2,
                     fontWeight: FontWeight.w700,
@@ -319,6 +319,7 @@ class _GameScaffoldState extends ConsumerState<GameScaffold> {
                         "HOW TO PLAY",
                         style: TextStyle(
                           fontFamily: 'Bebas Neue',
+                          fontFamilyFallback: DesignSystem.devanagariFallback,
                           fontSize: DesignSystem.fontSize2XL,
                           letterSpacing: 1.2,
                           fontWeight: FontWeight.w700,

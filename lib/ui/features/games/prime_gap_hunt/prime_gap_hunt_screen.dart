@@ -149,6 +149,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
                 'PRIME GAPS',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -169,6 +170,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -194,6 +196,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
             'FIND THE GAP BETWEEN CONSECUTIVE PRIMES',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -214,6 +217,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
                       'GAP: ?',
                       style: TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -244,6 +248,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
           '$val',
           style: const TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 36,
             fontWeight: FontWeight.w900,
             color: DesignSystem.gameIndigo,
@@ -291,6 +296,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
               '$choice',
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 color: textColor,

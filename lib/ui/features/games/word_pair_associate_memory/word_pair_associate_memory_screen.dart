@@ -195,6 +195,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                 _isStudyPhase ? 'STUDY: $_studySecondsLeft s' : 'RECALL ${_queryIndex + 1} / ${_currentRound.queryPairs.length}',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -215,6 +216,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -244,6 +246,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
             'MEMORIZE ASSOCIATED PAIRS',
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 22,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.0,
@@ -267,6 +270,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                       pair.wordA,
                       style: const TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: DesignSystem.gameIndigo,
@@ -280,6 +284,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                       pair.wordB,
                       style: TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: colorScheme.onSurface,
@@ -318,6 +323,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                   'WHICH WORD WAS PAIRED WITH THIS CUE?',
                   style: TextStyle(
                     fontFamily: 'Geist',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
@@ -328,6 +334,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                   query.wordA,
                   style: const TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 48,
                     fontWeight: FontWeight.w900,
                     color: DesignSystem.gameIndigo,
@@ -377,6 +384,7 @@ class _WordPairAssociateMemoryScreenState extends ConsumerState<WordPairAssociat
                     choice,
                     style: TextStyle(
                       fontFamily: 'Bebas Neue',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                       color: textColor,

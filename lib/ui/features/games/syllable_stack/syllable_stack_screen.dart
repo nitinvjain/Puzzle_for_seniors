@@ -111,6 +111,7 @@ class _SyllableStackScreenState extends ConsumerState<SyllableStackScreen> {
                     'START STACKING',
                     style: TextStyle(
                       fontFamily: 'Bebas Neue',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: 32,
                       color: colorScheme.onSurface.withValues(alpha: 0.2),
                     ),

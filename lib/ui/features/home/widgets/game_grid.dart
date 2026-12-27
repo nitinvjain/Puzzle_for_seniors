@@ -166,6 +166,7 @@ class _GameTile extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: titleSize,
                   fontWeight: FontWeight.w800,
                   height: 1.15,
@@ -238,6 +239,7 @@ class _GameTile extends ConsumerWidget {
         text: longest,
         style: const TextStyle(
           fontFamily: 'Geist',
+          fontFamilyFallback: DesignSystem.devanagariFallback,
           fontSize: base,
           fontWeight: FontWeight.w800,
           height: 1.15,

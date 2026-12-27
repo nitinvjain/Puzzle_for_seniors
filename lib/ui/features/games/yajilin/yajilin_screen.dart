@@ -159,6 +159,7 @@ class _YajilinScreenState extends ConsumerState<YajilinScreen> {
                       l10n.playAgain.toUpperCase(),
                       style: TextStyle(
                         fontFamily: 'Geist',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: DesignSystem.fontSizeMD,
                         fontWeight: FontWeight.w700,
                         color: colorScheme.primary,
@@ -304,6 +305,7 @@ class _YajilinScreenState extends ConsumerState<YajilinScreen> {
           '${clue.count}',
           style: const TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: DesignSystem.gameAmber,

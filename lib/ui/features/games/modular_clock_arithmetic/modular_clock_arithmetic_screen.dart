@@ -131,6 +131,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: colorScheme.primary,
@@ -161,6 +162,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
                 'CLOCK MOD 12',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -181,6 +183,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -219,6 +222,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
                 '$hour',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -294,6 +298,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
               '$choice:00',
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 color: textColor,

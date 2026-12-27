@@ -149,6 +149,7 @@ class _BinaryMatrixRankScreenState extends ConsumerState<BinaryMatrixRankScreen>
                 'MATRIX RANK',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -169,6 +170,7 @@ class _BinaryMatrixRankScreenState extends ConsumerState<BinaryMatrixRankScreen>
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -199,6 +201,7 @@ class _BinaryMatrixRankScreenState extends ConsumerState<BinaryMatrixRankScreen>
             'BINARY MATRIX (GF2)',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 10,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -233,6 +236,7 @@ class _BinaryMatrixRankScreenState extends ConsumerState<BinaryMatrixRankScreen>
                     '$val',
                     style: TextStyle(
                       fontFamily: 'Bebas Neue',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       color: val == 1 ? DesignSystem.gameIndigo : colorScheme.onSurface.withValues(alpha: 0.4),
@@ -278,6 +282,7 @@ class _BinaryMatrixRankScreenState extends ConsumerState<BinaryMatrixRankScreen>
                 'RANK $choice',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: textColor,

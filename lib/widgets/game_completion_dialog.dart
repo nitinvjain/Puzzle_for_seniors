@@ -87,6 +87,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                 label.toUpperCase(),
                 style: const TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
                   fontSize: DesignSystem.fontSizeMD,
@@ -346,6 +347,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                               l10n.playNext.toUpperCase(),
                               style: const TextStyle(
                                 fontFamily: 'Geist',
+                                fontFamilyFallback: DesignSystem.devanagariFallback,
                                 color: Colors.white,
                                 fontWeight: FontWeight.w700,
                                 fontSize: DesignSystem.fontSizeMD,
@@ -476,6 +478,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                                                               (next != null && !isSameGame ? reviewL10n.playNext : reviewL10n.playAgain).toUpperCase(),
                                                               style: const TextStyle(
                                                                 fontFamily: 'Geist',
+                                                                fontFamilyFallback: DesignSystem.devanagariFallback,
                                                                 color: Colors.white,
                                                                 fontWeight: FontWeight.w700,
                                                                 fontSize: DesignSystem.fontSizeMD,

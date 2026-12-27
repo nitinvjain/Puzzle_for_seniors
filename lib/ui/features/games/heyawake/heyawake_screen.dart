@@ -117,6 +117,7 @@ class _HeyawakeScreenState extends ConsumerState<HeyawakeScreen> {
                       l10n.playAgain.toUpperCase(),
                       style: TextStyle(
                         fontFamily: 'Geist',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: DesignSystem.fontSizeMD,
                         fontWeight: FontWeight.w700,
                         color: colorScheme.primary,
@@ -252,6 +253,7 @@ class _HeyawakeScreenState extends ConsumerState<HeyawakeScreen> {
                           '${room.clue}',
                           style: TextStyle(
                             fontFamily: 'Bebas Neue',
+                            fontFamilyFallback: DesignSystem.devanagariFallback,
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: state == HeyawakeCellState.black

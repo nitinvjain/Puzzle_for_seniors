@@ -89,6 +89,7 @@ class _ChangeBlindnessScreenState extends ConsumerState<ChangeBlindnessScreen> {
                             "HOW TO PLAY",
                             style: TextStyle(
                               fontFamily: 'Bebas Neue',
+                              fontFamilyFallback: DesignSystem.devanagariFallback,
                               fontSize: DesignSystem.fontSize2XL,
                               letterSpacing: 1.2,
                               fontWeight: FontWeight.w700,

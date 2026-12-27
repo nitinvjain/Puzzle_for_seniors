@@ -179,6 +179,7 @@ class _SubitizingRushScreenState extends ConsumerState<SubitizingRushScreen> {
                 'STREAK: $_streak',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -199,6 +200,7 @@ class _SubitizingRushScreenState extends ConsumerState<SubitizingRushScreen> {
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -248,6 +250,7 @@ class _SubitizingRushScreenState extends ConsumerState<SubitizingRushScreen> {
                 'HOW MANY DOTS?',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 26,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.5,
@@ -291,6 +294,7 @@ class _SubitizingRushScreenState extends ConsumerState<SubitizingRushScreen> {
                   '$opt',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
                     color: textColor,

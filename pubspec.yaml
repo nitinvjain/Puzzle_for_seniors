@@ -103,6 +103,32 @@ flutter:
           weight: 600
         - asset: assets/fonts/Geist/static/Geist-Bold.ttf
           weight: 700
+    # Devanagari, bundled rather than borrowed from the device.
+    #
+    # Geist and Bebas Neue are both Latin-only, so until now every Hindi
+    # glyph in the app has been drawn in whatever face the host happened to
+    # supply: Noto on a stock Android, something else again on MIUI, One UI
+    # or Realme, and on the web nothing at all, because a browser gives
+    # CanvasKit no system fonts and the engine has to fetch a face from
+    # fonts.gstatic.com after the first layout has already been drawn.
+    # Bundling it makes the typography the same everywhere and offline.
+    #
+    # This is the UI cut, not the text cut. Its ink fits inside the line box
+    # it declares (1.362em against 1.362em); the text cut declares 1.304em
+    # and then draws matras out to 1.906em, which is invisible until a tight
+    # container clips them. Its typo metrics also sit within five per cent
+    # of Geist's, so a line of mixed Hindi and English keeps an even
+    # baseline. Widths are within a third of a per cent of the text cut,
+    # so every layout measured against the old fallback still holds.
+    - family: Noto Sans Devanagari UI
+      fonts:
+        - asset: assets/fonts/Noto_Sans_Devanagari/NotoSansDevanagariUI-Regular.ttf
+        - asset: assets/fonts/Noto_Sans_Devanagari/NotoSansDevanagariUI-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Noto_Sans_Devanagari/NotoSansDevanagariUI-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Noto_Sans_Devanagari/NotoSansDevanagariUI-Bold.ttf
+          weight: 700
 
 msix_config:
   display_name: "Puzzle Games By Sidhant"

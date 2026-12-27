@@ -128,6 +128,7 @@ class _Wireframe3DRotationScreenState extends ConsumerState<Wireframe3DRotationS
                 'SOURCE 3D WIREFRAME',
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -142,6 +143,7 @@ class _Wireframe3DRotationScreenState extends ConsumerState<Wireframe3DRotationS
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: DesignSystem.primary,
@@ -172,6 +174,7 @@ class _Wireframe3DRotationScreenState extends ConsumerState<Wireframe3DRotationS
                 'WIREFRAME 3D',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -192,6 +195,7 @@ class _Wireframe3DRotationScreenState extends ConsumerState<Wireframe3DRotationS
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -280,6 +284,7 @@ class _Wireframe3DRotationScreenState extends ConsumerState<Wireframe3DRotationS
                     String.fromCharCode(65 + idx),
                     style: TextStyle(
                       fontFamily: 'Bebas Neue',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: colorScheme.onSurface.withValues(alpha: 0.5),

@@ -138,6 +138,7 @@ class _CrossSectionSliceScreenState extends ConsumerState<CrossSectionSliceScree
               fontSize: 20,
               fontWeight: FontWeight.w900,
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
             ),
           ),
         ],

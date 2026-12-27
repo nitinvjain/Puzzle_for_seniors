@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/user_providers.dart';
+import '../utils/design_system.dart';
 
 class SuperStreakAction extends ConsumerWidget {
   const SuperStreakAction({super.key});
@@ -36,6 +37,7 @@ class SuperStreakAction extends ConsumerWidget {
               streak.toString(),
               style: theme.textTheme.labelMedium?.copyWith(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.primary,
                 letterSpacing: 1.0,

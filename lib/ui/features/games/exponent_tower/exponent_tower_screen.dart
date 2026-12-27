@@ -155,6 +155,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -187,6 +188,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
                 'EXPONENTS',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -207,6 +209,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -240,6 +243,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Geist',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: colorScheme.onSurface.withValues(alpha: 0.3),
@@ -315,6 +319,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
           '$base',
           style: TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: fontSize,
             fontWeight: FontWeight.w700,
             color: color,
@@ -325,6 +330,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
           '$exp',
           style: TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: fontSize * 0.65,
             fontWeight: FontWeight.w700,
             color: color,

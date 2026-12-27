@@ -8,6 +8,31 @@ class DesignSystem {
   static const double _typeScale =
       SeniorMode.enabled ? SeniorMode.fontScale : 1.0;
 
+  /// What to draw a glyph with when the named family has not got it.
+  ///
+  /// Geist and Bebas Neue are Latin-only. Every Devanagari character in the
+  /// app -- the board games, the Hindi locale, the player's own name --
+  /// therefore falls out of the named family and has to be found somewhere
+  /// else. Left to the host, that somewhere is a different face on a stock
+  /// Android, on MIUI, on One UI and on iOS; and on the web it is nowhere at
+  /// all, because a browser gives CanvasKit no system fonts. There the
+  /// engine draws boxes, fetches a face from fonts.gstatic.com and
+  /// re-renders, and any paragraph already laid out keeps its boxes.
+  ///
+  /// Naming the bundled face here settles it: one typeface, offline, the
+  /// same on every device. Every TextStyle in the app that names a family
+  /// also names this, because a fallback list is per-style: a style that
+  /// sets [TextStyle.fontFamily] and not this gets no fallback but the
+  /// host's.
+  ///
+  /// It covers Devanagari, so Hindi and Marathi. The other non-Latin locales
+  /// upstream ships -- Bengali, Tamil, Telugu, Arabic, Urdu, Persian, Thai,
+  /// Chinese, Japanese, Korean -- still fall through to the host, which is
+  /// the behaviour they have always had.
+  static const List<String> devanagariFallback = <String>[
+    'Noto Sans Devanagari UI',
+  ];
+
   // --- Elegant Typographic System (Scale) ---
   static const double fontSizeHero = 36.0 * _typeScale;
   static const double fontSize3XL  = 28.0 * _typeScale;
@@ -128,6 +153,7 @@ class DesignSystem {
       useMaterial3: true,
       brightness: brightness,
       fontFamily: 'Geist',
+      fontFamilyFallback: devanagariFallback,
       scaffoldBackgroundColor: bgColor,
       colorScheme: isDark
           ? ColorScheme.dark(
@@ -162,6 +188,7 @@ class DesignSystem {
         scrolledUnderElevation: 0,
         titleTextStyle: TextStyle(
           fontFamily: 'Bebas Neue',
+          fontFamilyFallback: devanagariFallback,
           color: mainInk,
           fontSize: fontSizeXL,
           fontWeight: FontWeight.w700,
@@ -169,21 +196,21 @@ class DesignSystem {
         ),
       ),
       textTheme: TextTheme(
-        displayLarge: TextStyle(fontFamily: 'Bebas Neue', fontSize: fontSizeHero, fontWeight: FontWeight.w700, letterSpacing: 1.0, color: mainInk, height: 1.15),
-        displayMedium: TextStyle(fontFamily: 'Bebas Neue', fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.15),
-        displaySmall: TextStyle(fontFamily: 'Bebas Neue', fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.2),
-        headlineLarge: TextStyle(fontFamily: 'Bebas Neue', fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.2),
-        headlineMedium: TextStyle(fontFamily: 'Bebas Neue', fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
-        headlineSmall: TextStyle(fontFamily: 'Bebas Neue', fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
-        titleLarge: TextStyle(fontFamily: 'Geist', fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.2, color: mainInk, height: 1.25),
-        titleMedium: TextStyle(fontFamily: 'Geist', fontSize: fontSizeLG, fontWeight: FontWeight.w600, letterSpacing: 0.15, color: mainInk, height: 1.3),
-        titleSmall: TextStyle(fontFamily: 'Geist', fontSize: fontSizeMD, fontWeight: FontWeight.w600, letterSpacing: 0.15, color: mainInk, height: 1.3),
-        bodyLarge: TextStyle(fontFamily: 'Geist', fontSize: fontSizeLG, fontWeight: FontWeight.w500, color: subInk, letterSpacing: 0.15, height: 1.55),
-        bodyMedium: TextStyle(fontFamily: 'Geist', fontSize: fontSizeMD, fontWeight: FontWeight.w500, color: subInk, letterSpacing: 0.15, height: 1.6),
-        bodySmall: TextStyle(fontFamily: 'Geist', fontSize: fontSizeSM, fontWeight: FontWeight.w400, color: subInk, letterSpacing: 0.15, height: 1.6),
-        labelLarge: TextStyle(fontFamily: 'Geist', fontSize: fontSizeSM, fontWeight: FontWeight.w700, letterSpacing: 0.5, color: mainInk, height: 1.2),
-        labelMedium: TextStyle(fontFamily: 'Geist', fontSize: fontSizeXS, fontWeight: FontWeight.w700, letterSpacing: 0.3, color: mainInk, height: 1.2),
-        labelSmall: TextStyle(fontFamily: 'Geist', fontSize: fontSize2XS, fontWeight: FontWeight.w600, letterSpacing: 0.2, color: mainInk, height: 1.2),
+        displayLarge: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: devanagariFallback, fontSize: fontSizeHero, fontWeight: FontWeight.w700, letterSpacing: 1.0, color: mainInk, height: 1.15),
+        displayMedium: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: devanagariFallback, fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.15),
+        displaySmall: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: devanagariFallback, fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.2),
+        headlineLarge: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: devanagariFallback, fontSize: fontSize3XL, fontWeight: FontWeight.w700, letterSpacing: 0.8, color: mainInk, height: 1.2),
+        headlineMedium: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: devanagariFallback, fontSize: fontSize2XL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
+        headlineSmall: TextStyle(fontFamily: 'Bebas Neue', fontFamilyFallback: devanagariFallback, fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: mainInk, height: 1.25),
+        titleLarge: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeXL, fontWeight: FontWeight.w700, letterSpacing: 0.2, color: mainInk, height: 1.25),
+        titleMedium: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeLG, fontWeight: FontWeight.w600, letterSpacing: 0.15, color: mainInk, height: 1.3),
+        titleSmall: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeMD, fontWeight: FontWeight.w600, letterSpacing: 0.15, color: mainInk, height: 1.3),
+        bodyLarge: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeLG, fontWeight: FontWeight.w500, color: subInk, letterSpacing: 0.15, height: 1.55),
+        bodyMedium: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeMD, fontWeight: FontWeight.w500, color: subInk, letterSpacing: 0.15, height: 1.6),
+        bodySmall: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeSM, fontWeight: FontWeight.w400, color: subInk, letterSpacing: 0.15, height: 1.6),
+        labelLarge: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeSM, fontWeight: FontWeight.w700, letterSpacing: 0.5, color: mainInk, height: 1.2),
+        labelMedium: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSizeXS, fontWeight: FontWeight.w700, letterSpacing: 0.3, color: mainInk, height: 1.2),
+        labelSmall: TextStyle(fontFamily: 'Geist', fontFamilyFallback: devanagariFallback, fontSize: fontSize2XS, fontWeight: FontWeight.w600, letterSpacing: 0.2, color: mainInk, height: 1.2),
       ),
       iconTheme: IconThemeData(color: mainInk, size: 24),
     );

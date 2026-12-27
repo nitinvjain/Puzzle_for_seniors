@@ -202,6 +202,7 @@ class _CorsiBackwardSpanScreenState extends ConsumerState<CorsiBackwardSpanScree
                 _isDemonstrating ? 'WATCH SEQUENCE' : 'RECALL IN REVERSE',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -222,6 +223,7 @@ class _CorsiBackwardSpanScreenState extends ConsumerState<CorsiBackwardSpanScree
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -252,6 +254,7 @@ class _CorsiBackwardSpanScreenState extends ConsumerState<CorsiBackwardSpanScree
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Geist',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: _isDemonstrating ? colorScheme.onSurface.withValues(alpha: 0.6) : DesignSystem.primary,

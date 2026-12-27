@@ -136,6 +136,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -168,6 +169,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
                 'GEAR TRAIN',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -188,6 +190,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -267,6 +270,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
                                     '?',
                                     style: TextStyle(
                                       fontFamily: 'Bebas Neue',
+                                      fontFamilyFallback: DesignSystem.devanagariFallback,
                                       fontSize: 28,
                                       fontWeight: FontWeight.bold,
                                       color: DesignSystem.accentEmerald,
@@ -312,6 +316,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
                   'CLOCKWISE',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,
@@ -336,6 +341,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
                   'COUNTER-CW',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,

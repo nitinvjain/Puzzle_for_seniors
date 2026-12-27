@@ -118,6 +118,7 @@ class _TapaScreenState extends ConsumerState<TapaScreen> {
                       l10n.playAgain.toUpperCase(),
                       style: TextStyle(
                         fontFamily: 'Geist',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: DesignSystem.fontSizeMD,
                         fontWeight: FontWeight.w700,
                         color: colorScheme.primary,
@@ -238,6 +239,7 @@ class _TapaScreenState extends ConsumerState<TapaScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Bebas Neue',
+                            fontFamilyFallback: DesignSystem.devanagariFallback,
                             fontSize: cell.clues!.length > 1 ? 18 : 24,
                             fontWeight: FontWeight.w700,
                             color: textColor,

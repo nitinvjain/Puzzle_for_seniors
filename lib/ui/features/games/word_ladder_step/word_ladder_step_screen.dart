@@ -149,6 +149,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
                 'WORD LADDER',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -169,6 +170,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -197,6 +199,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
             'CHANGE 1 LETTER AT EACH STEP',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 11,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -208,6 +211,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
             _currentQuestion.startWord,
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 36,
               fontWeight: FontWeight.w900,
               color: colorScheme.onSurface,
@@ -219,6 +223,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
             _selectedChoice ?? '[ ? ? ? ? ]',
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 36,
               fontWeight: FontWeight.w900,
               color: DesignSystem.primary,
@@ -230,6 +235,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
             _currentQuestion.endWord,
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 36,
               fontWeight: FontWeight.w900,
               color: colorScheme.onSurface,
@@ -279,6 +285,7 @@ class _WordLadderStepScreenState extends ConsumerState<WordLadderStepScreen> {
               choice,
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: 28,
                 fontWeight: FontWeight.w700,
                 color: textColor,

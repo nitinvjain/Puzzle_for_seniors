@@ -183,6 +183,7 @@ class _JigsawScreenState extends ConsumerState<JigsawScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontFamily: 'Geist',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: DesignSystem.fontSizeLG,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
@@ -195,6 +196,7 @@ class _JigsawScreenState extends ConsumerState<JigsawScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Geist',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: DesignSystem.fontSizeMD,
                     fontWeight: FontWeight.w700,
                     color: _held == null
@@ -211,6 +213,7 @@ class _JigsawScreenState extends ConsumerState<JigsawScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: DesignSystem.fontSizeSM,
                   fontWeight: FontWeight.w700,
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -242,6 +245,7 @@ class _JigsawScreenState extends ConsumerState<JigsawScreen> {
             _solved ? s.jigsawDone : s.jigsawMakeThis,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeLG,
               fontWeight: FontWeight.w800,
               color: _solved

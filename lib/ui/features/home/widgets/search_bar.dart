@@ -32,6 +32,7 @@ class GameSearchBar extends StatelessWidget {
           hintText: l10n.searchGames.toUpperCase(),
           hintStyle: TextStyle(
             fontFamily: 'Geist',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: DesignSystem.fontSizeSM,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.5,
@@ -57,6 +58,7 @@ class GameSearchBar extends StatelessWidget {
         ),
         style: TextStyle(
           fontFamily: 'Geist',
+          fontFamilyFallback: DesignSystem.devanagariFallback,
           fontSize: DesignSystem.fontSizeMD,
           fontWeight: FontWeight.w600,
           color: colorScheme.onSurface,

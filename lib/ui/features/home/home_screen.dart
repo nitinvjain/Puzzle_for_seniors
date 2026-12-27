@@ -741,6 +741,7 @@ class _HiddenGameTile extends StatelessWidget {
                     l10n.unhideGame.toUpperCase(),
                     style: const TextStyle(
                       fontFamily: 'Geist',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: 11.0,
                       fontWeight: FontWeight.w700,
                       color: DesignSystem.gameRose,
@@ -780,6 +781,7 @@ class _SectionHeading extends StatelessWidget {
         textAlign: TextAlign.center,
         style: TextStyle(
           fontFamily: 'Geist',
+          fontFamilyFallback: DesignSystem.devanagariFallback,
           fontSize: DesignSystem.fontSizeSM,
           fontWeight: FontWeight.w900,
           letterSpacing: 1.6,

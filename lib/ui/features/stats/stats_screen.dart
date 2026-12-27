@@ -260,6 +260,7 @@ class _UserStatsCard extends ConsumerWidget {
                     l10n.statsPercentToLevel((progress * 100).toInt(), level + 1),
                     style: theme.textTheme.labelLarge?.copyWith(
                       fontFamily: 'Bebas Neue',
+                      fontFamilyFallback: DesignSystem.devanagariFallback,
                       fontSize: DesignSystem.fontSizeSM,
                       color: Colors.white.withValues(alpha: 0.9),
                       letterSpacing: 1.0,
@@ -395,6 +396,7 @@ class _StreakTracker extends ConsumerWidget {
                                 dayLabel,
                                 style: TextStyle(
                                   fontFamily: 'Geist',
+                                  fontFamilyFallback: DesignSystem.devanagariFallback,
                                   fontWeight: FontWeight.w900,
                                   fontSize: 12,
                                   color: isToday
@@ -685,6 +687,7 @@ class _AchievementCard extends ConsumerWidget {
                 l10n.statsLocked,
                 style: TextStyle(
                   fontFamily: 'Geist',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontWeight: FontWeight.w900,
                   fontSize: 9,
                   letterSpacing: 1.5,

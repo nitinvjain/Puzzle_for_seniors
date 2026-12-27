@@ -68,6 +68,7 @@ class _MathGuessScreenState extends ConsumerState<MathGuessScreen> {
           l10n.btnStartGame.toUpperCase(),
           style: const TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 24,
             letterSpacing: 1.2,
           ),

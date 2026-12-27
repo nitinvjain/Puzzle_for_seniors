@@ -147,6 +147,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -167,6 +168,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
                 'ACCURACY: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -195,6 +197,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 20,
             fontWeight: FontWeight.bold,
             letterSpacing: 1.2,
@@ -221,6 +224,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
             '${_currentTrial.leftNumber}',
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: _currentTrial.leftSize,
               fontWeight: FontWeight.w900,
               color: colorScheme.onSurface,
@@ -235,6 +239,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
             '${_currentTrial.rightNumber}',
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: _currentTrial.rightSize,
               fontWeight: FontWeight.w900,
               color: colorScheme.onSurface,
@@ -258,6 +263,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
                 'LEFT',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 26,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.5,
@@ -277,6 +283,7 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
                 'RIGHT',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 26,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.5,

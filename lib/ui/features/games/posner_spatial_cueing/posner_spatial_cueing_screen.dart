@@ -200,6 +200,7 @@ class _PosnerSpatialCueingScreenState extends ConsumerState<PosnerSpatialCueingS
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -220,6 +221,7 @@ class _PosnerSpatialCueingScreenState extends ConsumerState<PosnerSpatialCueingS
                 'ACCURACY: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -298,6 +300,7 @@ class _PosnerSpatialCueingScreenState extends ConsumerState<PosnerSpatialCueingS
                 'LEFT',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 2.0,
@@ -317,6 +320,7 @@ class _PosnerSpatialCueingScreenState extends ConsumerState<PosnerSpatialCueingS
                 'RIGHT',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 2.0,

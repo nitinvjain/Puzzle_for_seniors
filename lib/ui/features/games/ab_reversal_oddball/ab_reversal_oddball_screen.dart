@@ -151,6 +151,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -171,6 +172,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
                 'ACCURACY: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -201,6 +203,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
           ruleText,
           style: TextStyle(
             fontFamily: 'Bebas Neue',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 20,
             fontWeight: FontWeight.bold,
             letterSpacing: 1.5,
@@ -249,6 +252,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
                   'TARGET',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,
@@ -273,6 +277,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
                   'NON-TARGET',
                   style: TextStyle(
                     fontFamily: 'Bebas Neue',
+                    fontFamilyFallback: DesignSystem.devanagariFallback,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,

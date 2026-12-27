@@ -171,6 +171,7 @@ class _TangibleButtonState extends State<TangibleButton> {
             child: DefaultTextStyle(
               style: TextStyle(
                 fontFamily: 'Geist',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 color: isEnabled
                     ? (resolvedColor == colorScheme.surface || resolvedColor == Colors.transparent
                         ? colorScheme.onSurface

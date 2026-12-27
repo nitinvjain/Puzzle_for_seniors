@@ -329,6 +329,7 @@ class _SemanticDistanceScreenState extends ConsumerState<SemanticDistanceScreen>
                           bestGuess.distance.toStringAsFixed(1),
                           style: TextStyle(
                             fontFamily: 'Bebas Neue',
+                            fontFamilyFallback: DesignSystem.devanagariFallback,
                             fontSize: 20,
                             color: _getProximityColor(bestGuess.distance, isDark),
                           ),
@@ -432,6 +433,7 @@ class _SemanticDistanceScreenState extends ConsumerState<SemanticDistanceScreen>
                                     guess.distance.toStringAsFixed(1),
                                     style: TextStyle(
                                       fontFamily: 'Bebas Neue',
+                                      fontFamilyFallback: DesignSystem.devanagariFallback,
                                       fontSize: 20,
                                       color: proxColor,
                                     ),

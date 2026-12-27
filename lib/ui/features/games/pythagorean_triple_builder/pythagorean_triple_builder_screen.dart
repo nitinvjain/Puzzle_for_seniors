@@ -149,6 +149,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
                 'PYTHAGORAS',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -169,6 +170,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -201,6 +203,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
             'FIND THE MISSING SIDE (a² + b² = c²)',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -240,6 +243,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
             tag,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 10,
               fontWeight: FontWeight.bold,
               color: isMissing ? DesignSystem.primary : colorScheme.onSurface.withValues(alpha: 0.6),
@@ -250,6 +254,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
             val,
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 32,
               fontWeight: FontWeight.w900,
               color: isMissing ? DesignSystem.primary : colorScheme.onSurface,
@@ -298,6 +303,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
               '$choice',
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 color: textColor,

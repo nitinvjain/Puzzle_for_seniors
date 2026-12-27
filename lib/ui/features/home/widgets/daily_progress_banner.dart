@@ -40,6 +40,7 @@ class DailyProgressBanner extends ConsumerWidget {
                 '$solvedToday',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 24.0,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,

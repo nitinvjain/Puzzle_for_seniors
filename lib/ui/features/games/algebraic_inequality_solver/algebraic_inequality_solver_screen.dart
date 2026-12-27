@@ -149,6 +149,7 @@ class _AlgebraicInequalitySolverScreenState extends ConsumerState<AlgebraicInequ
                 'INEQUALITIES',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -169,6 +170,7 @@ class _AlgebraicInequalitySolverScreenState extends ConsumerState<AlgebraicInequ
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -194,6 +196,7 @@ class _AlgebraicInequalitySolverScreenState extends ConsumerState<AlgebraicInequ
             'SOLVE FOR X',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -205,6 +208,7 @@ class _AlgebraicInequalitySolverScreenState extends ConsumerState<AlgebraicInequ
             _currentQuestion.inequalityString,
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 48,
               fontWeight: FontWeight.w900,
               color: colorScheme.primary,
@@ -254,6 +258,7 @@ class _AlgebraicInequalitySolverScreenState extends ConsumerState<AlgebraicInequ
               choice,
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 color: textColor,

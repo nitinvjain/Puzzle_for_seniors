@@ -25,6 +25,7 @@ class EmptyGamesState extends StatelessWidget {
             l10n.noGamesMatch.toUpperCase(),
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeLG,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.5,

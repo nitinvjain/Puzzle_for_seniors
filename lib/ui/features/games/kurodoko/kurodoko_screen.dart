@@ -118,6 +118,7 @@ class _KurodokoScreenState extends ConsumerState<KurodokoScreen> {
                       l10n.playAgain.toUpperCase(),
                       style: TextStyle(
                         fontFamily: 'Geist',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: DesignSystem.fontSizeMD,
                         fontWeight: FontWeight.w700,
                         color: colorScheme.primary,
@@ -240,6 +241,7 @@ class _KurodokoScreenState extends ConsumerState<KurodokoScreen> {
                           '${cell.clue}',
                           style: TextStyle(
                             fontFamily: 'Bebas Neue',
+                            fontFamilyFallback: DesignSystem.devanagariFallback,
                             fontSize: 26,
                             fontWeight: FontWeight.w700,
                             color: textColor,

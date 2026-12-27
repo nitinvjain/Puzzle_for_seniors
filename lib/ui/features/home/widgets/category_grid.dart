@@ -129,6 +129,7 @@ class _CategoryTile extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeMD,
               fontWeight: FontWeight.w800,
               height: 1.15,
@@ -143,6 +144,7 @@ class _CategoryTile extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeSM,
               fontWeight: FontWeight.w600,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.55),

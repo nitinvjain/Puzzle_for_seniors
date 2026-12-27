@@ -40,6 +40,7 @@ class FavoritesSection extends ConsumerWidget {
             l10n.yourFavorites.toUpperCase(),
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: DesignSystem.fontSizeMD,
               fontWeight: FontWeight.w700,
               letterSpacing: 2.0,

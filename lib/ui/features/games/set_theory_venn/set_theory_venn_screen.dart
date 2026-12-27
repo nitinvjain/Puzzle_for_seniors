@@ -161,6 +161,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
                 'SET THEORY',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -181,6 +182,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -205,6 +207,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
             'SHADE THE REGION FOR:',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -217,6 +220,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 28,
               fontWeight: FontWeight.w700,
               color: colorScheme.primary,
@@ -264,6 +268,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
                       'OUTSIDE (U)',
                       style: TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
@@ -323,6 +328,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: isSelected ? DesignSystem.gameTeal : colorScheme.onSurface,
@@ -346,6 +352,7 @@ class _SetTheoryVennScreenState extends ConsumerState<SetTheoryVennScreen> {
           'SUBMIT SELECTION',
           style: TextStyle(
             fontFamily: 'Geist',
+            fontFamilyFallback: DesignSystem.devanagariFallback,
             fontSize: 16,
             fontWeight: FontWeight.w700,
             color: Colors.white,

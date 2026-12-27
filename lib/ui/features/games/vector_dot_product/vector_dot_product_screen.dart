@@ -149,6 +149,7 @@ class _VectorDotProductScreenState extends ConsumerState<VectorDotProductScreen>
                 'DOT PRODUCT',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -169,6 +170,7 @@ class _VectorDotProductScreenState extends ConsumerState<VectorDotProductScreen>
                 '$_score / $targetScore',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -194,6 +196,7 @@ class _VectorDotProductScreenState extends ConsumerState<VectorDotProductScreen>
             'u • v = (u_x * v_x) + (u_y * v_y)',
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -208,6 +211,7 @@ class _VectorDotProductScreenState extends ConsumerState<VectorDotProductScreen>
                 _currentQuestion.vecAStr,
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 40,
                   fontWeight: FontWeight.w900,
                   color: colorScheme.primary,
@@ -222,6 +226,7 @@ class _VectorDotProductScreenState extends ConsumerState<VectorDotProductScreen>
                 _currentQuestion.vecBStr,
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 40,
                   fontWeight: FontWeight.w900,
                   color: DesignSystem.gameIndigo,
@@ -273,6 +278,7 @@ class _VectorDotProductScreenState extends ConsumerState<VectorDotProductScreen>
               '$choice',
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
+                fontFamilyFallback: DesignSystem.devanagariFallback,
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 color: textColor,

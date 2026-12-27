@@ -185,6 +185,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
                 'TRIAL $_trialCount / $totalTrials',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -205,6 +206,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
                 'SCORE: $_score',
                 style: const TextStyle(
                   fontFamily: 'Bebas Neue',
+                  fontFamilyFallback: DesignSystem.devanagariFallback,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
@@ -234,6 +236,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Geist',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -249,6 +252,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
                       '${_currentTrial.digits[_streamIndex]}',
                       style: const TextStyle(
                         fontFamily: 'Bebas Neue',
+                        fontFamilyFallback: DesignSystem.devanagariFallback,
                         fontSize: 64,
                         fontWeight: FontWeight.w900,
                         color: DesignSystem.primary,
@@ -261,6 +265,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
                           'PROBE: ${_currentTrial.probeDigit}',
                           style: const TextStyle(
                             fontFamily: 'Bebas Neue',
+                            fontFamilyFallback: DesignSystem.devanagariFallback,
                             fontSize: 40,
                             fontWeight: FontWeight.w900,
                             color: DesignSystem.gameIndigo,
@@ -274,6 +279,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
                           _selectedDigit != null ? '$_selectedDigit' : '?',
                           style: TextStyle(
                             fontFamily: 'Bebas Neue',
+                            fontFamilyFallback: DesignSystem.devanagariFallback,
                             fontSize: 44,
                             fontWeight: FontWeight.w900,
                             color: _selectedDigit != null
@@ -329,6 +335,7 @@ class _ProbeDigitSpanScreenState extends ConsumerState<ProbeDigitSpanScreen> {
             '$num',
             style: const TextStyle(
               fontFamily: 'Bebas Neue',
+              fontFamilyFallback: DesignSystem.devanagariFallback,
               fontSize: 26,
               fontWeight: FontWeight.w700,
             ),
