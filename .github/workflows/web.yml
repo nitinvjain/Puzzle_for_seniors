@@ -1,0 +1,91 @@
+# Builds the web version and publishes it to GitHub Pages.
+#
+# The point of this is a link. An APK asks for a download, a warning about
+# unknown sources, and a settings screen; a link asks for a tap. Someone can
+# see what the thing actually is in ten seconds and install it afterwards if
+# they want it. It is not a replacement for the APK -- the web build needs a
+# connection to load, and the app's whole pitch is that it does not -- it is
+# the shop window.
+#
+# Free on a public repository: GitHub-hosted runners have no minute limit
+# there.
+#
+# After the first successful run, switch the source over once by hand:
+#   Settings -> Pages -> Build and deployment -> Source: GitHub Actions
+# The site then appears at https://<owner>.github.io/<repo>/
+name: Web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; let a newer commit supersede an in-flight one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      # --base-href matters: on Pages the site is served from a repository
+      # subpath, and a Flutter build that assumes "/" loads nothing and shows
+      # a white screen. Taking it from the repo name means renaming the
+      # repository does not quietly break the site.
+      #
+      # No --web-renderer flag: it was removed, and a build that passes one
+      # now fails. No --wasm either, which wants cross-origin isolation
+      # headers that Pages cannot send.
+      - name: Build
+        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Link previews need absolute URLs -- a messaging app's scraper will
+      # not resolve a relative og:image reliably, and this app is going to be
+      # shared in exactly that way. The page ships relative paths so it also
+      # works when opened from a file or another host; this rewrites them
+      # once, at the only moment the real address is known.
+      - name: Make the preview image absolute
+        run: |
+          BASE="${{ steps.pages.outputs.base_url }}"
+          sed -i "s|<meta property=\"og:image\" content=\"icon-512.png\">|<meta property=\"og:image\" content=\"$BASE/icon-512.png\">\n  <meta property=\"og:url\" content=\"$BASE/\">|" build/web/index.html
+          grep -c 'og:image' build/web/index.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./build/web
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
