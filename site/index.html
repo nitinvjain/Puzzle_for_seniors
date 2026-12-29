@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>फुरसतगंज · Fursatganj — puzzles for older players</title>
+<meta name="description" content="Puzzles and word games made for older players. No advertisements, no timer, nothing to lose, and no internet needed. Free, and the source is open.">
+<meta name="theme-color" content="#16305A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://www.fursatganj.in/">
+
+<!-- Most people will meet this as a link pasted into a chat, so the
+     preview card has to carry its weight. Absolute URLs: a scraper will
+     not reliably resolve a relative og:image. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.fursatganj.in/">
+<meta property="og:title" content="फुरसतगंज · Fursatganj">
+<meta property="og:description" content="Puzzles and word games made for older players. No advertisements, no timer, nothing to lose.">
+<meta property="og:image" content="https://www.fursatganj.in/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<!-- The same two faces the app itself uses, so the site and the thing it
+     is about are set in one voice. Devanagari is bundled rather than
+     borrowed for the same reason it is bundled in the app: a browser
+     hands out no guarantees. -->
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist-400.woff2)format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist-700.woff2)format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Noto Devanagari';src:url(fonts/noto-dev-400.woff2)format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Noto Devanagari';src:url(fonts/noto-dev-700.woff2)format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --navy:#16305A; --gold:#F2B33D; --cream:#FDFCF3; --page:#F6F8FA;
+  --ink:#1B2430; --muted:#5A6B80; --line:#DCE2E9;
+  --wrap:880px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:Geist,'Noto Devanagari',ui-sans-serif,system-ui,sans-serif;
+  font-size:18px; line-height:1.65;
+}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.25;margin:0}
+a{color:#1D4ED8}
+.hi{font-weight:700}
+
+/* ---------- hero ---------- */
+header{background:var(--navy);color:#fff;padding:54px 0 48px}
+.brand{display:flex;align-items:center;gap:18px;margin-bottom:30px}
+.brand img{width:76px;height:76px;border-radius:18px;display:block}
+.brand .name{font-size:40px;font-weight:700;letter-spacing:-.01em}
+.brand .sub{color:var(--gold);font-size:19px;font-weight:700;margin-top:-2px}
+header p.lede{font-size:23px;line-height:1.55;margin:0 0 8px;max-width:30ch}
+header p.lede-en{font-size:18px;color:#BCCBE0;margin:0 0 32px;max-width:48ch}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.btn{
+  display:inline-block;padding:16px 28px;border-radius:14px;
+  font-size:19px;font-weight:700;text-decoration:none;border:2px solid transparent;
+}
+.btn-gold{background:var(--gold);color:#19233A}
+.btn-ghost{border-color:#5E749A;color:#fff}
+.btn small{display:block;font-size:14px;font-weight:400;opacity:.78;margin-top:2px}
+
+/* ---------- sections ---------- */
+section{padding:52px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:28px;margin-bottom:6px}
+h2 .en{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:4px}
+section > .wrap > p{max-width:62ch}
+
+/* ---------- promises ---------- */
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+.promise{background:var(--cream);border:2px solid var(--line);border-radius:16px;padding:20px 22px}
+.promise b{display:block;font-size:19px;margin-bottom:4px}
+.promise span{color:var(--muted);font-size:16px;line-height:1.55}
+
+/* ---------- screenshots ---------- */
+.shots{display:flex;gap:18px;overflow-x:auto;padding:28px 0 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:0 0 auto;scroll-snap-align:center;width:215px}
+.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+.shots figcaption{font-size:15px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.45}
+
+/* ---------- game list ---------- */
+.games{columns:2;column-gap:28px;margin-top:24px;padding:0;list-style:none}
+.games li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line)}
+.games b{font-weight:700;font-size:18px}
+.games span{display:block;color:var(--muted);font-size:14.5px;line-height:1.45}
+@media(max-width:620px){.games{columns:1}}
+
+/* ---------- steps ---------- */
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin-top:24px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 22px 50px}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;
+  background:var(--navy);color:#fff;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;font-size:16px;
+}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted);font-size:16px}
+
+.note{background:var(--cream);border:2px solid var(--line);border-left:5px solid var(--gold);
+      border-radius:12px;padding:18px 22px;margin-top:26px}
+.note p{margin:0;font-size:16.5px}
+.note p + p{margin-top:10px}
+
+footer{background:var(--navy);color:#AFC0D8;padding:40px 0;font-size:15.5px;line-height:1.75}
+footer a{color:#fff}
+footer .rule{height:1px;background:#2C4878;margin:22px 0}
+
+@media(max-width:560px){
+  body{font-size:17px}
+  .brand .name{font-size:33px}
+  .brand img{width:62px;height:62px}
+  header p.lede{font-size:20px}
+  h2{font-size:24px}
+  .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="icon-192.png" alt="">
+      <div>
+        <div class="name">फुरसतगंज</div>
+        <div class="sub">सब के लिए</div>
+      </div>
+    </div>
+    <p class="lede">खेल, पहेलियाँ और शब्द — बड़ी उम्र के लोगों के लिए बनाए गए।</p>
+    <p class="lede-en">Puzzles and word games made for older players. No advertisements,
+       no timer, nothing to lose, and no internet needed.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="play/">अभी खेलिए<small>Play here, in your browser</small></a>
+      <!-- /releases/latest always points at the newest one, so this link
+           cannot go stale when a new version is cut. -->
+      <a class="btn btn-ghost" href="https://github.com/nitinvjain/Puzzle_for_seniors/releases/latest">Android पर डालिए<small>Download the app &mdash; free, no account</small></a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>यह बना क्यों<span class="en">Why this exists</span></h2>
+    <p>My father is in his eighties. His memory for recent things is fading, and he
+       needs to pass his day in a way that works his mind and is actually enjoyable.
+       I went looking on the Play Store and came away frustrated: the apps that
+       suited him were buried in advertisements, or interrupted by one in the middle
+       of a game, or far too complicated for him. I even bought Play Pass. It did not
+       help.</p>
+    <p>So I made this instead — first for him, and then, because the problem is not
+       only ours, for anybody who wants it.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>क्या है, क्या नहीं<span class="en">What it does, and what it refuses to do</span></h2>
+    <div class="promises">
+      <div class="promise"><b>कोई विज्ञापन नहीं</b><span>No advertisements. Not between games, not at the end of one, not ever.</span></div>
+      <div class="promise"><b>कोई घड़ी नहीं</b><span>No timer and no countdown. You can think for as long as you like.</span></div>
+      <div class="promise"><b>हारना नहीं है</b><span>Nothing to lose and no score to fall. A wrong answer simply waits.</span></div>
+      <div class="promise"><b>इंटरनेट नहीं चाहिए</b><span>Works completely offline once installed. Nothing is uploaded anywhere.</span></div>
+      <div class="promise"><b>बड़े अक्षर</b><span>Large type and strong contrast throughout, adjustable larger still.</span></div>
+      <div class="promise"><b>कुछ सीखना नहीं पड़ता</b><span>Nothing to set up, nothing to sign into, and one way back from anywhere.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>देखिए<span class="en">A look at it</span></h2>
+    <div class="shots">
+      <figure><img src="shots/home.jpg" alt="The home screen, in Hindi" loading="lazy" width="620" height="1378"><figcaption>The home screen — the day, then the games</figcaption></figure>
+      <figure><img src="shots/board-a.jpg" alt="Board games" loading="lazy" width="575" height="1280"><figcaption>Songs, sayings, dohe, old money</figcaption></figure>
+      <figure><img src="shots/board-b.jpg" alt="More board games" loading="lazy" width="575" height="1280"><figcaption>Each one with a drawing of its own</figcaption></figure>
+      <figure><img src="shots/maths.jpg" alt="The maths games" loading="lazy" width="575" height="1280"><figcaption>Arithmetic, kept plain</figcaption></figure>
+      <figure><img src="shots/doors.jpg" alt="The five categories" loading="lazy" width="575" height="1280"><figcaption>Five doors to three hundred more</figcaption></figure>
+      <figure><img src="shots/phone.jpg" alt="The app on a phone" loading="lazy" width="560" height="1247"><figcaption>Installed, on an ordinary phone</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>तेईस खेल, यहीं के लिए बने<span class="en">Twenty-three games written for this, and for a generation</span></h2>
+    <p>These came out of one particular life — a village, a sugarcane town, forty
+       years of teaching mathematics to classes nine to twelve, and a lifetime of
+       film songs. They are the part of this app that did not exist before.</p>
+    <ul class="games">
+      <li><b>दोहा पूरा कीजिए</b><span>Finish the doha</span></li>
+      <li><b>गीत पूरा कीजिए</b><span>Finish the song</span></li>
+      <li><b>कहावत पूरी कीजिए</b><span>Finish the saying</span></li>
+      <li><b>अंताक्षरी</b><span>Antakshari</span></li>
+      <li><b>किसने गाया?</b><span>Who sang it?</span></li>
+      <li><b>पुराना हिसाब</b><span>Annas and rupees</span></li>
+      <li><b>नाप-तोल</b><span>Weights and measures</span></li>
+      <li><b>कक्षा में</b><span>In the classroom — a pupil's doubt, and you answer it</span></li>
+      <li><b>पहाड़े</b><span>Tables</span></li>
+      <li><b>सूत्र पूरा कीजिए</b><span>Finish the formula</span></li>
+      <li><b>ग़लती खोजिए</b><span>Find the mistake</span></li>
+      <li><b>कॉपी जाँचिए</b><span>Check the copy</span></li>
+      <li><b>अंक पहेली</b><span>Cross math</span></li>
+      <li><b>सरल सुडोकु</b><span>Simple sudoku</span></li>
+      <li><b>बिंदु मिलाइए</b><span>Number connect</span></li>
+      <li><b>शब्द भंडार</b><span>Words</span></li>
+      <li><b>शब्द खोज</b><span>Word search</span></li>
+      <li><b>पहचानिए</b><span>What is this?</span></li>
+      <li><b>तस्वीर जोड़िए</b><span>Put it together</span></li>
+      <li><b>जोड़ी बनाइए</b><span>Matching pairs</span></li>
+      <li><b>कौन अलग है</b><span>Not like the others</span></li>
+      <li><b>पहले क्या हुआ</b><span>Which came first</span></li>
+      <li><b>केबीसी इंडिया</b><span>KBC India</span></li>
+    </ul>
+    <p style="margin-top:26px">Behind them sit another three hundred from the original
+       app, under five headings — memory, attention, words, logic and shapes. Those
+       were not written with an older player in mind, so some are brisk and some are
+       hard; they are there to be wandered into rather than relied on.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Android पर कैसे डालें<span class="en">Installing it on an Android phone</span></h2>
+    <p>It is not on the Play Store yet, so the phone will want permission once. The
+       last step turns that permission back off, which is worth doing.</p>
+    <ol class="steps">
+      <li><b>Download the file</b><span>Open the download link above and tap the <code>.apk</code> file listed under Assets.</span></li>
+      <li><b>Allow it, once</b><span>The phone will say it cannot install apps from this source. Tap Settings on that prompt and allow it for the browser or file manager you are using.</span></li>
+      <li><b>Install</b><span>Go back and tap Install. Nothing is asked of you afterwards — no account, no sign-in.</span></li>
+      <li><b>Turn the permission back off</b><span>Settings &rarr; Apps &rarr; Special access &rarr; Install unknown apps, and switch off whatever you switched on. The app keeps working.</span></li>
+    </ol>
+    <div class="note">
+      <p><b>Not sure?</b> You do not have to install anything to see what this is —
+         <a href="play/">it runs in the browser</a>. That version needs a connection
+         and takes a moment to start; the installed one needs neither.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>खुला सामान<span class="en">Open source, and whose work it is</span></h2>
+    <p>This is a fork of <a href="https://github.com/sidhant947/Puzzle">Puzzle</a> by
+       Sidhant Kumar — three hundred and twenty-six games, and the engine all of this
+       runs on. His work is the foundation; what I added is the part described above.
+       Both are free software under the GPL-3.0, which means you may use it, study
+       it, change it and pass it on.</p>
+    <p>The full source for this version, including everything on this page, is at
+       <a href="https://github.com/nitinvjain/Puzzle_for_seniors">github.com/nitinvjain/Puzzle_for_seniors</a>.
+       If you would like a version shaped around your own parent — their language,
+       their songs, the work they did — that is exactly what the licence is for, and
+       I am glad to help.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>फुरसतगंज · Fursatganj</b> — free software under the
+       <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License, version 3</a>.</p>
+    <div class="rule"></div>
+    <p>Built on <a href="https://github.com/sidhant947/Puzzle">Puzzle</a> by Sidhant Kumar.
+       Hindi set in Noto Sans Devanagari, under the SIL Open Font License.<br>
+       <a href="https://github.com/nitinvjain/Puzzle_for_seniors">Source code</a> &middot;
+       <a href="https://github.com/nitinvjain/Puzzle_for_seniors/releases/latest">Releases</a> &middot;
+       <a href="play/">Play in the browser</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

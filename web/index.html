@@ -4,10 +4,11 @@
 <head>
   <!--
     Replaced at build time by the --base-href argument given to
-    `flutter build web`. On GitHub Pages the site lives under a repository
-    subpath, so this has to be "/Puzzle_for_seniors/" rather than "/", and
-    every other path on this page is relative for the same reason: a path
-    beginning with "/" would resolve against the domain root and 404.
+    `flutter build web`. The app is served under /play/, not at the root --
+    the root is the page that explains what this is -- so this has to be
+    "/play/". Every other path on this page is relative for the same
+    reason: a path beginning with "/" would resolve against the domain
+    root, where the app's files are not.
   -->
   <base href="$FLUTTER_BASE_HREF">
 
@@ -23,7 +24,8 @@
   <meta property="og:title" content="फुरसतगंज · Fursatganj">
   <meta property="og:description"
         content="Puzzles and word games for older players. No advertisements, no timer, nothing to lose.">
-  <meta property="og:image" content="icon-512.png">
+  <meta property="og:url" content="https://www.fursatganj.in/play/">
+  <meta property="og:image" content="https://www.fursatganj.in/icon-512.png">
   <meta name="twitter:card" content="summary">
 
   <meta name="mobile-web-app-capable" content="yes">

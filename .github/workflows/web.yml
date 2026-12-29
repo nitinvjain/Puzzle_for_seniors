@@ -1,18 +1,27 @@
-# Builds the web version and publishes it to GitHub Pages.
+# Builds www.fursatganj.in and publishes it to GitHub Pages.
 #
-# The point of this is a link. An APK asks for a download, a warning about
-# unknown sources, and a settings screen; a link asks for a tap. Someone can
-# see what the thing actually is in ten seconds and install it afterwards if
-# they want it. It is not a replacement for the APK -- the web build needs a
-# connection to load, and the app's whole pitch is that it does not -- it is
-# the shop window.
+# The site is two things sharing one domain:
+#
+#   /        the page that explains what this is -- plain HTML in site/,
+#            which is what gets pasted into a chat and what a stranger
+#            lands on
+#   /play/   the app itself, built from this repository
+#
+# A link asks for a tap; an APK asks for a download, a warning about
+# unknown sources and a trip into Settings. Someone can see the thing in
+# ten seconds at / and install it afterwards if they want it. The web
+# build does not replace the APK: it needs a connection to load, and not
+# needing one is half the point of the app.
 #
 # Free on a public repository: GitHub-hosted runners have no minute limit
 # there.
 #
-# After the first successful run, switch the source over once by hand:
-#   Settings -> Pages -> Build and deployment -> Source: GitHub Actions
-# The site then appears at https://<owner>.github.io/<repo>/
+# Two things have to be done once, by hand, and only once:
+#   1. Settings -> Pages -> Source: GitHub Actions
+#   2. Settings -> Pages -> Custom domain: www.fursatganj.in, then tick
+#      "Enforce HTTPS" after the certificate is issued (a few minutes).
+# site/CNAME carries the domain into every deploy, so step 2 does not
+# come undone the next time this runs.
 name: Web
 
 on:
@@ -32,7 +41,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build web
+    name: Build site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -47,36 +56,35 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      # --base-href matters: on Pages the site is served from a repository
-      # subpath, and a Flutter build that assumes "/" loads nothing and shows
-      # a white screen. Taking it from the repo name means renaming the
-      # repository does not quietly break the site.
+      # --base-href has to match where the app actually sits. On a custom
+      # domain the site is served from the root, so the app is at /play/
+      # rather than at /<repo>/. Get this wrong and Flutter loads nothing
+      # and shows a white screen.
       #
       # No --web-renderer flag: it was removed, and a build that passes one
       # now fails. No --wasm either, which wants cross-origin isolation
       # headers that Pages cannot send.
-      - name: Build
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+      - name: Build the app
+        run: flutter build web --release --base-href "/play/"
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp -r build/web _site/play
+          test -f _site/index.html          || { echo "landing page missing"; exit 1; }
+          test -f _site/CNAME               || { echo "CNAME missing"; exit 1; }
+          test -f _site/play/flutter_bootstrap.js || { echo "app build missing"; exit 1; }
+          echo "domain: $(cat _site/CNAME)"
+          du -sh _site _site/play
 
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v5
-
-      # Link previews need absolute URLs -- a messaging app's scraper will
-      # not resolve a relative og:image reliably, and this app is going to be
-      # shared in exactly that way. The page ships relative paths so it also
-      # works when opened from a file or another host; this rewrites them
-      # once, at the only moment the real address is known.
-      - name: Make the preview image absolute
-        run: |
-          BASE="${{ steps.pages.outputs.base_url }}"
-          sed -i "s|<meta property=\"og:image\" content=\"icon-512.png\">|<meta property=\"og:image\" content=\"$BASE/icon-512.png\">\n  <meta property=\"og:url\" content=\"$BASE/\">|" build/web/index.html
-          grep -c 'og:image' build/web/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./build/web
+          path: ./_site
 
   deploy:
     name: Deploy to Pages
