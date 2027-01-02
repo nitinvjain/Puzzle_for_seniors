@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../config/app_settings.dart';
+import '../../../config/leaderboard_config.dart';
 import '../../../config/senior_strings.dart';
+import '../../../providers/leaderboard_provider.dart';
 import '../../../providers/life_story_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../providers/player_name_provider.dart';
@@ -12,6 +14,7 @@ import '../../../utils/haptic_feedback.dart';
 import '../../../utils/sound_feedback.dart';
 import '../../../widgets/tangible.dart';
 import '../../core/juice/game_scaffold.dart';
+import '../leaderboard/leaderboard_screen.dart';
 import '../life_story/life_story_editor_screen.dart';
 
 /// The control knobs.
@@ -141,6 +144,48 @@ class SeniorSettingsScreen extends ConsumerWidget {
               value: settings.showPoints,
               onChanged: notifier.setShowPoints,
             ),
+
+            // The ladder. Hidden entirely unless the build was given a
+            // server, so a fork with no backend shows nothing at all rather
+            // than a switch that does nothing.
+            if (LeaderboardConfig.isConfigured) ...[
+              _heading(s.ladderSetting, scheme),
+              _switchRow(
+                scheme: scheme,
+                label: s.ladderSetting,
+                hint: ref.watch(leaderboardProvider).enabled
+                    ? s.ladderSettingOnHint
+                    : s.ladderSettingHint,
+                value: ref.watch(leaderboardProvider).enabled,
+                onChanged: (on) => _toggleLadder(context, ref, on),
+              ),
+              if (ref.watch(leaderboardProvider).enabled)
+                _row(
+                  scheme: scheme,
+                  label: s.ladderNameTitle,
+                  hint: ref.watch(leaderboardProvider).publicName.isEmpty
+                      ? s.notSet
+                      : ref.watch(leaderboardProvider).publicName,
+                  trailing: Icon(
+                    Icons.edit_rounded,
+                    color: scheme.onSurface.withValues(alpha: 0.6),
+                  ),
+                  onTap: () => _editLadderName(context, ref),
+                ),
+              _row(
+                scheme: scheme,
+                label: s.ladderView,
+                trailing: Icon(
+                  Icons.arrow_forward_rounded,
+                  color: scheme.onSurface.withValues(alpha: 0.6),
+                ),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LeaderboardScreen(),
+                  ),
+                ),
+              ),
+            ],
 
             const SizedBox(height: DesignSystem.spaceLG),
           ],
@@ -421,6 +466,67 @@ class SeniorSettingsScreen extends ConsumerWidget {
     );
     if (result != null) {
       await ref.read(playerNameProvider.notifier).setName(result);
+    }
+    controller.dispose();
+  }
+
+  /// Turning the ladder on asks for a name straight away.
+  ///
+  /// Without one nothing is sent, so a switch flicked on and then forgotten
+  /// would look like it was working and quietly do nothing.
+  Future<void> _toggleLadder(
+      BuildContext context, WidgetRef ref, bool on) async {
+    await ref.read(leaderboardProvider.notifier).setEnabled(on);
+    if (!on) return;
+    if (!context.mounted) return;
+    if (ref.read(leaderboardProvider).publicName.isNotEmpty) return;
+    await _editLadderName(context, ref);
+  }
+
+  /// The name strangers will see, asked for with the warning attached.
+  Future<void> _editLadderName(BuildContext context, WidgetRef ref) async {
+    final s = SeniorStrings.of(context);
+    final controller = TextEditingController(
+      text: ref.read(leaderboardProvider).publicName,
+    );
+    final result = await showDialog<String?>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(s.ladderNameTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              s.ladderNameWarning,
+              style: const TextStyle(fontSize: DesignSystem.fontSizeSM),
+            ),
+            const SizedBox(height: DesignSystem.spaceMD),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              maxLength: LeaderboardNotifier.maxNameLength,
+              style: const TextStyle(
+                  fontSize: DesignSystem.fontSizeLG,
+                  fontWeight: FontWeight.w700),
+              onSubmitted: (v) => Navigator.of(dialogContext).pop(v),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(s.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(controller.text),
+            child: Text(s.save),
+          ),
+        ],
+      ),
+    );
+    if (result != null) {
+      await ref.read(leaderboardProvider.notifier).setName(result);
     }
     controller.dispose();
   }

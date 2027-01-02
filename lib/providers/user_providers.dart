@@ -5,6 +5,7 @@ import '../config/rewards.dart';
 import '../data/models/user_data.dart';
 import '../data/models/game_streak.dart';
 import '../data/repositories/user_repository.dart';
+import 'leaderboard_provider.dart';
 
 part 'user_providers.g.dart';
 
@@ -255,6 +256,19 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     // Single batched save
     await ref.read(userRepositoryProvider).saveGameCompletion(newUserData, newStreak);
     ref.read(userDataNotifierProvider.notifier).state = newUserData;
+
+    // The ladder, if this phone is on it at all.
+    //
+    // Deliberately not awaited. Everything above this line has already been
+    // written to disk, so a request that hangs, fails or is refused changes
+    // nothing that matters -- and the completion banner is waiting on this
+    // method to return. The leaderboard is the least important thing on the
+    // screen and it gets to block precisely nothing.
+    //
+    // The total is sent rather than this game's score, because the total is
+    // the only number that is comparable across 325 games and the only one
+    // that never goes down.
+    unawaited(ref.read(leaderboardProvider.notifier).submit(newXp));
 
     await ref.read(userDataNotifierProvider.notifier).updateSuperStreak(state);
 

@@ -550,4 +550,44 @@ class SeniorStrings {
         'That message did not have any questions in it',
         'इस संदेश में कोई सवाल नहीं मिला',
       );
+
+  // --- the ladder -----------------------------------------------------------
+
+  String get ladderTitle => pick('Top ten', 'शीर्ष दस');
+
+  String get ladderSubtitle =>
+      pick('Everyone who plays', 'सब खिलाड़ियों में');
+
+  String get ladderSetting => pick('Online scores', 'ऑनलाइन स्कोर');
+
+  String get ladderSettingHint => pick(
+        'Off. Nothing is sent anywhere.',
+        'बंद है। कुछ भी बाहर नहीं भेजा जाता।',
+      );
+
+  String get ladderSettingOnHint => pick(
+        'Your points go on a public list',
+        'आपके अंक एक सार्वजनिक सूची में जाते हैं',
+      );
+
+  String get ladderView => pick('See the top ten', 'शीर्ष दस देखिए');
+
+  String get ladderNameTitle => pick('Name for the list', 'सूची में नाम');
+
+  String get ladderNameWarning => pick(
+        'Strangers will see this name. A first name or a nickname is '
+            'plenty — there is no need to use a full name.',
+        'यह नाम अनजान लोग भी देखेंगे। पहला नाम या कोई उपनाम काफ़ी है — '
+            'पूरा नाम लिखने की ज़रूरत नहीं।',
+      );
+
+  String get ladderUnreachable => pick(
+        'The list could not be fetched just now.',
+        'सूची अभी नहीं मिल सकी।',
+      );
+
+  String get ladderEmpty =>
+      pick('Nobody on the list yet.', 'अभी सूची में कोई नहीं है।');
+
+  String get ladderRetry => pick('Try again', 'फिर कोशिश कीजिए');
 }
