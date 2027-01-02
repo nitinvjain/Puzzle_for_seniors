@@ -288,11 +288,11 @@ class SeniorStrings {
         'चिट्ठी, तार और ट्रंक कॉल',
       );
 
-  String get radioKeDinTitle => pick('THE RADIO DAYS', 'रेडियो के दिन');
+  String get radioKeDinTitle => pick('RADIO AND TV', 'रेडियो और दूरदर्शन');
 
   String get radioKeDinSubtitle => pick(
-        'Radio Ceylon and the Wednesday countdown',
-        'रेडियो सीलोन और बुधवार की पायदान',
+        'From Radio Ceylon to Sunday mornings',
+        'सीलोन की पायदान से रविवार की सुबह तक',
       );
 
   String get galtiTitle => pick('FIND THE MISTAKE', 'ग़लती खोजिए');

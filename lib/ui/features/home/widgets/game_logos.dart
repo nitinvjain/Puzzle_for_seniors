@@ -496,17 +496,15 @@ void _l_chitthi_patri(_LogoPen p) {
 
 void _l_radio_ke_din(_LogoPen p) {
   p.field(_bark, 24);
-  p.line(68, 40, 86, 14, _ink, 3.5);
-  p.circ(87, 12, 4, _gold, _ink, 2.5);
-  p.rect(12, 38, 76, 44, 6, _cream, _ink, 3);
-  p.circ(34, 60, 13, _gold, _ink, 3);
-  p.line(27, 56, 41, 56, _ink, 2);
-  p.line(27, 60, 41, 60, _ink, 2);
-  p.line(27, 64, 41, 64, _ink, 2);
-  p.rect(56, 45, 26, 11, 2, _paper, _ink, 2.5);
-  p.line(69, 45, 69, 56, _ink, 2);
-  p.circ(61, 70, 5, _ink, null, 0);
-  p.circ(77, 70, 5, _ink, null, 0);
+  p.line(50, 34, 30, 14, _ink, 3);
+  p.line(50, 34, 70, 14, _ink, 3);
+  p.circ(29, 13, 3.5, _gold, _ink, 2);
+  p.circ(71, 13, 3.5, _gold, _ink, 2);
+  p.rect(10, 34, 80, 50, 6, _cream, _ink, 3);
+  p.rect(17, 41, 50, 36, 3, _sky, _ink, 2.5);
+  p.circ(78, 50, 5, _gold, _ink, 2.5);
+  p.circ(78, 64, 5, _gold, _ink, 2.5);
+  p.line(74, 75, 82, 75, _ink, 2.5);
 }
 
 // --- the register ------------------------------------------------------------
