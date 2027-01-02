@@ -281,6 +281,20 @@ class SeniorStrings {
         'उस ज़माने के दाम',
       );
 
+  String get chitthiPatriTitle => pick('THE POST OFFICE', 'चिट्ठी-पत्री');
+
+  String get chitthiPatriSubtitle => pick(
+        'Letters, telegrams and trunk calls',
+        'चिट्ठी, तार और ट्रंक कॉल',
+      );
+
+  String get radioKeDinTitle => pick('THE RADIO DAYS', 'रेडियो के दिन');
+
+  String get radioKeDinSubtitle => pick(
+        'Radio Ceylon and the Wednesday countdown',
+        'रेडियो सीलोन और बुधवार की पायदान',
+      );
+
   String get galtiTitle => pick('FIND THE MISTAKE', 'ग़लती खोजिए');
 
   String get galtiSubtitle => pick(

@@ -484,6 +484,31 @@ void _l_kitne_ka_tha(_LogoPen p) {
   p.circ(27, 27, 6.5, _moss, _ink, 3);
 }
 
+void _l_chitthi_patri(_LogoPen p) {
+  p.field(_sky, 24);
+  p.rect(13, 30, 74, 44, 5, _cream, _ink, 3);
+  p.poly(const [13, 32, 50, 57, 87, 32], null, _ink, 3, false);
+  p.rect(62, 38, 18, 15, 2, _gold, _ink, 2.5);
+  p.line(65, 41, 77, 41, _ink, 1.6);
+  p.line(65, 45, 77, 45, _ink, 1.6);
+  p.line(65, 49, 72, 49, _ink, 1.6);
+}
+
+void _l_radio_ke_din(_LogoPen p) {
+  p.field(_bark, 24);
+  p.line(68, 40, 86, 14, _ink, 3.5);
+  p.circ(87, 12, 4, _gold, _ink, 2.5);
+  p.rect(12, 38, 76, 44, 6, _cream, _ink, 3);
+  p.circ(34, 60, 13, _gold, _ink, 3);
+  p.line(27, 56, 41, 56, _ink, 2);
+  p.line(27, 60, 41, 60, _ink, 2);
+  p.line(27, 64, 41, 64, _ink, 2);
+  p.rect(56, 45, 26, 11, 2, _paper, _ink, 2.5);
+  p.line(69, 45, 69, 56, _ink, 2);
+  p.circ(61, 70, 5, _ink, null, 0);
+  p.circ(77, 70, 5, _ink, null, 0);
+}
+
 // --- the register ------------------------------------------------------------
 
 typedef _Draw = void Function(_LogoPen p);
@@ -505,6 +530,8 @@ const Map<String, _Draw> _logos = <String, _Draw>{
   'pehchan': _l_pehchan,
   'purana_saman': _l_purana_saman,
   'kitne_ka_tha': _l_kitne_ka_tha,
+  'chitthi_patri': _l_chitthi_patri,
+  'radio_ke_din': _l_radio_ke_din,
   'which_came_first': _l_which_came_first,
   'tables_drill': _l_tables_drill,
   'not_like_the_others': _l_not_like_the_others,
