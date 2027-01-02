@@ -12,7 +12,9 @@ import '../ui/features/games/simple_choice/dohe_metadata.dart';
 import '../ui/features/games/simple_choice/singer_metadata.dart';
 import '../ui/features/games/simple_choice/purana_hisab_metadata.dart';
 import '../ui/features/games/simple_choice/hindi_shabd_metadata.dart';
+import '../ui/features/games/simple_choice/kitne_ka_tha_metadata.dart';
 import '../ui/features/games/simple_choice/pehchan_metadata.dart';
+import '../ui/features/games/simple_choice/purana_saman_metadata.dart';
 import '../ui/features/games/simple_choice/formula_metadata.dart';
 import '../ui/features/games/simple_choice/galti_metadata.dart';
 import '../ui/features/games/simple_choice/naap_tol_metadata.dart';
@@ -383,6 +385,8 @@ List<GameMetadata> _buildGameList() {
     puranaHisabMetadata,
     hindiShabdMetadata,
     pehchanMetadata,
+    puranaSamanMetadata,
+    kitneKaThaMetadata,
     formulaMetadata,
     galtiMetadata,
     naapTolMetadata,

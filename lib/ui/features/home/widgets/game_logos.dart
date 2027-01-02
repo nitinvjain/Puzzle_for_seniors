@@ -466,6 +466,24 @@ void _l_antakshari(_LogoPen p) {
   p.circ(66,66,11,_gold,null,2);
 }
 
+void _l_purana_saman(_LogoPen p) {
+  p.field(_teak, 24);
+  p.rect(20, 44, 60, 34, 5, _cream, _ink, 3);
+  p.rect(16, 32, 68, 16, 5, _gold, _ink, 3);
+  p.line(30, 32, 30, 78, _ink, 3);
+  p.line(70, 32, 70, 78, _ink, 3);
+  p.rect(44, 46, 12, 13, 2, _gold, _ink, 2.5);
+  p.circ(50, 64, 7, _gold, _ink, 3);
+}
+
+void _l_kitne_ka_tha(_LogoPen p) {
+  p.field(_moss, 24);
+  p.circ(71, 71, 15, _gold, _ink, 3);
+  p.circ(71, 71, 8, null, _ink, 2);
+  p.poly(const [15, 15, 49, 15, 69, 35, 35, 69, 15, 49], _cream, _ink, 3, true);
+  p.circ(27, 27, 6.5, _moss, _ink, 3);
+}
+
 // --- the register ------------------------------------------------------------
 
 typedef _Draw = void Function(_LogoPen p);
@@ -485,6 +503,8 @@ const Map<String, _Draw> _logos = <String, _Draw>{
   'naap_tol': _l_naap_tol,
   'hindi_shabd': _l_hindi_shabd,
   'pehchan': _l_pehchan,
+  'purana_saman': _l_purana_saman,
+  'kitne_ka_tha': _l_kitne_ka_tha,
   'which_came_first': _l_which_came_first,
   'tables_drill': _l_tables_drill,
   'not_like_the_others': _l_not_like_the_others,
