@@ -267,6 +267,34 @@ class SeniorStrings {
         'तस्वीर में क्या है?',
       );
 
+  String get puranaSamanTitle => pick('THINGS FROM THEN', 'पुराना सामान');
+
+  String get puranaSamanSubtitle => pick(
+        'What was in the house once',
+        'जो कभी घर में हुआ करता था',
+      );
+
+  String get kitneKaThaTitle => pick('WHAT DID IT COST?', 'ये कितने का था?');
+
+  String get kitneKaThaSubtitle => pick(
+        'Prices from the old days',
+        'उस ज़माने के दाम',
+      );
+
+  String get chitthiPatriTitle => pick('THE POST OFFICE', 'चिट्ठी-पत्री');
+
+  String get chitthiPatriSubtitle => pick(
+        'Letters, telegrams and trunk calls',
+        'चिट्ठी, तार और ट्रंक कॉल',
+      );
+
+  String get radioKeDinTitle => pick('RADIO AND TV', 'रेडियो और दूरदर्शन');
+
+  String get radioKeDinSubtitle => pick(
+        'From Radio Ceylon to Sunday mornings',
+        'सीलोन की पायदान से रविवार की सुबह तक',
+      );
+
   String get galtiTitle => pick('FIND THE MISTAKE', 'ग़लती खोजिए');
 
   String get galtiSubtitle => pick(
