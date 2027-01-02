@@ -464,4 +464,90 @@ class SeniorStrings {
   String get textLarge => pick('Large', 'बड़े');
 
   String get textLargest => pick('Largest', 'सबसे बड़े');
+
+  // --- आपकी कहानी ------------------------------------------------------------
+
+  String get aapkiKahaniTitle => pick('YOUR STORY', 'आपकी कहानी');
+
+  String get aapkiKahaniSubtitle =>
+      pick('The life you have lived', 'आपकी अपनी बातें');
+
+  /// Everything below this line is read by the family, not by the player.
+  /// The player sees only [lifeEmptyTitle] and [lifeEmptyBody], and only on
+  /// a phone where nobody has filled anything in yet.
+
+  String get lifeEditorTitle => pick('Your Story', 'आपकी कहानी');
+
+  String get lifeEmptyTitle =>
+      pick('Nothing here yet', 'अभी कुछ भरा नहीं है');
+
+  String get lifeEmptyBody => pick(
+        'Someone in the family fills this in once, and then the game asks you '
+            'about your own life.',
+        'घर का कोई सदस्य एक बार यह भर देगा, फिर यह खेल आपसे आपकी ही '
+            'ज़िंदगी के बारे में पूछेगा।',
+      );
+
+  String get lifeEditorIntro => pick(
+        'Fill these in for the person who will play. They answer about their '
+            'own life, so put down what they know best.',
+        'जो खेलेंगे, उनके बारे में भरिए। सवाल उन्हीं की ज़िंदगी के होंगे, '
+            'इसलिए वही लिखिए जो उन्हें सबसे अच्छी तरह याद है।',
+      );
+
+  String get lifeAddFromList => pick('Choose a question', 'सवाल चुनिए');
+
+  String get lifeAddOwn => pick('Write your own', 'अपना सवाल लिखिए');
+
+  String get lifeQuestionLabel => pick('Question', 'सवाल');
+
+  String get lifeAnswerLabel => pick('Answer', 'जवाब');
+
+  String get lifeDelete => pick('Remove', 'हटाइए');
+
+  String get lifeAlreadyAdded => pick('Added', 'भर चुके');
+
+  String lifeFilledIn(int n) => pick(
+        n == 1 ? '1 question ready' : '$n questions ready',
+        '$n सवाल तैयार हैं',
+      );
+
+  String lifeNeedMore(int n) => pick(
+        n == 1 ? '1 more and the game can be played' : '$n more and the game can be played',
+        'खेल शुरू करने के लिए $n और चाहिए',
+      );
+
+  String get lifeSend => pick('Send to another phone', 'दूसरे फ़ोन पर भेजिए');
+
+  String get lifeReceive =>
+      pick('Take from another phone', 'दूसरे फ़ोन से लीजिए');
+
+  String get lifeSendHint => pick(
+        'Copy this and send it on WhatsApp. On the other phone, open Your '
+            'Story and tap Take from another phone.',
+        'इसे कॉपी करके व्हाट्सऐप पर भेज दीजिए। दूसरे फ़ोन पर आपकी कहानी '
+            'खोलकर “दूसरे फ़ोन से लीजिए” दबाइए।',
+      );
+
+  String get lifeReceiveHint =>
+      pick('Paste the message here', 'संदेश यहाँ चिपकाइए');
+
+  String get lifeCopy => pick('Copy', 'कॉपी');
+
+  String get lifePaste => pick('Paste', 'चिपकाइए');
+
+  String get lifeCopied => pick('Copied', 'कॉपी हो गया');
+
+  String lifeImported(int n) => pick(
+        n == 1 ? '1 question added' : '$n questions added',
+        '$n सवाल जुड़ गए',
+      );
+
+  String get lifeImportNothing =>
+      pick('Nothing new to add', 'कुछ नया नहीं मिला');
+
+  String get lifeImportFailed => pick(
+        'That message did not have any questions in it',
+        'इस संदेश में कोई सवाल नहीं मिला',
+      );
 }

@@ -346,6 +346,7 @@ import '../ui/features/games/vector_dot_product/vector_dot_product_metadata.dart
 import '../ui/features/games/stroop_number_size/stroop_number_size_metadata.dart';
 import '../ui/features/games/word_ladder_step/word_ladder_step_metadata.dart';
 import '../ui/features/games/corsi_backward_span/corsi_backward_span_metadata.dart';
+import '../ui/features/games/simple_choice/aapki_kahani_metadata.dart';
 
 List<GameMetadata>? _cachedGames;
 
@@ -702,5 +703,6 @@ List<GameMetadata> _buildGameList() {
     stroopNumberSizeMetadata,
     wordLadderStepMetadata,
     corsiBackwardSpanMetadata,
+    aapkiKahaniMetadata,
   ];
 }

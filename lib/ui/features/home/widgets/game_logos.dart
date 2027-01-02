@@ -507,6 +507,20 @@ void _l_radio_ke_din(_LogoPen p) {
   p.line(74, 75, 82, 75, _ink, 2.5);
 }
 
+/// A framed photograph with a nameplate under it.
+///
+/// The nameplate is doing work: without it the frame reads as the generic
+/// profile avatar every app has, and with it the thing is plainly a
+/// photograph somebody put on a shelf -- which is what this game is.
+void _l_aapki_kahani(_LogoPen p) {
+  p.field(_berry, 24);
+  p.rect(20, 16, 60, 70, 6, _cream, _ink, 3);
+  p.rect(27, 23, 46, 47, 3, _paper, _ink, 2);
+  p.circ(50, 40, 9, _gold, _ink, 2.5);
+  p.arc(50, 69, 16, 180, 180, _ink, 2.5, _gold);
+  p.rect(27, 74, 46, 8, 2, _gold, _ink, 2);
+}
+
 // --- the register ------------------------------------------------------------
 
 typedef _Draw = void Function(_LogoPen p);
@@ -545,6 +559,7 @@ const Map<String, _Draw> _logos = <String, _Draw>{
   'WORD': _l_cat_word,
   'LOGIC': _l_cat_logic,
   'SPATIAL': _l_cat_spatial,
+  'aapki_kahani': _l_aapki_kahani,
 };
 
 /// True when [gameId] has a drawn mark of its own.

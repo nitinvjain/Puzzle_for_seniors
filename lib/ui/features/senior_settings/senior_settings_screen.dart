@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../config/app_settings.dart';
 import '../../../config/senior_strings.dart';
+import '../../../providers/life_story_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../providers/player_name_provider.dart';
 import '../../../providers/settings_provider.dart';
@@ -11,6 +12,7 @@ import '../../../utils/haptic_feedback.dart';
 import '../../../utils/sound_feedback.dart';
 import '../../../widgets/tangible.dart';
 import '../../core/juice/game_scaffold.dart';
+import '../life_story/life_story_editor_screen.dart';
 
 /// The control knobs.
 ///
@@ -73,6 +75,26 @@ class SeniorSettingsScreen extends ConsumerWidget {
                 ),
               ),
               onTap: () => _editName(context, ref, name),
+            ),
+
+            // आपकी कहानी lives here rather than inside the game, and that is
+            // deliberate: the editor holds the answers, and the person who
+            // will be asked them should not stumble into it. The settings
+            // screen is already the one place in the app he has no reason to
+            // go.
+            _row(
+              scheme: scheme,
+              label: s.lifeEditorTitle,
+              hint: s.lifeFilledIn(ref.watch(lifeStoryProvider).length),
+              trailing: Icon(
+                Icons.arrow_forward_rounded,
+                color: scheme.onSurface.withValues(alpha: 0.6),
+              ),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LifeStoryEditorScreen(),
+                ),
+              ),
             ),
 
             _heading(s.headingSound, scheme),
