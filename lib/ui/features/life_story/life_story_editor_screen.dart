@@ -365,15 +365,52 @@ class LifeTemplatePickerScreen extends ConsumerWidget {
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(DesignSystem.spaceMD),
-          children: [
-            for (final template in lifeTemplates)
-              _templateRow(context, ref, scheme, s, notifier, template),
-            const SizedBox(height: DesignSystem.spaceLG),
-          ],
+          children: _rows(context, ref, scheme, s, notifier),
         ),
       ),
     );
   }
+
+  /// Built in a loop rather than a collection-for, because a heading has to
+  /// appear only when the group changes and that needs somewhere to remember
+  /// the last one.
+  List<Widget> _rows(
+    BuildContext context,
+    WidgetRef ref,
+    ColorScheme scheme,
+    SeniorStrings s,
+    LifeStoryNotifier notifier,
+  ) {
+    final out = <Widget>[];
+    var group = '';
+    for (final template in lifeTemplates) {
+      final here = s.hindi ? template.groupHi : template.groupEn;
+      if (here != group) {
+        group = here;
+        out.add(_heading(here, scheme));
+      }
+      out.add(_templateRow(context, ref, scheme, s, notifier, template));
+    }
+    out.add(const SizedBox(height: DesignSystem.spaceLG));
+    return out;
+  }
+
+  Widget _heading(String text, ColorScheme scheme) => Padding(
+        padding: const EdgeInsets.only(
+          top: DesignSystem.spaceLG,
+          bottom: DesignSystem.spaceSM,
+          left: DesignSystem.spaceXS,
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: DesignSystem.fontSizeSM,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 1.2,
+            color: scheme.onSurface.withValues(alpha: 0.65),
+          ),
+        ),
+      );
 
   Widget _templateRow(
     BuildContext context,

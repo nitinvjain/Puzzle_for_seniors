@@ -24,56 +24,80 @@ class LifeStoryBuilder {
       return fact.distractors.take(3).toList();
     }
 
+    // Candidates are gathered in tiers, best first, and a tier is only
+    // opened when the ones above it cannot fill the question.
+    //
+    // The tiers are the whole point. Sorting every candidate together by
+    // nearness in length looks right and is wrong: with sixty-six facts
+    // filled in, the bottom tier is large, and a short wrong word of the
+    // wrong kind beats a good one of the right kind on length alone. That
+    // is how a scooter came to be offered as a degree, a village as a
+    // grandson's name, and a man's name among three women's.
     final taken = <String>{_key(fact.answer)};
-    final candidates = <String>[];
+    final tiers = <List<String>>[];
 
-    void offer(Iterable<String> values) {
+    List<String> tier(Iterable<String> values) {
+      final out = <String>[];
       for (final value in values) {
         final trimmed = value.trim();
         if (trimmed.isEmpty) continue;
         final key = _key(trimmed);
         if (taken.contains(key)) continue;
         taken.add(key);
-        candidates.add(trimmed);
+        out.add(trimmed);
       }
+      return out;
     }
 
-    // Whatever the family chose by hand comes first and is never dropped.
-    offer(fact.distractors);
+    // Whatever the family chose by hand.
+    tiers.add(tier(fact.distractors));
 
-    // Numbers are made rather than listed, and they come before the family's
+    // Numbers are made rather than listed, and they outrank the family's
     // other answers: a year is only plausible against years close to it. Ask
     // which year he retired and offer his birth year beside it and the wrong
     // ones answer themselves -- so the made ones, which sit a few years
-    // either side, are preferred to the real ones decades away.
+    // either side, come first.
     if (fact.pool == LifePools.year) {
-      offer(_nearNumbers(fact.answer, const <int>[-11, -7, -4, -2, 2, 3, 6, 9],
-          floor: 1850, ceiling: 2100));
+      tiers.add(tier(_nearNumbers(
+          fact.answer, const <int>[-11, -7, -4, -2, 2, 3, 6, 9],
+          floor: 1850, ceiling: 2100)));
     } else if (fact.pool == LifePools.count) {
-      offer(_nearNumbers(fact.answer, const <int>[-12, -8, -5, -3, 3, 5, 9, 14],
-          floor: 1, ceiling: 120));
+      tiers.add(tier(_nearNumbers(
+          fact.answer, const <int>[-12, -8, -5, -3, 3, 5, 9, 14],
+          floor: 1, ceiling: 120)));
     }
 
-    // Their own other answers of the same kind.
+    // Their own other answers of the same kind: the best wrong answers there
+    // are, because they are real, local and of the right generation.
     if (fact.pool.isNotEmpty) {
-      offer(allFacts
+      tiers.add(tier(allFacts
           .where((f) => f.id != fact.id && f.pool == fact.pool)
-          .map((f) => f.answer));
+          .map((f) => f.answer)));
     }
 
     // The built-in list for this kind of thing.
-    offer(lifeDistractorPools[fact.pool] ?? const <String>[]);
+    tiers.add(tier(lifeDistractorPools[fact.pool] ?? const <String>[]));
 
     // Last resort: any other answer at all. Worse questions, but a question.
-    offer(allFacts.where((f) => f.id != fact.id).map((f) => f.answer));
+    tiers.add(tier(allFacts.where((f) => f.id != fact.id).map((f) => f.answer)));
+
+    // Enough to choose three from with some variety between rounds, without
+    // reaching for a tier that does not belong.
+    const enough = 6;
+    final candidates = <String>[];
+    for (final t in tiers) {
+      if (candidates.length >= enough) break;
+      candidates.addAll(t);
+    }
 
     if (candidates.length <= 3) return candidates;
 
     // The length tell is the one that survives shuffling: if the true answer
     // is always the longest line on the screen, the game can be won without
     // knowing anything. Sorting by nearness in length and then shuffling a
-    // short head of the list keeps the four options comparable without
-    // offering the same three wrong answers every time.
+    // short head keeps the four options comparable without offering the same
+    // three wrong answers every time. Now applied within the tiers that were
+    // opened, rather than across all of them.
     final target = fact.answer.visibleLength;
     candidates.sort((a, b) =>
         (a.visibleLength - target).abs().compareTo((b.visibleLength - target).abs()));

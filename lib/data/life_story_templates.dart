@@ -15,6 +15,14 @@ class LifeTemplate {
   final String noteHi;
   final String noteEn;
 
+  /// The heading this question sits under in the picker.
+  ///
+  /// Sixty-six questions in one flat list is a wall nobody reaches the
+  /// bottom of. Under headings it is six short lists, and a family can do
+  /// the family section in one sitting and come back for the rest.
+  final String groupHi;
+  final String groupEn;
+
   /// Which pool the answer belongs to, so the wrong answers are the same kind
   /// of thing. Empty means the game falls back to other answers in the list.
   final String pool;
@@ -25,6 +33,8 @@ class LifeTemplate {
     required this.promptEn,
     required this.noteHi,
     required this.noteEn,
+    required this.groupHi,
+    required this.groupEn,
     required this.pool,
   });
 }
@@ -53,6 +63,9 @@ class LifePools {
   static const String cycle = 'cycle';
   static const String sport = 'sport';
   static const String drink = 'drink';
+  static const String work = 'work';
+  static const String city = 'city';
+  static const String school = 'school';
 }
 
 /// The wrong answers, by pool.
@@ -86,10 +99,39 @@ const Map<String, List<String>> lifeDistractorPools = <String, List<String>>{
   ],
   LifePools.grade: <String>[
     'छठी', 'सातवीं', 'आठवीं', 'नौवीं', 'दसवीं', 'ग्यारहवीं', 'बारहवीं',
+    'पाँचवीं', 'बी.ए. की कक्षा',
   ],
+  // His own degree and his grandson's are forty years apart, and the same
+  // question is asked of both, so the list has to hold an M.A. and a B.Tech
+  // side by side.
   LifePools.degree: <String>[
     'बी.ए.', 'एम.ए.', 'बी.एससी.', 'एम.एससी.', 'बी.एड.', 'एल.एल.बी.',
-    'बी.कॉम.', 'एम.कॉम.',
+    'बी.कॉम.', 'एम.कॉम.', 'बी.टेक.', 'एम.बी.ए.', 'एम.बी.बी.एस.',
+    'बी.सी.ए.', 'सी.ए.', 'पी-एच.डी.', 'बी.फ़ार्मा', 'डिप्लोमा',
+  ],
+  // Said the way that generation says it: a son in software does कंप्यूटर
+  // का काम, and that is the answer a family will type.
+  LifePools.work: <String>[
+    'मास्टरजी', 'डॉक्टर', 'इंजीनियर', 'वकील', 'बैंक में नौकरी',
+    'सरकारी नौकरी', 'कंप्यूटर का काम', 'व्यापार', 'खेती', 'दुकान',
+    'प्रोफ़ेसर', 'रेलवे में', 'फ़ौज में', 'पुलिस में', 'सी.ए.',
+  ],
+  // Where the children went. Separate from [place], which is the handful of
+  // towns around home: a son in Bengaluru is not plausibly in Khekra, and
+  // the two lists answer different questions.
+  // College and school names, which otherwise have no pool at all and fall
+  // through to whatever else the family typed -- which is how "which college
+  // did you teach at" came to be answered against a brand of scooter.
+  LifePools.school: <String>[
+    'आदर्श इंटर कॉलेज', 'जनता इंटर कॉलेज', 'राजकीय इंटर कॉलेज',
+    'डी.ए.वी. इंटर कॉलेज', 'सरस्वती विद्या मंदिर', 'किसान इंटर कॉलेज',
+    'नेहरू इंटर कॉलेज', 'एस.डी. इंटर कॉलेज', 'गांधी स्मारक इंटर कॉलेज',
+    'वैदिक कन्या पाठशाला',
+  ],
+  LifePools.city: <String>[
+    'दिल्ली', 'मेरठ', 'नोएडा', 'गाज़ियाबाद', 'गुड़गाँव', 'मुंबई',
+    'बेंगलुरु', 'पुणे', 'जयपुर', 'चंडीगढ़', 'लखनऊ', 'देहरादून',
+    'हैदराबाद', 'अहमदाबाद', 'कानपुर',
   ],
   LifePools.singerMale: <String>[
     'मोहम्मद रफ़ी', 'मुकेश', 'किशोर कुमार', 'मन्ना डे', 'तलत महमूद',
@@ -98,6 +140,7 @@ const Map<String, List<String>> lifeDistractorPools = <String, List<String>>{
   LifePools.singerFemale: <String>[
     'लता मंगेशकर', 'आशा भोसले', 'गीता दत्त', 'शमशाद बेगम',
     'सुमन कल्याणपुर', 'नूरजहाँ', 'सुरैया',
+    'सुधा मल्होत्रा', 'मुबारक बेगम',
   ],
   LifePools.film: <String>[
     'मुग़ल-ए-आज़म', 'मदर इंडिया', 'आवारा', 'श्री 420', 'गाइड', 'प्यासा',
@@ -118,6 +161,7 @@ const Map<String, List<String>> lifeDistractorPools = <String, List<String>>{
   LifePools.newspaper: <String>[
     'अमर उजाला', 'दैनिक जागरण', 'हिंदुस्तान', 'नवभारत टाइम्स', 'आज',
     'स्वतंत्र भारत', 'राष्ट्रीय सहारा',
+    'दैनिक हिंदुस्तान', 'वीर अर्जुन',
   ],
   LifePools.vehicle: <String>[
     'लैम्ब्रेटा', 'बजाज चेतक', 'राजदूत', 'येज़दी', 'बुलेट', 'फ़िएट',
@@ -126,12 +170,15 @@ const Map<String, List<String>> lifeDistractorPools = <String, List<String>>{
   LifePools.watch: <String>[
     'एचएमटी', 'फ़ेवर-ल्यूबा', 'रिकोह', 'सिटिज़न', 'सेइको', 'रोमर',
     'अल्विन',
+    'एचएमटी सोना', 'टाइटन',
   ],
   LifePools.radio: <String>[
     'मर्फ़ी', 'फ़िलिप्स', 'बुश', 'ईसीई', 'तोशिबा', 'नेल्को', 'सोनी',
+    'मर्फ़ी बेबी', 'जी.ई.सी.',
   ],
   LifePools.cycle: <String>[
     'हरक्यूलिस', 'एटलस', 'हीरो', 'रैले', 'बीएसए', 'एवन', 'रोडमास्टर',
+    'फ़िलिप्स', 'हम्बर',
   ],
   LifePools.sport: <String>[
     'कबड्डी', 'कुश्ती', 'हॉकी', 'क्रिकेट', 'गिल्ली-डंडा', 'शतरंज',
@@ -139,6 +186,7 @@ const Map<String, List<String>> lifeDistractorPools = <String, List<String>>{
   ],
   LifePools.drink: <String>[
     'चाय', 'दूध', 'लस्सी', 'छाछ', 'गुड़ की चाय', 'काढ़ा',
+    'शरबत', 'नींबू पानी', 'ठंडाई', 'बादाम का दूध', 'कॉफ़ी',
   ],
 };
 
@@ -147,63 +195,28 @@ const Map<String, List<String>> lifeDistractorPools = <String, List<String>>{
 /// Ordered so that the easiest and warmest come first: a family that fills in
 /// only the first ten has still made a playable game, and the ten they filled
 /// are the ten he is most certain to know.
+/// The questions offered to the family, in the order they are offered.
+///
+/// Grouped, because sixty-six in a flat list is a wall. Family first: it is
+/// the biggest group, the one most often asked for, and the one whose
+/// answers he holds most securely.
+///
+/// Existing questions keep their wording exactly. A stored fact remembers
+/// the question it was filled in against, not which template it came from,
+/// so changing a word here would orphan an answer a family had already
+/// typed and offer them the question again as though it were new.
 const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
-  // --- the village and the people in it ------------------------------------
-  LifeTemplate(
-    id: 'village',
-    promptHi: 'आप किस गाँव से हैं?',
-    promptEn: 'Which village are you from?',
-    noteHi: 'गाँव',
-    noteEn: 'Village',
-    pool: LifePools.place,
-  ),
+
+  // --- परिवार ------------------------------------------------------
   LifeTemplate(
     id: 'wife',
     promptHi: 'आपकी पत्नी का नाम क्या है?',
     promptEn: "Your wife's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameFemale,
-  ),
-  LifeTemplate(
-    id: 'father',
-    promptHi: 'आपके पिताजी का नाम क्या था?',
-    promptEn: "Your father's name?",
-    noteHi: 'परिवार',
-    noteEn: 'Family',
-    pool: LifePools.nameMale,
-  ),
-  LifeTemplate(
-    id: 'mother',
-    promptHi: 'आपकी माताजी का नाम क्या था?',
-    promptEn: "Your mother's name?",
-    noteHi: 'परिवार',
-    noteEn: 'Family',
-    pool: LifePools.nameFemale,
-  ),
-  LifeTemplate(
-    id: 'subject_taught',
-    promptHi: 'आप कौन सा विषय पढ़ाते थे?',
-    promptEn: 'Which subject did you teach?',
-    noteHi: 'काम',
-    noteEn: 'Work',
-    pool: LifePools.subject,
-  ),
-  LifeTemplate(
-    id: 'work_town',
-    promptHi: 'आपने किस शहर में पढ़ाया?',
-    promptEn: 'Which town did you teach in?',
-    noteHi: 'काम',
-    noteEn: 'Work',
-    pool: LifePools.place,
-  ),
-  LifeTemplate(
-    id: 'childhood',
-    promptHi: 'आपका बचपन कहाँ बीता?',
-    promptEn: 'Where did you spend your childhood?',
-    noteHi: 'गाँव',
-    noteEn: 'Village',
-    pool: LifePools.place,
   ),
   LifeTemplate(
     id: 'son',
@@ -211,6 +224,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Your son's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameMale,
   ),
   LifeTemplate(
@@ -219,6 +234,28 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Your daughter's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'father',
+    promptHi: 'आपके पिताजी का नाम क्या था?',
+    promptEn: "Your father's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'mother',
+    promptHi: 'आपकी माताजी का नाम क्या था?',
+    promptEn: "Your mother's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameFemale,
   ),
   LifeTemplate(
@@ -227,16 +264,18 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Your brother's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameMale,
   ),
-
-  // --- the rest of the family ----------------------------------------------
   LifeTemplate(
     id: 'sister',
     promptHi: 'आपकी बहन का नाम क्या है?',
     promptEn: "Your sister's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameFemale,
   ),
   LifeTemplate(
@@ -245,6 +284,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Your grandson's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameMale,
   ),
   LifeTemplate(
@@ -253,6 +294,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Your granddaughter's name?",
     noteHi: 'परिवार',
     noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameFemale,
   ),
   LifeTemplate(
@@ -261,7 +304,311 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Your closest friend's name?",
     noteHi: 'दोस्त',
     noteEn: 'Friends',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
     pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'wife_village',
+    promptHi: 'आपकी पत्नी किस गाँव से हैं?',
+    promptEn: 'Which village is your wife from?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.place,
+  ),
+  LifeTemplate(
+    id: 'wife_study',
+    promptHi: 'आपकी पत्नी ने कहाँ तक पढ़ाई की?',
+    promptEn: 'How far did your wife study?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.degree,
+  ),
+  LifeTemplate(
+    id: 'father_in_law',
+    promptHi: 'आपके ससुर का नाम क्या था?',
+    promptEn: "Your father-in-law's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'mother_in_law',
+    promptHi: 'आपकी सास का नाम क्या था?',
+    promptEn: "Your mother-in-law's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'son_elder',
+    promptHi: 'आपके बड़े बेटे का नाम क्या है?',
+    promptEn: "Your elder son's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'son_younger',
+    promptHi: 'आपके छोटे बेटे का नाम क्या है?',
+    promptEn: "Your younger son's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'son_study',
+    promptHi: 'आपके बेटे ने क्या पढ़ाई की?',
+    promptEn: 'What did your son study?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.degree,
+  ),
+  LifeTemplate(
+    id: 'son_work',
+    promptHi: 'आपका बेटा क्या काम करता है?',
+    promptEn: 'What does your son do?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.work,
+  ),
+  LifeTemplate(
+    id: 'son_city',
+    promptHi: 'आपका बेटा कहाँ रहता है?',
+    promptEn: 'Where does your son live?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.city,
+  ),
+  LifeTemplate(
+    id: 'daughter_in_law',
+    promptHi: 'आपकी बहू का नाम क्या है?',
+    promptEn: "Your daughter-in-law's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'son_marriage_year',
+    promptHi: 'आपके बेटे की शादी किस साल हुई?',
+    promptEn: 'Which year did your son marry?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.year,
+  ),
+  LifeTemplate(
+    id: 'daughter_elder',
+    promptHi: 'आपकी बड़ी बेटी का नाम क्या है?',
+    promptEn: "Your elder daughter's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'daughter_younger',
+    promptHi: 'आपकी छोटी बेटी का नाम क्या है?',
+    promptEn: "Your younger daughter's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'daughter_study',
+    promptHi: 'आपकी बेटी ने क्या पढ़ाई की?',
+    promptEn: 'What did your daughter study?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.degree,
+  ),
+  LifeTemplate(
+    id: 'daughter_work',
+    promptHi: 'आपकी बेटी क्या काम करती है?',
+    promptEn: 'What does your daughter do?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.work,
+  ),
+  LifeTemplate(
+    id: 'daughter_city',
+    promptHi: 'आपकी बेटी कहाँ रहती है?',
+    promptEn: 'Where does your daughter live?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.city,
+  ),
+  LifeTemplate(
+    id: 'son_in_law',
+    promptHi: 'आपके दामाद का नाम क्या है?',
+    promptEn: "Your son-in-law's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'daughter_marriage_year',
+    promptHi: 'आपकी बेटी की शादी किस साल हुई?',
+    promptEn: 'Which year did your daughter marry?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.year,
+  ),
+  LifeTemplate(
+    id: 'grandson_two',
+    promptHi: 'आपके दूसरे पोते का नाम क्या है?',
+    promptEn: "Your second grandson's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'granddaughter_two',
+    promptHi: 'आपकी दूसरी पोती का नाम क्या है?',
+    promptEn: "Your second granddaughter's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'nati',
+    promptHi: 'आपके नाती का नाम क्या है?',
+    promptEn: "Your daughter's son's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'natin',
+    promptHi: 'आपकी नातिन का नाम क्या है?',
+    promptEn: "Your daughter's daughter's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'grandson_study',
+    promptHi: 'आपका पोता क्या पढ़ रहा है?',
+    promptEn: 'What is your grandson studying?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.degree,
+  ),
+  LifeTemplate(
+    id: 'granddaughter_study',
+    promptHi: 'आपकी पोती क्या पढ़ रही है?',
+    promptEn: 'What is your granddaughter studying?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.degree,
+  ),
+  LifeTemplate(
+    id: 'grandchild_city',
+    promptHi: 'आपके पोते-पोती कहाँ रहते हैं?',
+    promptEn: 'Where do your grandchildren live?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.city,
+  ),
+  LifeTemplate(
+    id: 'brother_elder',
+    promptHi: 'आपके बड़े भाई का नाम क्या है?',
+    promptEn: "Your elder brother's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameMale,
+  ),
+  LifeTemplate(
+    id: 'sister_elder',
+    promptHi: 'आपकी बड़ी बहन का नाम क्या है?',
+    promptEn: "Your elder sister's name?",
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.nameFemale,
+  ),
+  LifeTemplate(
+    id: 'brother_work',
+    promptHi: 'आपका भाई क्या काम करता था?',
+    promptEn: 'What did your brother do?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'परिवार',
+    groupEn: 'Family',
+    pool: LifePools.work,
+  ),
+
+  // --- गाँव और जगह --------------------------------------------
+  LifeTemplate(
+    id: 'village',
+    promptHi: 'आप किस गाँव से हैं?',
+    promptEn: 'Which village are you from?',
+    noteHi: 'गाँव',
+    noteEn: 'Village',
+    groupHi: 'गाँव और जगह',
+    groupEn: 'Places',
+    pool: LifePools.place,
+  ),
+  LifeTemplate(
+    id: 'childhood',
+    promptHi: 'आपका बचपन कहाँ बीता?',
+    promptEn: 'Where did you spend your childhood?',
+    noteHi: 'गाँव',
+    noteEn: 'Village',
+    groupHi: 'गाँव और जगह',
+    groupEn: 'Places',
+    pool: LifePools.place,
   ),
   LifeTemplate(
     id: 'nanihal',
@@ -269,17 +616,61 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: "Where is your mother's village?",
     noteHi: 'गाँव',
     noteEn: 'Village',
+    groupHi: 'गाँव और जगह',
+    groupEn: 'Places',
+    pool: LifePools.place,
+  ),
+  LifeTemplate(
+    id: 'marriage_place',
+    promptHi: 'आपकी शादी कहाँ हुई थी?',
+    promptEn: 'Where were you married?',
+    noteHi: 'परिवार',
+    noteEn: 'Family',
+    groupHi: 'गाँव और जगह',
+    groupEn: 'Places',
+    pool: LifePools.place,
+  ),
+  LifeTemplate(
+    id: 'work_town',
+    promptHi: 'आपने किस शहर में पढ़ाया?',
+    promptEn: 'Which town did you teach in?',
+    noteHi: 'काम',
+    noteEn: 'Work',
+    groupHi: 'गाँव और जगह',
+    groupEn: 'Places',
+    pool: LifePools.place,
+  ),
+  LifeTemplate(
+    id: 'first_job',
+    promptHi: 'आपकी पहली नौकरी कहाँ लगी?',
+    promptEn: 'Where was your first job?',
+    noteHi: 'काम',
+    noteEn: 'Work',
+    groupHi: 'गाँव और जगह',
+    groupEn: 'Places',
     pool: LifePools.place,
   ),
 
-  // --- work and study -------------------------------------------------------
+  // --- काम और पढ़ाई ------------------------------------------
+  LifeTemplate(
+    id: 'subject_taught',
+    promptHi: 'आप कौन सा विषय पढ़ाते थे?',
+    promptEn: 'Which subject did you teach?',
+    noteHi: 'काम',
+    noteEn: 'Work',
+    groupHi: 'काम और पढ़ाई',
+    groupEn: 'Work and study',
+    pool: LifePools.subject,
+  ),
   LifeTemplate(
     id: 'college',
     promptHi: 'आप किस कॉलेज में पढ़ाते थे?',
     promptEn: 'Which college did you teach at?',
     noteHi: 'काम',
     noteEn: 'Work',
-    pool: '',
+    groupHi: 'काम और पढ़ाई',
+    groupEn: 'Work and study',
+    pool: LifePools.school,
   ),
   LifeTemplate(
     id: 'classes',
@@ -287,6 +678,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which class did you teach?',
     noteHi: 'काम',
     noteEn: 'Work',
+    groupHi: 'काम और पढ़ाई',
+    groupEn: 'Work and study',
     pool: LifePools.grade,
   ),
   LifeTemplate(
@@ -295,6 +688,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'How many years did you teach?',
     noteHi: 'काम',
     noteEn: 'Work',
+    groupHi: 'काम और पढ़ाई',
+    groupEn: 'Work and study',
     pool: LifePools.count,
   ),
   LifeTemplate(
@@ -303,6 +698,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which degree did you take?',
     noteHi: 'पढ़ाई',
     noteEn: 'Study',
+    groupHi: 'काम और पढ़ाई',
+    groupEn: 'Work and study',
     pool: LifePools.degree,
   ),
   LifeTemplate(
@@ -311,24 +708,20 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which school did you study at?',
     noteHi: 'पढ़ाई',
     noteEn: 'Study',
-    pool: '',
-  ),
-  LifeTemplate(
-    id: 'first_job',
-    promptHi: 'आपकी पहली नौकरी कहाँ लगी?',
-    promptEn: 'Where was your first job?',
-    noteHi: 'काम',
-    noteEn: 'Work',
-    pool: LifePools.place,
+    groupHi: 'काम और पढ़ाई',
+    groupEn: 'Work and study',
+    pool: LifePools.school,
   ),
 
-  // --- the dates ------------------------------------------------------------
+  // --- साल ------------------------------------------------------------
   LifeTemplate(
     id: 'birth_year',
     promptHi: 'आपका जन्म किस साल हुआ?',
     promptEn: 'Which year were you born?',
     noteHi: 'साल',
     noteEn: 'Year',
+    groupHi: 'साल',
+    groupEn: 'Years',
     pool: LifePools.year,
   ),
   LifeTemplate(
@@ -337,15 +730,9 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which year were you married?',
     noteHi: 'साल',
     noteEn: 'Year',
+    groupHi: 'साल',
+    groupEn: 'Years',
     pool: LifePools.year,
-  ),
-  LifeTemplate(
-    id: 'marriage_place',
-    promptHi: 'आपकी शादी कहाँ हुई थी?',
-    promptEn: 'Where were you married?',
-    noteHi: 'परिवार',
-    noteEn: 'Family',
-    pool: LifePools.place,
   ),
   LifeTemplate(
     id: 'retire_year',
@@ -353,16 +740,20 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which year did you retire?',
     noteHi: 'साल',
     noteEn: 'Year',
+    groupHi: 'साल',
+    groupEn: 'Years',
     pool: LifePools.year,
   ),
 
-  // --- what he liked --------------------------------------------------------
+  // --- पसंद ----------------------------------------------------------
   LifeTemplate(
     id: 'singer_male',
     promptHi: 'आपका पसंदीदा गायक कौन है?',
     promptEn: 'Your favourite singer?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.singerMale,
   ),
   LifeTemplate(
@@ -371,6 +762,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Your favourite female singer?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.singerFemale,
   ),
   LifeTemplate(
@@ -379,6 +772,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Your favourite film?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.film,
   ),
   LifeTemplate(
@@ -387,6 +782,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which sweet do you like?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.sweet,
   ),
   LifeTemplate(
@@ -395,6 +792,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Your favourite festival?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.festival,
   ),
   LifeTemplate(
@@ -403,6 +802,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which vegetable do you like?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.vegetable,
   ),
   LifeTemplate(
@@ -411,6 +812,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which newspaper did you read?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.newspaper,
   ),
   LifeTemplate(
@@ -419,6 +822,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Your favourite game?',
     noteHi: 'पसंद',
     noteEn: 'Likes',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.sport,
   ),
   LifeTemplate(
@@ -427,16 +832,20 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'What do you drink in the morning?',
     noteHi: 'रोज़ की बात',
     noteEn: 'Everyday',
+    groupHi: 'पसंद',
+    groupEn: 'Likes',
     pool: LifePools.drink,
   ),
 
-  // --- the things he owned --------------------------------------------------
+  // --- सामान --------------------------------------------------------
   LifeTemplate(
     id: 'vehicle',
     promptHi: 'आपकी पहली गाड़ी कौन सी थी?',
     promptEn: 'Your first vehicle?',
     noteHi: 'सामान',
     noteEn: 'Things',
+    groupHi: 'सामान',
+    groupEn: 'Things',
     pool: LifePools.vehicle,
   ),
   LifeTemplate(
@@ -445,6 +854,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which cycle did you ride?',
     noteHi: 'सामान',
     noteEn: 'Things',
+    groupHi: 'सामान',
+    groupEn: 'Things',
     pool: LifePools.cycle,
   ),
   LifeTemplate(
@@ -453,6 +864,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Your first watch?',
     noteHi: 'सामान',
     noteEn: 'Things',
+    groupHi: 'सामान',
+    groupEn: 'Things',
     pool: LifePools.watch,
   ),
   LifeTemplate(
@@ -461,6 +874,8 @@ const List<LifeTemplate> lifeTemplates = <LifeTemplate>[
     promptEn: 'Which radio did you have?',
     noteHi: 'सामान',
     noteEn: 'Things',
+    groupHi: 'सामान',
+    groupEn: 'Things',
     pool: LifePools.radio,
   ),
 ];
